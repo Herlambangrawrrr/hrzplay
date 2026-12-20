@@ -8,7 +8,7 @@
 
     <meta name="description" content="@yield('description', 'HRZPLAY — Gaming & Digital Store. Power Up Your Play.')">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/storefront.css', 'resources/js/app.js'])
 </head>
 <body>
     @yield('content')

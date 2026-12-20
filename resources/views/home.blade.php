@@ -1,5 +1,4 @@
-
-@extends('layouts.app')
+@extends('layouts.storefront')
 
 @section('title', 'HRZPLAY — Power Up Your Play')
 
