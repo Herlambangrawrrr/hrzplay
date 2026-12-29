@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Symfony\Component\HttpFoundation\Response;
+
+final class RequireMlbbConfirmation
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $game = $request->route('game');
+        $slug = is_object($game) ? $game->slug : $game;
+        if (!$request->routeIs('orders.store') || $slug !== 'mobile-legends') {
+            return $next($request);
+        }
+
+        $proof = $request->input('mlbb_proof');
+        $data = is_string($proof) && preg_match('/^[A-Za-z0-9]{48}$/D', $proof)
+            ? Cache::get('hrz:live:v2:' . $proof) : null;
+        if (!$data || $data['session'] !== $request->session()->getId()
+            || $data['user_id'] !== $request->input('user_id')
+            || $data['zone_id'] !== $request->input('zone_id')) {
+            return back()->withInput($request->only('user_id','zone_id','product_id','customer_email'))
+                ->withErrors(['user_id' => 'Konfirmasi ulang ID Mobile Legends sebelum memesan.']);
+        }
+        $request->request->remove('mlbb_proof');
+        return $next($request);
+    }
+}

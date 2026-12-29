@@ -1,0 +1,1 @@
+<div class="doc-code"><div><span>{{ $label }}</span><button type="button" data-copy>Copy</button></div><pre><code>{{ $code }}</code></pre></div>

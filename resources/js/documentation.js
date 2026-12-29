@@ -1,0 +1,5 @@
+const menu = document.querySelector('.doc-menu');
+menu?.addEventListener('click', () => { const open = document.querySelector('#doc-nav').classList.toggle('is-open'); menu.setAttribute('aria-expanded', String(open)); });
+const language = document.querySelector('#doc-language');
+language?.addEventListener('change', () => { document.querySelectorAll('[data-example]').forEach(el => { el.hidden = el.dataset.example !== language.value; }); });
+document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => { const code = button.closest('.doc-code').querySelector('code').textContent; const toast = document.querySelector('#doc-toast'); try { await navigator.clipboard.writeText(code); toast.textContent = 'Kode disalin.'; } catch { toast.textContent = 'Clipboard tidak tersedia. Salin kode secara manual.'; } }));

@@ -22,3 +22,17 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# =========================================================
+# HRZPLAY - Private credentials and local artifacts
+# =========================================================
+
+/HRZPLAY_Laravel_Sandbox_api_key.txt
+/HRZPLAY_Laravel_Sandbox_v2_api_key.txt
+/*_api_key.txt
+/*-qris.png
+/HRZPLAY-Hazu/
+
+/.env
+/.env.*
+!/.env.example

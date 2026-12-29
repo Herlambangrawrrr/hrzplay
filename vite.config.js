@@ -8,6 +8,10 @@ export default defineConfig({
             input: [
                 'resources/css/storefront.css',
                 'resources/js/app.js',
+                'resources/css/developer.css',
+                'resources/js/developer.js',
+                'resources/css/documentation.css',
+                'resources/js/documentation.js',
             ],
             refresh: true,
         }),

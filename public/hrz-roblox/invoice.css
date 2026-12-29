@@ -1,0 +1,25 @@
+@font-face{font-family:HrzJakarta;src:url('jakarta.woff2') format('woff2');font-weight:200 800;font-display:swap}
+#rbx,.rbx *{box-sizing:border-box}
+#rbx{width:min(510px,100% - 32px);margin:34px auto 140px;color:#f0f6fa;font:500 14px/1.6 HrzJakarta,system-ui,sans-serif;text-align:left;color-scheme:dark}
+#rbx [hidden]{display:none!important}
+#rbx :is(p,h1,dl,dd,dt){margin:0;padding:0}
+#rbx .rbInvoice{padding:clamp(18px,3vw,30px);background:#1c242d;border:1px solid #303c48;border-radius:17px}
+#rbx .rbOrderId{font-size:12px;letter-spacing:.04em;overflow-wrap:anywhere;font-weight:650}
+#rbx h1{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.25;margin:10px 0}
+#rbx p,#rbx dt{color:#a6b7c6}
+#rbx dl{display:grid;gap:12px;border-block:1px solid #354350;margin:20px 0 16px;padding:18px 0;font-size:13px}
+#rbx dl div,#rbx .rbTotal{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#rbx dd{text-align:right;font-weight:650;overflow-wrap:anywhere}
+#rbx .rbSave :is(dt,dd){color:#71e0b7}
+#rbx .rbTotal{font-weight:700}
+#rbx .rbTotal strong{color:#53d5ea;font-size:26px;letter-spacing:-.7px;font-weight:800}
+#rbx :is(.rbTest,.rbDetail,.rbChoice){margin:15px 0 0;font-size:13px}
+#rbx .rbTest{background:#302d26;color:#edd29c;padding:12px 14px;border-radius:9px}
+#rbx .rbChoice{display:flex;align-items:center;gap:8px;cursor:pointer}
+#rbx input[type=checkbox]{appearance:auto;accent-color:#53d5ea;width:16px;height:16px;margin:0;flex:none}
+#rbx :is(button,a){display:block;text-align:center;background:transparent;text-decoration:none;cursor:pointer;border:0;margin:17px auto 0;font:700 13px/1.5 HrzJakarta,sans-serif;color:#53d5ea}
+#rbx :is(button,a):focus-visible{outline:2px solid #53d5ea;outline-offset:3px}
+#rbx .rbLink:hover{text-decoration:underline}
+#rbx .rbPrimary{background:#53d5ea;color:#08202b;border-radius:10px;width:100%;min-height:52px;font-size:15px}
+#rbx .rbPrimary:hover{background:#78e3f5}
+#rbx button:disabled{cursor:wait;opacity:.65}
