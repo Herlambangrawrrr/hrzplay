@@ -43,6 +43,7 @@ Route::get('/games/{slug}', [GameController::class, 'show'])
 */
 
 Route::post('/games/{game:slug}/orders', [OrderController::class, 'store'])
+    ->middleware(\App\Http\Middleware\RequireMlbbConfirmation::class)
     ->name('orders.store');
 
 Route::get('/orders/{orderCode}', [OrderController::class, 'show'])

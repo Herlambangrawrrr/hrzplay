@@ -61,7 +61,7 @@ final class MlbbLookupController extends Controller
         $proof = Str::random(48);
         Cache::put('hrz:live:v2:'.$proof, [
             'session'=>$session, 'user_id'=>$ids['user_id'], 'zone_id'=>$ids['zone_id'], 'nickname'=>$name,
-        ], 600);
+        ] + \App\Services\PlayerVerification::context($request, 'mobile-legends'), 600);
         return $send(['nickname'=>$name, 'proof'=>$proof, 'ttl'=>600]);
     }
 }

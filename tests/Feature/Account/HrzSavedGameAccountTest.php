@@ -37,7 +37,7 @@ final class HrzSavedGameAccountTest extends TestCase
     }
     private function seedProof(string $id='156', ?string $sid=null): void
     {
-        Cache::put('hrz:rbx:proof:'.$this->proof,['sid'=>$sid ?? $this->request->session()->getId(), 'user'=>['id'=>$id,'name'=>'PlayerOne','display'=>'Player One']],600);
+        Cache::put('hrz:rbx:proof:'.$this->proof,['game'=>'roblox','customer_id'=>$this->owner->id,'verified_at'=>now()->timestamp,'sid'=>$sid ?? $this->request->session()->getId(), 'user'=>['id'=>$id,'name'=>'PlayerOne','display'=>'Player One']],600);
     }
     public function test_verified_identity_ignores_request_fields(): void
     {
@@ -72,6 +72,7 @@ final class HrzSavedGameAccountTest extends TestCase
     {
         $this->service->save($this->request,'roblox',$this->proof);
         $this->owner=User::factory()->create(['role'=>'customer']);
+        $this->seedProof();
         $a=$this->service->save($this->request,'roblox',$this->proof);
         $this->assertSame($this->owner->id,$a->user_id);
     }
@@ -107,7 +108,7 @@ final class HrzSavedGameAccountTest extends TestCase
     }
     public function test_mlbb_uses_exact_verified_ids(): void
     {
-        Cache::put('hrz:live:v2:'.$this->proof,['session'=>$this->request->session()->getId(),'user_id'=>'123456789','zone_id'=>'1234','nickname'=>'Nickname'],600);
+        Cache::put('hrz:live:v2:'.$this->proof,['game'=>'mobile-legends','customer_id'=>$this->owner->id,'verified_at'=>now()->timestamp,'session'=>$this->request->session()->getId(),'user_id'=>'123456789','zone_id'=>'1234','nickname'=>'Nickname'],600);
         $a=$this->service->save($this->request,'mobile-legends',$this->proof);
         $this->assertSame('123456789',$a->game_user_id);
         $this->assertSame('1234',$a->game_zone_id);
@@ -137,5 +138,11 @@ final class HrzSavedGameAccountTest extends TestCase
         $this->owner=User::factory()->create(['role'=>'customer']);
         $this->expectException(ModelNotFoundException::class);
         $this->service->delete($this->request,$a->id);
+    }
+    public function test_proof_cannot_cross_customer_even_in_same_session(): void
+    {
+        $this->owner=User::factory()->create(['role'=>'customer']);
+        $this->expectException(ValidationException::class);
+        $this->service->save($this->request,'roblox',$this->proof);
     }
 }

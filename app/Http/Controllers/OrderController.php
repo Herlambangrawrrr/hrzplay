@@ -20,7 +20,8 @@ class OrderController extends Controller
 
     public function store(Request $request, Game $game)
     {
-        if (!$game->is_active || $game->status !== 'available') {
+        if (!$game->is_active || $game->status !== 'available'
+            || $game->slug === 'roblox' || !config('games.availability.'.$game->slug, false)) {
             abort(404);
         }
 

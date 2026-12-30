@@ -45,8 +45,7 @@ final class SavedGameAccountService
             default => $this->invalid('game', 'Game belum didukung.'),
         };
         $data = Cache::get($prefix.$proof);
-        $sid = $request->session()->getId();
-        if (!is_array($data) || ($data[$slug === 'roblox' ? 'sid' : 'session'] ?? null) !== $sid) {
+        if (!PlayerVerification::valid($request, $data, $slug)) {
             $this->invalid('proof', 'Verifikasi ulang akun game.');
         }
         if ($slug === 'mobile-legends') {
@@ -77,7 +76,7 @@ final class SavedGameAccountService
             $this->invalid('proof', 'Nama pemain tidak valid.');
         }
         return ['game_user_id' => $id, 'game_zone_id' => $zone, 'username' => $username,
-            'display_name' => trim($name)];
+            'display_name' => trim($name), 'last_verified_at' => \Illuminate\Support\Carbon::createFromTimestamp($data['verified_at'], config('app.timezone'))];
     }
 
     public function save(Request $request, string $slug, string $proof, ?string $label = null, bool $favorite = false): SavedGameAccount
@@ -90,7 +89,7 @@ final class SavedGameAccountService
             $owner = User::query()->whereKey($customer->id)->lockForUpdate()->firstOrFail();
             abort_unless($owner->role === 'customer', 403);
             $game = Game::query()->where('slug', $slug)->where('is_active', true)->first();
-            if (!$game || !config('games.availability.'.$slug, false)) {
+            if (!$game || $game->status !== 'available' || !config('games.availability.'.$slug, false)) {
                 $this->invalid('game', 'Game belum tersedia.');
             }
             $accounts = $owner->savedGameAccounts();
@@ -102,7 +101,7 @@ final class SavedGameAccountService
                 $this->invalid('game', 'Batas akun tersimpan tercapai.');
             }
             $account = new SavedGameAccount(['label' => $label, 'is_favorite' => $favorite]);
-            $account->forceFill($identity + ['game_id' => $game->id, 'last_verified_at' => now()]);
+            $account->forceFill($identity + ['game_id' => $game->id]);
             $accounts->save($account);
             return $account;
         }, 3);

@@ -106,7 +106,7 @@ final class HrzRobloxController extends Controller
         Cache::put('hrz:rbx:proof:'.$proof, [
             'sid' => $request->session()->getId(),
             'user' => $user,
-        ], 600);
+        ] + \App\Services\PlayerVerification::context($request, 'roblox'), 600);
 
         return response()->json($user + [
             'avatar' => $profile['avatar'],
@@ -133,7 +133,8 @@ final class HrzRobloxController extends Controller
         ]);
         $key = 'hrz:rbx:proof:'.$v['proof'];
         $data = Cache::get($key);
-        abort_unless($data && $data['sid'] === $request->session()->getId()
+        abort_unless(\App\Services\PlayerVerification::valid($request, $data, 'roblox')
+            && \App\Services\PlayerVerification::robloxIdentity($data['user'] ?? null)
             && $v['username'] === $data['user']['name'], 419, 'Cek ulang akun Roblox.');
         $user = $data['user'];
         $mode = $this->gateway->mode();

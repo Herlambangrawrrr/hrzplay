@@ -51,7 +51,7 @@ final class HrzSavedGameAccountManagementTest extends TransactionCase
     {
         $this->actingAs($this->owner)->withSession(['saved_fixture'=>true]);
         $proof=str_repeat('A',48);
-        Cache::put('hrz:rbx:proof:'.$proof,['sid'=>app('session')->driver()->getId(),'user'=>['id'=>'156','name'=>'PlayerOne','display'=>'Player One']],600);
+        Cache::put('hrz:rbx:proof:'.$proof,['game'=>'roblox','customer_id'=>$this->owner->id,'verified_at'=>now()->timestamp,'sid'=>app('session')->driver()->getId(),'user'=>['id'=>'156','name'=>'PlayerOne','display'=>'Player One']],600);
         // The HTTP request must use the same session as the provider proof.
         $this->withCookie(config('session.cookie'), app('session')->driver()->getId());
         $this->post(route('account.game-accounts.store'),['game'=>'roblox','proof'=>$proof,'label'=>'Main','user_id'=>$this->other->id,'username'=>'Fake'])->assertRedirect(route('account.game-accounts'));
