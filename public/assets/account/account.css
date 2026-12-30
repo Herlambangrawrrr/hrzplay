@@ -515,13 +515,15 @@
 /* Compact account navigation */
 @container hrz-account (max-width: 560px) {
     #hrzAccount .ha-account-nav {
-        gap: 24px;
+        gap: clamp(8px, 3cqi, 24px);
         margin-block: 4px 18px;
+        overflow-x: auto;
     }
 
     #hrzAccount .ha-account-nav-link {
         min-height: 48px;
         font-size: .8125rem;
+        flex-shrink: 0;
     }
 }
 

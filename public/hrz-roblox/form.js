@@ -27,6 +27,10 @@
     const code = el('Code'), review = el('Review'), dock = el('Dock');
     const confirmAccount = el('Account');
     let pendingAccount = null;
+    const picker = form.querySelector('[data-hrz-saved]');
+    const savedChoice = picker?.querySelector('select');
+    let expectedPlayer = '';
+    const notifySaved = proof => picker?.dispatchEvent(new CustomEvent('hrz:verified', {detail:{proof}}));
     el('AccountClose').addEventListener('click', () => {
     el('Edit').click();
 });
@@ -165,6 +169,7 @@ function showPendingAccount() {
             return;
         }
         account = user;
+        notifySaved(account.proof);
         pendingAccount = null;
         confirmAccount.close();
         message(el('Profile'),'✓  ' + account.display + ' (@' + account.name + ')','success');
@@ -263,6 +268,7 @@ function invalidate() {
     el('PlayerId').textContent = '';
 
     account = null;
+    notifySaved('');
     checking = false;
 
     el('Look').disabled = false;
@@ -286,6 +292,7 @@ function invalidate() {
             const user = await post(form.dataset.profile, {username});
             if (token !== currentLookup) return;
             if (!user.name || !user.proof) throw new Error('Akun belum bisa dicek.');
+            if (expectedPlayer && String(user.id) !== expectedPlayer) throw new Error('Identitas akun berubah. Pilih isi manual dan periksa akun tujuan.');
             pendingAccount = user;
             message(el('Profile'),'Akun ditemukan. Konfirmasi username untuk melanjutkan.');
             showPendingAccount();
@@ -307,6 +314,8 @@ function invalidate() {
         }
     }
     name.addEventListener('input', event => {
+        expectedPlayer = '';
+        if (savedChoice) savedChoice.value = '';
         invalidate();
         if (!event.isComposing && namePattern.test(name.value.trim())) timer = setTimeout(lookup,850);
         refresh();
@@ -423,5 +432,16 @@ function invalidate() {
             refresh();
         }
     });
+    if (savedChoice) {
+        const selectSaved = () => {
+            const option = savedChoice.selectedOptions[0];
+            expectedPlayer = option?.dataset.player || '';
+            name.value = option?.dataset.username || '';
+            invalidate(); refresh();
+            if (expectedPlayer && namePattern.test(name.value)) lookup();
+        };
+        savedChoice.addEventListener('change', selectSaved);
+        if (savedChoice.value) selectSaved();
+    }
     refresh();
 })();

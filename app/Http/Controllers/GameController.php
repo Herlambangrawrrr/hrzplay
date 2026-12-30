@@ -95,6 +95,7 @@ public function show(string $slug)
         ])
         ->firstOrFail();
 
-    return view('games.show', compact('game'));
+    $savedAccounts = app(\App\Services\StorefrontSavedAccounts::class)->forGame(request(), $game);
+    return response()->view('games.show', compact('game', 'savedAccounts'))->header('Cache-Control', 'private, no-store');
 }
 }

@@ -44,10 +44,11 @@ final class HrzRobloxController extends Controller
 
         return response()->view('hrz-roblox.index', [
             'game' => $game, 'settings' => $settings,
+            'savedAccounts' => app(\App\Services\StorefrontSavedAccounts::class)->forGame(request(), $game),
             'available' => $settings['allowed'] !== [] && Catalog::product($game) !== null,
             'sandbox' => $this->gateway->mode() === 'sandbox',
             'methods' => config('hrz_robux.methods'),
-        ])->header('Cache-Control', 'no-store');
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     private function quantityRules(): array

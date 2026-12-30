@@ -55,7 +55,7 @@ function initStorefrontAnimations() {
                 }, 0);
             }
 
-            if (content) {
+            if (content?.children.length) {
                 heroTimeline.from(content.children, {
                     y: 14,
                     autoAlpha: 0,
@@ -85,12 +85,12 @@ function initStorefrontAnimations() {
         const headings = selectAll([
             "#hpTitle",
             "#homeNewsTitle",
-            "#cara-topup > h2",
-            "#tentang > h2",
             "#faq > h2"
         ].join(", "));
 
         headings.forEach((heading) => {
+
+            if (!heading.textContent.trim()) return;
 
             const split = SplitText.create(heading, {
                 type: "words",
@@ -98,6 +98,8 @@ function initStorefrontAnimations() {
                 aria: "auto",
 
                 onSplit(self) {
+                    if (!self.words?.length) return;
+
                     return gsap.from(self.words, {
                         yPercent: 105,
                         autoAlpha: 0,

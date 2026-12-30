@@ -82,6 +82,9 @@
                     <h2 id="rxStep1"><i>1</i>Cari akun Roblox</h2>
                     <button type="button" class="rx-text" data-info="rxFind" aria-haspopup="dialog">Petunjuk</button>
                 </div>
+                @if(!$preview)
+                    @include('games.partials.saved-account-picker')
+                @endif
                 <div class="rx-row">
                     <label class="rx-field">
                         <svg aria-hidden="true" class="ri"><use href="#rx-user"/></svg>
@@ -201,5 +204,5 @@
     </div>
     @include('hrz-roblox.details')
 </div>
-<script defer src="{{ asset('hrz-roblox/form.js') }}?v=custom3"></script>
+<script defer src="{{ asset('hrz-roblox/form.js') }}?v=345"></script>
 @endsection

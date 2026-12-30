@@ -1,0 +1,67 @@
+/* HRZPLAY 3.4.6 — isolated saved accounts presentation */
+#hrzAccount .ha-saved {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;min-width:0}
+#hrzAccount .ha-saved-head h1 {font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 6px}
+#hrzAccount .ha-saved-head p,#hrzAccount .ha-saved-identity p,#hrzAccount .ha-saved-note,#hrzAccount .ha-saved-empty p {color:var(--ha-muted)}
+#hrzAccount .ha-saved :is(input:not([type=checkbox]):not([type=hidden]),select) {min-width:0;max-width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--ha-line);border-radius:8px;background:var(--ha-paper);color:var(--ha-ink);font:inherit}
+#hrzAccount .ha-saved .ha-saved-button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--ha-line);border-radius:8px;color:var(--ha-accent);font-weight:650;cursor:pointer;text-decoration:none}
+#hrzAccount .ha-saved .ha-saved-add>summary.ha-saved-button,#hrzAccount .ha-saved #haSaveVerified {background:var(--ha-accent);color:#101820;border-color:transparent;width:fit-content}
+#hrzAccount .ha-saved .ha-saved-add>summary.ha-saved-button:hover,#hrzAccount .ha-saved #haSaveVerified:hover {color:#101820;background:#72d5e8}
+#hrzAccount .ha-saved summary {list-style:none;cursor:pointer}
+#hrzAccount .ha-saved summary::-webkit-details-marker {display:none}
+#hrzAccount .ha-saved-search,#hrzAccount .ha-saved-edit {display:grid;gap:10px}
+#hrzAccount .ha-saved-controls {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#hrzAccount .ha-saved-controls input {flex:1 1 180px}
+#hrzAccount .ha-saved-list {list-style:none;padding:0;margin:0;min-width:0;border:1px solid var(--ha-line);border-radius:12px}
+#hrzAccount .ha-saved-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid var(--ha-line)}
+#hrzAccount .ha-saved-identity {display:flex;gap:12px;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+#hrzAccount .ha-saved-identity img {flex:none;width:44px;height:44px;object-fit:contain;border-radius:8px}
+#hrzAccount .ha-saved-identity h2 {font-size:1rem;margin:0 0 3px}
+#hrzAccount .ha-saved-identity p {font-size:.875rem;line-height:1.5;margin:0}
+#hrzAccount .ha-saved-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#hrzAccount .ha-saved-actions summary {display:flex;align-items:center;min-height:44px;padding:8px;color:var(--ha-accent);font-size:.875rem}
+#hrzAccount .ha-saved-check {display:flex;align-items:center;gap:8px;min-height:44px}
+#hrzAccount .ha-saved-check input {accent-color:var(--ha-accent)}
+#hrzAccount .ha-saved .ha-saved-danger,#hrzAccount .ha-saved-error {color:var(--ha-alert)}
+#hrzAccount .ha-saved-notice,#hrzAccount .ha-saved-identity .ha-saved-favorite {color:var(--ha-ok)}
+#hrzAccount .ha-saved-notice,#hrzAccount .ha-saved-error {padding:12px 14px;background:var(--ha-paper);border-radius:8px;margin:0}
+#hrzAccount .ha-saved-empty {padding:24px 18px}
+#hrzAccount .ha-saved-empty h2 {font-size:1.1rem}
+#hrzAccount #haSavedCreate {display:grid;gap:12px;padding:16px 0}
+#hrzAccount #haSavedCreate [data-lookup-fields]:not([hidden]) {display:grid;gap:8px}
+#hrzAccount #haSavedCreate [hidden] {display:none!important}
+#hrzAccount #haSavedCreate button:disabled {opacity:.45;cursor:not-allowed}
+#hrzAccount #haLookupResult {background:var(--ha-paper);border-radius:8px;padding:12px;overflow-wrap:anywhere}
+#hrzAccount .ha-saved-dialog {position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-height:85dvh;overflow:auto;padding:24px;box-sizing:border-box;border:1px solid var(--ha-line);border-radius:12px;background:var(--ha-paper);color:var(--ha-ink);overscroll-behavior:contain}
+#hrzAccount .ha-saved-dialog::backdrop {background:rgba(5,9,14,.76)}
+#hrzAccount .ha-saved-dialog-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#hrzAccount .ha-saved-dialog-head h2 {font-size:1.125rem;margin:0}
+#hrzAccount .ha-saved-dialog-head button {min-width:44px;min-height:44px;color:var(--ha-ink);font-size:1.5rem}
+@media(prefers-reduced-motion:no-preference){#hrzAccount .ha-saved-dialog[open]{animation:haSavedEnter .16s ease-out}@keyframes haSavedEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+#hrzAccount .ha-saved > :not(.ha-saved-head):not(.ha-saved-add):not(dialog) {grid-column:1 / -1}
+#hrzAccount .ha-saved-add {align-self:center;justify-self:end;min-width:0}
+#hrzAccount .ha-saved-add[open] {grid-column:1 / -1;justify-self:stretch}
+#hrzAccount .ha-saved-head p {margin:0;font-size:.875rem}
+#hrzAccount .ha-saved-controls {max-width:760px}
+#hrzAccount .ha-saved-row:last-child {border-bottom:0}
+#hrzAccount .ha-saved-identity {align-items:center}
+#hrzAccount .ha-saved-copy {min-width:0}
+#hrzAccount .ha-saved-copy h2 {display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:700}
+#hrzAccount .ha-saved-copy .ha-saved-favorite {font-size:.72rem;font-weight:500}
+#hrzAccount .ha-saved-copy .ha-saved-meta {font-size:.75rem;margin-top:4px}
+#hrzAccount .ha-saved-actions>a.ha-saved-button {background:#193039;border-color:transparent}
+#hrzAccount .ha-saved-dialog .ha-saved-edit {gap:14px}
+#hrzAccount .ha-saved-context {margin:0;color:var(--ha-muted);overflow-wrap:anywhere}
+#hrzAccount .ha-saved-dialog .ha-saved-edit button[type=submit]:not(.ha-saved-danger) {background:var(--ha-accent);color:#101820;border-color:transparent}
+#hrzAccount .ha-saved-dialog .ha-saved-edit button.ha-saved-danger {background:#382324;color:#ffa799}
+#hrzAccount .ha-saved-dialog #haSaveVerified {width:100%}
+#hrzAccount .ha-saved-dialog #haLookupStatus:empty {display:none}
+#hrzAccount .ha-saved-dialog #haSavedCreate {padding:0}
+@container hrz-account (max-width:640px){
+ #hrzAccount .ha-saved {grid-template-columns:minmax(0,1fr);gap:16px}
+ #hrzAccount .ha-saved-add {justify-self:stretch}
+ #hrzAccount .ha-saved .ha-saved-add>summary.ha-saved-button {width:100%;box-sizing:border-box}
+ #hrzAccount .ha-saved-row {grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 12px}
+ #hrzAccount .ha-saved-actions {padding-left:0;gap:4px 8px}
+ #hrzAccount .ha-saved-controls input {flex-basis:100%}
+ #hrzAccount .ha-saved-dialog {padding:18px}
+}

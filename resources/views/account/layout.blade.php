@@ -2,7 +2,7 @@
 
 {{-- HRZPLAY — Shared Account Layout --}}
 @php
-    $haAssetVersion = '3.3.7.2';
+    $haAssetVersion = '3.4.3';
 @endphp
 
 @push('styles')
@@ -79,6 +79,10 @@
                 data-ha-en="Transaction history">
                 Riwayat transaksi
             </a>
+            <a href="{{ route('account.game-accounts') }}"
+                @class(['ha-account-nav-link', 'is-active' => request()->routeIs('account.game-accounts*')])
+                @if(request()->routeIs('account.game-accounts*')) aria-current="page" @endif
+                data-ha-en="Game accounts">Akun game</a>
         </nav>
 
         {{-- Account page content --}}

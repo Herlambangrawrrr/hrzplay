@@ -1,0 +1,11 @@
+/* HRZPLAY — shared saved account selector */
+.hrz-saved-picker{display:grid;gap:8px;margin:0 0 16px;min-width:0;font-size:13px}
+.hrz-saved-picker select,.hrz-saved-picker .hrz-picker-trigger{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #35434e;border-radius:8px;background:#151a20;color:#e8edf2;font:inherit;text-align:left;overflow-wrap:anywhere}
+.hrz-saved-picker button{justify-self:start;min-height:44px;padding:8px 12px;border:1px solid #35434e;border-radius:8px;color:#35b9d6;font:inherit;cursor:pointer}
+.hrz-saved-picker button:disabled{opacity:.45;cursor:not-allowed}
+.hrz-saved-picker p{color:#a7b5c3;margin:0;overflow-wrap:anywhere}
+.hrz-saved-picker p:empty,.hrz-saved-picker [hidden]{display:none!important}
+.hrz-saved-picker .hrz-picker-options{display:grid;gap:2px;padding:4px;border:1px solid #35434e;border-radius:8px;background:#151a20;max-height:220px;overflow:auto;overscroll-behavior:contain}
+.hrz-saved-picker .hrz-picker-options button{width:100%;text-align:left;border:0;color:#e8edf2;overflow-wrap:anywhere}
+.hrz-saved-picker .hrz-picker-options button[aria-pressed=true]{background:#20343e;color:#72d5e8}
+.hrz-saved-picker button:focus-visible{outline:2px solid #35b9d6;outline-offset:2px}

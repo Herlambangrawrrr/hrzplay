@@ -170,6 +170,7 @@
             @else
                 <p class="ha-none" data-ha-en="You haven’t saved any game accounts yet.">Belum ada akun game yang kamu simpan.</p>
             @endif
+            <a class="ha-link" href="{{ route('account.game-accounts') }}" data-ha-en="Manage game accounts">Kelola akun game</a>
         </section>
         <section @class(['ha-guest', 'ha-art' => $hasOrders && $hasHazu]) data-ha-guest aria-labelledby="haGuestTitle" hidden>
             <h2 id="haGuestTitle" data-ha-en="Ordered as a guest?">Pesan tanpa login?</h2>

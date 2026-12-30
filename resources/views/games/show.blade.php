@@ -214,6 +214,7 @@
                         <h2><b>01</b>Akun tujuan</h2>
                         <button class="od-link" type="button" id="odGuideBtn">Lihat petunjuk</button>
                     </div>
+                    @if($ml) @include('games.partials.saved-account-picker') @endif
                     <div class="od-fields">
                         <label>{{ $primaryLabel }}
                             <input id="odUser" name="user_id" value="{{ old('user_id') }}" autocomplete="off" maxlength="100" placeholder="{{ $primaryLabel }}" required>
@@ -340,6 +341,9 @@ const guide = el('Guide'), verify = el('Verify'), retry = el('Retry');
 const uid = () => user.value.trim().replace(cfg.byName ? /^@/ : /^$/, '');
 const zid = () => zone?.value.trim() || '';
 const pair = () => uid()+'|'+zid();
+const picker = form.querySelector('[data-hrz-saved]');
+const savedChoice = picker?.querySelector('select');
+const notifySaved = proof => picker?.dispatchEvent(new CustomEvent('hrz:verified', {detail:{proof}}));
 const rupiah = n => 'Rp'+Number(n).toLocaleString('id-ID');
 let selected = cfg.items.find(p => p.id === cfg.previous), category = 'Semua';
 let pending, timer, expiry, request, serial = 0, sending = false;
@@ -420,6 +424,7 @@ function status(msg,kind='',again=false){
 function invalidate(){
     serial++; request?.abort(); clearTimeout(timer); clearTimeout(expiry);
     pending=null;
+    notifySaved('');
     if(cfg.ml){
         el('Proof').value='';
         el('Nick').textContent='Belum dikonfirmasi';
@@ -489,6 +494,7 @@ if(cfg.ml){
         if(!valid()) return change();
         pending.confirmed=true;
         el('Proof').value=pending.proof;
+        notifySaved(pending.proof);
         el('Nick').textContent=pending.nickname;
         status('Akun dikonfirmasi · '+pending.nickname,'ok');
         verify.close();sync();
@@ -503,8 +509,14 @@ if(cfg.ml){
         }
     };
 }
-user.oninput=change;
-if(zone) zone.oninput=change;
+const manualChange = () => { if(savedChoice) savedChoice.value=''; change(); };
+user.oninput=manualChange;
+if(zone) zone.oninput=manualChange;
+if(savedChoice){
+    const selectSaved=()=>{const option=savedChoice.selectedOptions[0];user.value=option?.dataset.player||'';zone.value=option?.dataset.zone||'';change();};
+    savedChoice.addEventListener('change',selectSaved);
+    if(savedChoice.value) selectSaved();
+}
 form.onsubmit=e=>{
     if(!sync()){e.preventDefault();return}
     user.value=uid(); if(zone) zone.value=zid();
