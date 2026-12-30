@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Account\GoogleConnectionController;
+use App\Services\Account\GoogleConnection;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -193,6 +195,10 @@ class GoogleAuthController extends Controller
 
     public function handleGoogleCallback(Request $request): RedirectResponse
     {
+        if ($request->session()->get(GoogleConnection::KEY.'.action') === 'oauth') {
+            return app(GoogleConnectionController::class)->callback($request)
+                ->header('Cache-Control', 'private, no-store')->header('Referrer-Policy', 'no-referrer');
+        }
         if (Auth::check()) {
             return $this->redirectByRole(Auth::user());
         }
@@ -211,23 +217,17 @@ class GoogleAuthController extends Controller
         try {
             // Pertahankan validasi state bawaan Socialite.
             $profile = Socialite::driver('google')->user();
-            $google = (string) $profile->getId();
-            $email = $this->emailAddress($profile->getEmail());
-            $raw = $profile->getRaw();
-            $verified = filter_var($raw['email_verified'] ?? $raw['verified_email'] ?? false, FILTER_VALIDATE_BOOLEAN);
+            $identity = $this->googleIdentity($profile);
         } catch (Throwable $exception) {
             Log::warning('HRZPLAY Google callback gagal.', ['type' => $exception::class]);
 
             return $this->problem('Sesi Google gagal atau kedaluwarsa. Coba masuk lagi.');
         }
 
-        if (! $verified || trim($google) === '' || strlen($google) > 255 ||
-            Validator::make(['email' => $email], ['email' => $this->emailRules()])->fails()) {
+        if (!$identity) {
             return $this->problem('Gunakan akun Google dengan email terverifikasi.');
         }
-
-        $authoritative = str_ends_with($email, '@gmail.com') ||
-            (is_string($raw['hd'] ?? null) && trim($raw['hd']) !== '');
+        [$google, $email, $authoritative] = $identity;
         $linked = User::where('google_id', $google)->limit(2)->get();
         if ($linked->isNotEmpty()) {
             $user = $linked->first();

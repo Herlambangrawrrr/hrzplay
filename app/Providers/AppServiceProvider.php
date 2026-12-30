@@ -23,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         foreach ([
+            'hrz-profile-google' => [6, 24],
+            'hrz-profile-email' => [3, 10],
+            'hrz-profile-code' => [10, 35],
+            'hrz-profile-name' => [10, 35],
             'hrz-mlbb-lookup' => [12, 36],
             'hrz-roblox-profile' => [15, 45],
             'hrz-saved-store' => [15, 45],

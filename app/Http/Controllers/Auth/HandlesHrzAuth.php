@@ -6,9 +6,28 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Validator;
 
 trait HandlesHrzAuth
 {
+    // Both sign-in and profile linking apply the same identity policy after Socialite checks state.
+    private function googleIdentity(object $profile): ?array
+    {
+        $google = (string) $profile->getId();
+        $email = $this->emailAddress($profile->getEmail());
+        $raw = $profile->getRaw();
+        $verified = filter_var($raw['email_verified'] ?? $raw['verified_email'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        if (!$verified || trim($google) === '' || strlen($google) > 255 ||
+            Validator::make(['email' => $email], ['email' => $this->emailRules()])->fails()) {
+            return null;
+        }
+
+        $authoritative = str_ends_with($email, '@gmail.com') ||
+            (is_string($raw['hd'] ?? null) && trim($raw['hd']) !== '');
+
+        return [$google, $email, $authoritative];
+    }
+
     private function emailAddress(mixed $raw): string
     {
         return is_string($raw) ? Str::lower(trim($raw)) : '';

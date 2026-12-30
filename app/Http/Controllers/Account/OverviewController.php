@@ -6,9 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\SavedGameAccount;
 use App\Models\User;
+use App\Services\AccountOrderHistory;
+use App\View\CustomerIdentity;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
-use App\Services\AccountOrderHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -29,34 +30,12 @@ final class OverviewController extends Controller
         [$focus, $recent] = $this->overviewOrders($orders, $summary);
 
         return view('account.index', [
-            'customer' => $this->customer($user),
+            'customer' => CustomerIdentity::for($user),
             'summaryByMode' => $summary,
             'priorityOrder' => $focus,
             'recentOrders' => $recent,
             'savedAccounts' => $this->savedAccounts($user),
         ]);
-    }
-
-    private function customer(User $user): array
-    {
-        $name = trim((string) $user->name);
-        $parts = preg_split('/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
-        $initials = Str::substr($parts[0] ?? 'H', 0, 1);
-        if (count($parts) > 1) {
-            $initials .= Str::substr($parts[array_key_last($parts)], 0, 1);
-        }
-
-        $email = (string) $user->email;
-        $at = strrpos($email, '@');
-
-        return [
-            'name' => $name ?: 'Pelanggan HRZPLAY',
-            'initials' => Str::upper($initials),
-            'email' => $email,
-            'masked_email' => $at === false ? '••••' : Str::substr($email, 0, 1).'•••'.substr($email, $at),
-            'email_verified' => $user->email_verified_at !== null,
-            'joined' => $user->created_at?->copy()->setTimezone('Asia/Jakarta'),
-        ];
     }
 
     private function summaryByMode(Builder $orders): array

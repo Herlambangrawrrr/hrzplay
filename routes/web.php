@@ -13,7 +13,9 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\GuestInvoiceRecoveryController;
 use App\Http\Middleware\EnsureUserIsCustomer;
-use App\Http\Controllers\Account\OverviewController;
+use App\Http\Controllers\Account\GoogleConnectionController;
+use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\Account\ProfileEmailController;
 
 /*
 |--------------------------------------------------------------------------
@@ -147,6 +149,21 @@ Route::prefix('account')
     ->group(function () {
         Route::get('/', \App\Http\Controllers\Account\OverviewController::class)
             ->name('index');
+        Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+        Route::patch('/profile', [ProfileController::class, 'update'])
+            ->middleware('throttle:hrz-profile-name')->name('profile.update');
+        Route::controller(ProfileEmailController::class)->prefix('profile/email')->name('profile.email.')->group(function () {
+            Route::post('/request', 'issue')->middleware('throttle:hrz-profile-email')->name('issue');
+            Route::post('/confirm', 'confirm')->middleware('throttle:hrz-profile-code')->name('confirm');
+            Route::delete('/', 'cancel')->middleware('throttle:hrz-profile-code')->name('cancel');
+        });
+        Route::controller(GoogleConnectionController::class)->prefix('profile/google')->name('profile.google.')
+            ->middleware('throttle:hrz-profile-google')->group(function () {
+                Route::post('/start', 'start')->name('start');
+                Route::post('/prepare', 'prepare')->name('prepare');
+                Route::post('/confirm', 'confirm')->name('confirm');
+                Route::delete('/', 'cancel')->name('cancel');
+            });
         Route::get('/transactions', \App\Http\Controllers\Account\TransactionController::class)->name('transactions');
         Route::controller(\App\Http\Controllers\Account\SavedGameAccountController::class)->group(function () {
             Route::get('/game-accounts', 'index')->name('game-accounts');

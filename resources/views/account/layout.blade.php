@@ -2,7 +2,7 @@
 
 {{-- HRZPLAY — Shared Account Layout --}}
 @php
-    $haAssetVersion = '3.4.3';
+    $haAssetVersion = '3.5.0';
 @endphp
 
 @push('styles')
@@ -83,6 +83,10 @@
                 @class(['ha-account-nav-link', 'is-active' => request()->routeIs('account.game-accounts*')])
                 @if(request()->routeIs('account.game-accounts*')) aria-current="page" @endif
                 data-ha-en="Game accounts">Akun game</a>
+            <a href="{{ route('account.profile') }}"
+                @class(['ha-account-nav-link', 'is-active' => request()->routeIs('account.profile*')])
+                @if(request()->routeIs('account.profile*')) aria-current="page" @endif
+                data-ha-en="Profile">Profil</a>
         </nav>
 
         {{-- Account page content --}}

@@ -1,0 +1,71 @@
+/* Account profile. Keep storefront and overview styles outside this scope. */
+#hrzAccount .ha-settings {
+    max-width: 1010px;
+}
+#hrzAccount .ha-settings .hp-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-block: 26px;
+}
+#hrzAccount .ha-settings time { display: block; margin-top: 4px; color: var(--ha-muted); }
+#hrzAccount .ha-settings section {
+    display: grid;
+    gap: 14px;
+    border-top: 1px solid var(--ha-line);
+    padding-block: 24px;
+    align-items: start;
+}
+#hrzAccount .ha-settings p, #hrzAccount .ha-settings small {
+    margin-top: 6px;
+    display: block;
+    color: var(--ha-muted);
+    font-size: .875rem;
+}
+#hrzAccount .ha-settings :is(label, strong) { display: block; font-weight: 700; }
+#hrzAccount .ha-settings input:not([type="hidden"]) {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 12px;
+    margin-top: 6px;
+    color: var(--ha-ink);
+    background: var(--ha-paper);
+    border: 1px solid #607385;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1rem;
+    scroll-margin-top: 100px;
+}
+#hrzAccount .ha-settings input[aria-invalid] { border-color: var(--ha-alert); }
+#hrzAccount .ha-settings .hp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 16px; }
+#hrzAccount .ha-settings .hp-error { color: var(--ha-alert); }
+#hrzAccount .ha-settings :is(.hp-notice,.hp-confirmed) { color: var(--ha-ok); }
+#hrzAccount .ha-settings > [role] { margin-bottom: 18px; }
+#hrzAccount .ha-settings summary {
+    min-height: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: center;
+    color: var(--ha-accent);
+    font-weight: 700;
+    list-style: none;
+}
+#hrzAccount .ha-settings summary::-webkit-details-marker { display: none; }
+#hrzAccount .ha-settings summary bdi { color: var(--ha-ink); }
+#hrzAccount .ha-settings [data-contact]:not([open]) summary span:last-child,
+#hrzAccount .ha-settings [data-contact][open] summary :is(span:first-of-type,bdi) { display: none; }
+#hrzAccount .ha-settings button:disabled { opacity: .72; cursor: wait; }
+#hrzAccount .ha-settings .hp-flow { margin-top: 14px; }
+#hrzAccount .ha-settings .hp-flow label { margin-top: 12px; }
+#hrzAccount .ha-settings .hp-flow form + form { margin-top: 6px; }
+#hrzAccount .ha-settings .hp-flow summary { text-decoration: underline; text-underline-offset: 4px; }
+#hrzAccount .ha-settings .hp-flow .ha-primary { margin-top: 14px; }
+@container hrz-account (min-width: 700px) {
+    #hrzAccount .ha-settings section {
+        grid-template-columns: minmax(230px, .85fr) minmax(300px, 1.4fr);
+        gap: clamp(32px, 7cqi, 94px);
+        padding-block: 30px;
+    }
+    #hrzAccount .ha-settings section > div:first-child { max-width: 35ch; }
+}
