@@ -1,0 +1,203 @@
+/* HRZPLAY · Order receipts. Shared by regular orders and Roblox only. */
+#hrzInvoice {
+    --hi-ink: var(--off-white, #e8edf2);
+    --hi-muted: #a5b5c5;
+    --hi-line: rgb(164 186 209 / 17%);
+    --hi-blue: var(--ice-blue, #35b9d6);
+    --hi-paper: var(--surface, #1d242c);
+    --hi-gap: clamp(20px, 2.4vw, 32px);
+    --hi-pad: clamp(20px, 2.5vw, 32px);
+    width: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+    margin-inline: auto;
+    padding: 22px 0 clamp(56px, 8vw, 104px);
+    container: hi / inline-size;
+    color-scheme: dark;
+    font: 500 14px/1.55 var(--font-sans, 'DM Sans', Arial, sans-serif);
+    color: var(--hi-ink);
+    overflow-wrap: anywhere;
+}
+#hrzInvoice, #hrzInvoice *, #hrzInvoice *::before, #hrzInvoice *::after {
+    box-sizing: border-box;
+    min-width: 0;
+}
+#hrzInvoice :is(h1,h2,h3,p,dl,dt,dd,ol,li,form) { margin: 0; padding: 0; }
+#hrzInvoice :is(h1,h2,h3) { font: inherit; font-weight: 750; line-height: 1.3; letter-spacing: -.028em; color: inherit; }
+#hrzInvoice h1 { font-size: clamp(26px, 3cqi, 34px); letter-spacing: -.035em; }
+#hrzInvoice h2 { font-size: clamp(18px, 1.75cqi, 21px); }
+#hrzInvoice h3 { font-size: 17px; }
+#hrzInvoice :is(a,button,summary) {
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+#hrzInvoice a { color: var(--hi-blue); font-weight: 650; }
+#hrzInvoice a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#hrzInvoice :focus-visible { outline: 2px solid var(--hi-blue); outline-offset: 3px; border-radius: 4px; }
+#hrzInvoice [hidden], #hrzInvoice button[hidden] { display: none; }
+#hrzInvoice .hi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#hrzInvoice svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+
+/* Identity */
+#hrzInvoice :is(.hi-crumb,.hi-title-line,.hi-byline,.hi-code,time,.hi-mode,.hi-help,.hi-return) {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+#hrzInvoice .hi-crumb { font-size: 13px; gap: 4px 12px; color: var(--hi-muted); }
+#hrzInvoice .hi-crumb a { color: inherit; font-weight: 500; padding-block: 5px; }
+#hrzInvoice .hi-crumb span[aria-hidden] { color: #617488; }
+#hrzInvoice .hi-crumb [aria-current] { color: var(--hi-ink); }
+#hrzInvoice .hi-identity { margin: clamp(18px, 2cqi, 26px) 0 22px; }
+#hrzInvoice .hi-title-line { gap: 14px; }
+#hrzInvoice .hi-mode { color: var(--hi-muted); gap: 5px; font-size: 13px; font-weight: 600; }
+#hrzInvoice .hi-mode svg { width: 16px; height: 16px; }
+#hrzInvoice .hi-byline { justify-content: space-between; gap: 2px 20px; margin-top: 3px; color: var(--hi-muted); font-size: 13px; }
+#hrzInvoice .hi-byline time { gap: 6px; font-variant-numeric: tabular-nums; }
+#hrzInvoice .hi-byline time svg { width: 16px; height: 16px; }
+#hrzInvoice .hi-code { flex-wrap: nowrap; gap: 6px; }
+#hrzInvoice #orderCode { font: 500 14px/1.5 ui-monospace, Consolas, monospace; color: #becddd; user-select: all; }
+#hrzInvoice [data-hi-copy], #hrzInvoice [data-hi-dismiss] {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+    padding-inline: 9px; gap: 6px; flex: none; color: var(--hi-blue); border-radius: 7px; font-weight: 650;
+}
+#hrzInvoice [data-hi-copy] svg { width: 15px; height: 15px; }
+#hrzInvoice :is([data-hi-copy],[data-hi-dismiss]):hover { background: rgb(68 227 234 / 8%); }
+#hrzInvoice .hi-feedback { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 6px 12px 6px 16px; margin-bottom: 18px; background: var(--hi-paper); border-left: 3px solid var(--hi-blue); }
+#hrzInvoice .hi-feedback[role="alert"] { border-color: #f2bf78; }
+
+/* The two columns share a baseline. Only the status and amount use a surface. */
+#hrzInvoice .hi-grid { display: grid; gap: var(--hi-gap); grid-template-columns: minmax(0, 1.6fr) minmax(336px, 1fr); }
+#hrzInvoice :is(.hi-status,.hi-summary) { background: var(--hi-paper); border-radius: 14px; padding: var(--hi-pad); }
+#hrzInvoice .hi-status { --hi-tone: var(--hi-muted); }
+#hrzInvoice [data-tone="wait"] { --hi-tone: #f5c57e; }
+#hrzInvoice [data-tone="active"] { --hi-tone: var(--hi-blue); }
+#hrzInvoice [data-tone="ok"] { --hi-tone: #83dfbb; }
+#hrzInvoice [data-tone="error"] { --hi-tone: #ffab9f; }
+#hrzInvoice .hi-state-line { display: flex; gap: 16px; align-items: flex-start; }
+#hrzInvoice .hi-symbol {
+    display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%;
+    color: var(--hi-tone); background: color-mix(in srgb, currentColor 10%, transparent);
+}
+#hrzInvoice .hi-symbol svg { width: 25px; height: 25px; }
+#hrzInvoice .hi-state-line h2 { font-size: clamp(20px, 2.1cqi, 24px); letter-spacing: -.035em; }
+#hrzInvoice .hi-state-line p, #hrzInvoice .hi-game p { margin-top: 5px; color: var(--hi-muted); }
+#hrzInvoice .hi-steps {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); list-style: none;
+    margin: 30px max(-16px, -3%) 0; --hi-step-gap: 17px; color: var(--hi-muted); font-size: 13px;
+}
+#hrzInvoice .hi-steps li { display: grid; grid-template-rows: 22px auto; justify-items: center; align-items: center; text-align: center; gap: 9px; position: relative; }
+#hrzInvoice .hi-steps li + li::before, #hrzInvoice .hi-steps li:not(:last-child)::after {
+    content: ""; position: absolute; top: 10px; height: 2px;
+    width: calc(50% - var(--hi-step-gap)); background: #364350;
+}
+#hrzInvoice .hi-steps li + li::before { left: 0; }
+#hrzInvoice .hi-steps li:not(:last-child)::after { right: 0; }
+#hrzInvoice .hi-steps [data-phase="done"]:not(:last-child)::after,
+#hrzInvoice .hi-steps [data-phase="done"] + li::before { background: var(--hi-blue); }
+#hrzInvoice .hi-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #657686; display: grid; place-items: center; }
+#hrzInvoice [data-phase="done"] { color: var(--hi-ink); }
+#hrzInvoice [data-phase="done"] .hi-dot { width: 21px; height: 21px; color: #0d1e26; border: 0; background: var(--hi-blue); }
+#hrzInvoice [data-phase="done"] svg { width: 14px; height: 14px; stroke-width: 2.4; }
+#hrzInvoice [data-phase="current"] { font-weight: 700; color: var(--hi-blue); }
+#hrzInvoice [data-phase="current"] .hi-dot { width: 19px; height: 19px; border-color: currentColor; }
+#hrzInvoice [data-phase="current"] .hi-dot::after { content: ""; width: 9px; height: 9px; background: currentColor; border-radius: 50%; }
+
+/* Purchase */
+#hrzInvoice .hi-purchase { padding: clamp(25px, 3cqi, 36px) 4px 0; }
+#hrzInvoice .hi-game { display: flex; align-items: center; gap: 15px; padding-block: 20px; }
+#hrzInvoice .hi-game img, #hrzInvoice .hi-initial { width: 54px; height: 54px; flex: none; object-fit: cover; border-radius: 12px; }
+#hrzInvoice .hi-initial { display: grid; place-items: center; background: var(--hi-paper); color: var(--hi-blue); font-size: 22px; font-weight: 700; }
+#hrzInvoice .hi-target { padding-top: 18px; border-top: 1px solid var(--hi-line); display: flex; flex-wrap: wrap; gap: 18px clamp(26px, 4cqi, 56px); }
+#hrzInvoice .hi-target > div { flex: 1 1 90px; }
+#hrzInvoice .hi-target .hi-email { flex: 2 1 190px; }
+#hrzInvoice .hi-target dt { color: var(--hi-muted); font-size: 13px; }
+#hrzInvoice .hi-target dd { margin-top: 5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#hrzInvoice .hi-email summary { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; list-style: none; }
+#hrzInvoice .hi-email summary::-webkit-details-marker { display: none; }
+#hrzInvoice .hi-email summary span { color: var(--hi-blue); font-size: 13px; }
+#hrzInvoice .hi-email details:not([open]) summary span:last-child,
+#hrzInvoice .hi-email details[open] summary :is(bdi,span:first-of-type) { display: none; }
+
+/* Payment */
+#hrzInvoice .hi-summary h2 { margin-bottom: 22px; }
+#hrzInvoice :is(.hi-facts,.hi-costs) { display: grid; gap: 12px; }
+#hrzInvoice :is(.hi-facts,.hi-costs) > div { display: flex; align-items: baseline; gap: 10px 16px; justify-content: space-between; }
+#hrzInvoice :is(.hi-facts,.hi-costs) dt { color: var(--hi-muted); }
+#hrzInvoice :is(.hi-facts,.hi-costs) dd { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; max-width: 62%; }
+#hrzInvoice .hi-costs small { display: block; font-size: 12px; }
+#hrzInvoice .hi-costs dd { flex: none; }
+#hrzInvoice .hi-discount dd { color: #83dfbb; }
+#hrzInvoice .hi-costs .hi-total {
+    margin-top: 6px; padding: 16px 0; border-block: 1px solid var(--hi-line);
+    flex-wrap: wrap; gap: 2px 8px; align-items: center;
+}
+#hrzInvoice .hi-total dt { color: var(--hi-ink); font-weight: 650; }
+#hrzInvoice .hi-total dd { max-width: 100%; font-size: clamp(23px, 2.4cqi, 29px); line-height: 1.35; letter-spacing: -.035em; font-weight: 750; }
+#hrzInvoice .hi-facts { margin-top: 18px; font-size: 13px; gap: 10px; }
+#hrzInvoice .hi-facts dt { flex: 1; }
+#hrzInvoice .hi-notice, #hrzInvoice .hi-choice, #hrzInvoice #rbResult, #hrzInvoice .hi-method {
+    color: var(--hi-muted); font-size: 13px; margin-top: 16px;
+}
+#hrzInvoice .hi-method { margin-top: 10px; font-size: 12px; text-align: center; }
+#hrzInvoice .hi-all { display: flex; gap: 9px; align-items: center; min-height: 44px; font-size: 13px; cursor: pointer; }
+#hrzInvoice .hi-all input { accent-color: var(--hi-blue); flex: none; width: 16px; height: 16px; margin: 0; }
+#hrzInvoice :is(.hi-primary,.hi-secondary) {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    font-weight: 700; min-height: 46px; padding: 10px 14px; margin-top: 20px;
+    border-radius: 9px; text-align: center; line-height: 1.45;
+}
+#hrzInvoice .hi-primary { color: #0a2027; background: var(--hi-blue); }
+#hrzInvoice .hi-primary:enabled:hover { background: var(--ice-blue-hover, #68daed); }
+#hrzInvoice .hi-secondary { color: var(--hi-blue); border: 1px solid var(--hi-line); margin-top: 14px; }
+#hrzInvoice .hi-secondary:hover { background-color: rgb(68 227 234 / 6%); text-decoration: none; }
+#hrzInvoice button:disabled { cursor: wait; opacity: .72; }
+#hrzInvoice .hi-help { justify-content: center; color: var(--hi-muted); font-size: 13px; padding: 16px 0 0; gap: 4px 7px; }
+#hrzInvoice .hi-help a { padding: 6px 0; }
+#hrzInvoice .hi-return { margin-top: var(--hi-gap); justify-content: space-between; gap: 4px 16px; border-top: 1px solid var(--hi-line); padding-top: 14px; }
+#hrzInvoice .hi-return a { font-size: 13px; padding-block: 10px; }
+#hrzInvoice .hi-return a:first-child { color: var(--hi-muted); }
+
+@container hi (max-width: 800px) {
+    #hrzInvoice .hi-grid { grid-template-columns: 1fr; gap: 24px; }
+    #hrzInvoice .hi-purchase { padding-inline: 0; }
+    #hrzInvoice .hi-help a { display: inline-flex; align-items: center; min-height: 44px; }
+    #hrzInvoice .hi-return { margin-top: 16px; }
+    #hrzInvoice .hi-email summary { padding-bottom: 10px; }
+}
+@container hi (max-width: 540px) {
+    #hrzInvoice .hi-crumb { font-size: 12px; gap: 2px 8px; }
+    #hrzInvoice .hi-identity { margin-block: 14px 20px; }
+    #hrzInvoice .hi-byline { flex-direction: column; align-items: flex-start; }
+    #hrzInvoice .hi-code { max-width: 100%; }
+    #hrzInvoice #orderCode, #hrzInvoice .hi-byline { font-size: 12px; }
+    #hrzInvoice .hi-status, #hrzInvoice .hi-summary { padding: 20px 17px; border-radius: 11px; }
+    #hrzInvoice .hi-symbol { width: 36px; height: 36px; }
+    #hrzInvoice .hi-symbol svg { width: 21px; height: 21px; }
+    #hrzInvoice .hi-state-line { gap: 12px; }
+    #hrzInvoice .hi-state-line h2 { font-size: 18px; }
+    #hrzInvoice .hi-state-line p { font-size: 13px; }
+    #hrzInvoice .hi-steps { margin: 22px -10px 0; --hi-step-gap: 14px; font-size: 12px; grid-template-columns: .9fr 1.35fr 1fr .9fr; }
+    #hrzInvoice .hi-steps li { gap: 7px; }
+    #hrzInvoice .hi-game { padding-block: 14px 17px; }
+    #hrzInvoice .hi-target { padding-top: 14px; gap: 14px 18px; }
+    #hrzInvoice .hi-target .hi-email { flex-basis: 100%; }
+    #hrzInvoice .hi-summary h2 { margin-bottom: 17px; }
+    #hrzInvoice .hi-return { justify-content: center; }
+    #hrzInvoice .hi-return a { text-align: center; min-height: 44px; }
+}
+@container hi (max-width: 359px) {
+    #hrzInvoice .hi-steps { font-size: 11px; margin-inline: -12px; }
+    #hrzInvoice .hi-status, #hrzInvoice .hi-summary { padding-inline: 14px; }
+    #hrzInvoice .hi-facts > div { flex-wrap: wrap; gap: 3px 8px; }
+    #hrzInvoice .hi-facts dt { flex: 1 0 95px; }
+    #hrzInvoice .hi-facts dd { max-width: 100%; }
+}
+@media (scripting: none) {
+    #hrzInvoice #rbx :is(button,.hi-all,.hi-choice) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #hrzInvoice :is(button,summary,a) { transition: none; }
+}

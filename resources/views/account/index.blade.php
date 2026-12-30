@@ -63,9 +63,6 @@
         @endif
     </div>
 </header>
-
-<div style="margin-block: 16px"><a class="ha-secondary" href="{{ route('account.transactions') }}" data-ha-en="All transactions">Semua transaksi</a></div>
-
 <div class="ha-grid">
     <div class="ha-stream">
         @if ($priorityOrder)

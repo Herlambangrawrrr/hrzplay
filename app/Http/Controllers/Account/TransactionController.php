@@ -5,12 +5,13 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\AccountOrderHistory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 
 final class TransactionController extends Controller
 {
-    public function __invoke(Request $request, AccountOrderHistory $history): View
+    public function __invoke(Request $request, AccountOrderHistory $history): View|RedirectResponse
     {
         $user = $request->user('web');
         abort_unless($user instanceof User && $user->role === 'customer', 403);
@@ -44,6 +45,10 @@ final class TransactionController extends Controller
         }
         $transactions = $orders->with(['game:id,name,slug', 'items'=>fn ($items)=>$items->select(['id','order_id','product_name','quantity'])->orderBy('id')])
             ->orderByDesc('created_at')->orderByDesc('id')->paginate(10)->appends(compact('q','status','period'));
+        // A stale bookmark can point past the last page after the result set shrinks.
+        if ($transactions->currentPage() > $transactions->lastPage()) {
+            return redirect()->route('account.transactions', compact('q', 'status', 'period'));
+        }
         $transactions->through(fn ($order) => $history->orderData($order));
         return view('account.transactions', compact('transactions','states','q','status','period'));
     }

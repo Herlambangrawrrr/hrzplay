@@ -28,12 +28,7 @@ final class DeveloperConsoleTest extends TestCase
         $this->assertSame(':memory:', DB::connection()->getDatabaseName());
         $this->assertSame('', DB::selectOne('PRAGMA database_list')->file);
 
-        foreach (['users', 'api_keys', 'api_request_logs'] as $table) {
-            $files = glob(database_path("migrations/*_create_{$table}_table.php"));
-            $this->assertCount(1, $files, "Expected one migration for {$table}");
-            $migration = require $files[0];
-            $migration->up();
-        }
+        $this->migrateSelected(['create_users_table', 'create_api_keys_table', 'create_api_request_logs_table']);
 
         config(['hrz_api.enabled' => true, 'hrz_api.key' => null]);
         Http::preventStrayRequests();

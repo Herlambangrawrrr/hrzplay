@@ -20,7 +20,7 @@ class HrzRobloxTest extends TestCase
             $this->markTestSkipped('Aktifkan pdo_sqlite untuk database tes terpisah.');
         }
         config([
-            'database.connections.rbx_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => ''],
+            'database.connections.rbx_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '', 'foreign_key_constraints' => true],
             'database.default' => 'rbx_test', 'session.driver' => 'array', 'cache.default' => 'array',
             'hrz_roblox.mode' => 'sandbox', 'hrz_roblox.launch' => true, 'hrz_roblox.ends_at' => null,
             'hrz_roblox.sandbox' => ['client' => 'SB-Mid-client-test', 'server' => 'SB-Mid-server-test', 'signature' => 'secret-test'],
@@ -31,90 +31,16 @@ class HrzRobloxTest extends TestCase
         $this->assertSame(':memory:', DB::connection()->getDatabaseName());
         Http::preventStrayRequests();
         $this->withCredentials()->withCookie(config('session.cookie'), Str::random(40));
-        // Gunakan SQLite di memori agar data toko tidak berubah.
-        Schema::create('games', function (Blueprint $t) {
-            $t->id();
-            $t->string('slug');
-            $t->string('name');
-            $t->string('status');
-            $t->boolean('is_active');
-        });
-        Schema::create('game_products', function (Blueprint $t) {
-            $t->id();
-            $t->foreignId('game_id');
-            $t->string('code')->unique();
-            $t->string('name');
-            $t->integer('amount');
-            $t->string('unit');
-            $t->integer('price');
-            $t->integer('sort_order');
-            $t->boolean('is_active');
-            $t->timestamps();
-        });
-        Schema::create('orders', function (Blueprint $t) {
-    $t->id();
-    $t->string('order_code')->unique();
-
-    // Customer ownership
-    $t->foreignId('user_id')->nullable();
-
-    $t->foreignId('game_id');
-
-    // Checkout metadata
-    $t->string('checkout_channel', 24)->default('regular');
-    $t->string('payment_mode', 16)->nullable();
-
-    $t->string('game_user_id');
-    $t->string('game_zone_id')->nullable();
-    $t->string('customer_email');
-    $t->integer('total_amount');
-    $t->string('status');
-    $t->string('payment_status');
-    $t->timestamp('paid_at')->nullable();
-    $t->timestamp('expires_at')->nullable();
-    $t->timestamps();
-
-    $t->index(
-        ['user_id', 'created_at'],
-        'orders_user_id_created_at_index'
-    );
-
-    $t->index(
-        ['payment_mode', 'created_at'],
-        'orders_payment_mode_created_at_index'
-    );
-});
-// Synchronize guest invoice recovery schema
-$migration = require database_path(
-    'migrations/2026_12_29_132246_create_guest_invoice_recoveries_table.php'
-);
-
-$migration->up();
-        Schema::create('order_items', function (Blueprint $t) {
-            $t->id();
-            $t->foreignId('order_id');
-            $t->foreignId('game_product_id');
-            $t->string('product_code');
-            $t->string('product_name');
-            $t->integer('amount');
-            $t->string('unit');
-            $t->integer('quantity');
-            $t->integer('price');
-            $t->integer('subtotal');
-            $t->timestamps();
-        });
-        Schema::create('order_activities', function (Blueprint $t) {
-            $t->id();
-            $t->unsignedBigInteger('order_id');
-            $t->unsignedBigInteger('user_id')->nullable();
-            foreach (['event', 'from_value', 'to_value', 'note'] as $k) {
-                $t->string($k);
-            }
-            $t->timestamps();
-        });
-        (require database_path('migrations/2026_12_28_000001_create_hrz_roblox_checkouts_table.php'))->up();
-        (require database_path('migrations/2026_12_28_000002_add_options_to_hrz_roblox_checkouts.php'))->up();
-        DB::table('games')->insert(['slug' => 'roblox', 'name' => 'Roblox', 'status' => 'available', 'is_active' => true]);
+        $this->migrateSelected([
+            'create_users_table', 'create_games_table', 'create_game_products_table',
+            'create_orders_table', 'create_order_items_table', 'add_role_to_users_table',
+            'add_google_id_to_users_table', 'create_order_activities_table',
+            'create_order_payments_table', 'create_hrz_roblox_checkouts_table',
+            'add_options_to_hrz_roblox_checkouts', 'add_user_id_to_orders_table',
+            'add_checkout_metadata_to_orders_table', 'create_guest_invoice_recoveries_table',
+        ]);
+        DB::table('games')->insert(['slug' => 'roblox', 'name' => 'Roblox', 'category' => 'Game', 'status' => 'available', 'is_active' => true]);
+        DB::table('games')->insert(['id' => 9, 'slug' => 'mobile-legends', 'name' => 'Mobile Legends', 'category' => 'Game']);
         $this->artisan('hrz:roblox --sync')->assertSuccessful();
     }
 

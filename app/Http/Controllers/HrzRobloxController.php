@@ -7,6 +7,7 @@ use App\Roblox\Catalog;
 use App\Roblox\Gateway;
 use App\Services\GameLookup\RobloxLookupService;
 use App\Services\OrderAccessService;
+use App\Services\PaymentReviewService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -231,13 +232,15 @@ final class HrzRobloxController extends Controller
         $authorizedOrder = $this->checkoutOrder($row);
         $this->orderAccess->authorize($request, $authorizedOrder);
         $order = (object) $authorizedOrder->getRawOriginal();
-        $canPay = $row->mode === $this->gateway->mode() && config('games.availability.roblox')
+        $underReview = $row->state === 'review' || PaymentReviewService::isHeld((int) $order->id);
+        $canPay = !$underReview && $row->mode === $this->gateway->mode() && config('games.availability.roblox')
             && ($row->mode !== 'production' || Catalog::permits((int) $row->robux))
             && $order->status === 'pending' && $order->payment_status === 'unpaid'
             && in_array($row->state, ['new', 'snap', 'pending'], true) && Carbon::parse($row->expires_at)->isFuture();
         $ready = $this->gateway->ready() && $row->mode === $this->gateway->mode();
 
         return response()->view('hrz-roblox.receipt', [
+            'underReview' => $underReview,
             'row' => $row, 'order' => $order, 'canPay' => $canPay, 'ready' => $ready,
             'js' => $this->gateway->js(), 'client' => $this->gateway->key('client'),
         ])->header('Cache-Control', 'no-store')->header('Referrer-Policy', 'no-referrer');

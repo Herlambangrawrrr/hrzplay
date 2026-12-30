@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
@@ -38,23 +37,7 @@ class HrzAuthFlowTest extends TestCase
             'auth.passwords.users.driver' => 'database', 'auth.passwords.users.connection' => 'hrz_auth_test',
             'auth.passwords.users.table' => 'password_reset_tokens', 'auth.defaults.passwords' => 'users',
         ]);
-        $schema = DB::connection('hrz_auth_test')->getSchemaBuilder();
-        $schema->create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('role');
-            $table->string('google_id')->nullable()->unique();
-            $table->string('password');
-            $table->rememberToken();
-            $table->timestamps();
-        });
-        $schema->create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
-        });
+        $this->migrateSelected(['create_users_table', 'add_role_to_users_table', 'add_google_id_to_users_table']);
     }
 
     private function user(string $role = 'customer', ?string $google = null): User
@@ -334,19 +317,11 @@ class HrzAuthFlowTest extends TestCase
     {
         $user = $this->user();
         $token = Password::broker()->createToken($user);
-        DB::connection('hrz_auth_test')->getSchemaBuilder()->create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->integer('user_id')->nullable();
-            $table->string('ip_address')->nullable();
-            $table->text('user_agent')->nullable();
-            $table->text('payload')->nullable();
-            $table->integer('last_activity')->nullable();
-        });
         config(['session.driver' => 'database', 'session.table' => 'sessions', 'session.connection' => 'hrz_auth_test']);
         DB::table('sessions')->insert([
-            ['id' => 'one', 'user_id' => $user->id],
-            ['id' => 'two', 'user_id' => $user->id],
-            ['id' => 'other', 'user_id' => $user->id + 10],
+            ['id' => 'one', 'user_id' => $user->id, 'payload' => '', 'last_activity' => time()],
+            ['id' => 'two', 'user_id' => $user->id, 'payload' => '', 'last_activity' => time()],
+            ['id' => 'other', 'user_id' => $user->id + 10, 'payload' => '', 'last_activity' => time()],
         ]);
         $this->post(route('password.update'), $this->newPassword($token))->assertRedirect(route('login'));
         $this->assertFalse(DB::table('sessions')->where('user_id', $user->id)->exists());

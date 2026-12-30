@@ -6,6 +6,7 @@ use App\Models\Game;
 use App\Models\GameProduct;
 use App\Models\Order;
 use App\Services\OrderAccessService;
+use App\Services\PaymentReviewService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -151,8 +152,10 @@ class OrderController extends Controller
             'payments' => fn ($query) => $query->orderByDesc('id'),
         ]);
 
+        $underReview = PaymentReviewService::isHeld((int) $order->id);
+
         return response()
-            ->view('orders.show', compact('order'))
+            ->view('orders.show', compact('order', 'underReview'))
             ->header('Cache-Control', 'private, no-store');
     }
 }
