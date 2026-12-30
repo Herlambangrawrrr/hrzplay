@@ -75,19 +75,28 @@ final class HrzRobloxController extends Controller
 
         $validated = $request->validate([
             'username' => [
-                'required',
+                'required_without:saved_account',
+                'prohibits:saved_account',
                 'string',
                 'regex:/^[a-zA-Z0-9_]{3,20}$/D',
             ],
+            'saved_account' => ['required_without:username', 'string', 'regex:/^[1-9][0-9]{0,17}$/D'],
         ], [
             'username.regex' =>
                 'Gunakan username Roblox sepanjang 3–20 karakter.',
         ]);
 
         try {
-            $profile = $this->robloxLookup->profile(
-                $validated['username']
-            );
+            if (isset($validated['saved_account'])) {
+                $customer = $request->user('web');
+                abort_unless($customer && $customer->role === 'customer', 404);
+                $saved = $customer->savedGameAccounts()->whereHas('game', fn ($query) => $query->where('slug', 'roblox'))
+                    ->findOrFail($validated['saved_account']);
+                $profile = $this->robloxLookup->profileById($saved->game_user_id);
+            } else {
+                $profile = $this->robloxLookup->profile($validated['username']);
+            }
+            abort_unless(\App\Services\PlayerVerification::robloxIdentity($profile), 422, 'Identitas akun tidak valid.');
         } catch (HttpExceptionInterface $e) {
             return response()->json([
                 'message' => $e->getMessage(),

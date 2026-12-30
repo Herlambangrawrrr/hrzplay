@@ -204,5 +204,5 @@
     </div>
     @include('hrz-roblox.details')
 </div>
-<script defer src="{{ asset('hrz-roblox/form.js') }}?v=345"></script>
+<script defer src="{{ asset('hrz-roblox/form.js') }}?v=3472"></script>
 @endsection

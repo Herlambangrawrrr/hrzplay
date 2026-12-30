@@ -279,7 +279,7 @@ function invalidate() {
     async function lookup() {
         invalidate();
         const token = currentLookup, username = name.value.trim();
-        if (!namePattern.test(username)) {
+        if (!expectedPlayer && !namePattern.test(username)) {
             message(el('Profile'),'Gunakan 3–20 huruf, angka atau garis bawah, tanpa tanda @.','error');
             refresh();
             return;
@@ -289,10 +289,11 @@ function invalidate() {
         message(el('Profile'),'Mencari akun Roblox…');
         refresh();
         try {
-            const user = await post(form.dataset.profile, {username});
+            const user = await post(form.dataset.profile, expectedPlayer ? {saved_account: savedChoice.value} : {username});
             if (token !== currentLookup) return;
             if (!user.name || !user.proof) throw new Error('Akun belum bisa dicek.');
             if (expectedPlayer && String(user.id) !== expectedPlayer) throw new Error('Identitas akun berubah. Pilih isi manual dan periksa akun tujuan.');
+            if (expectedPlayer) name.value = user.name;
             pendingAccount = user;
             message(el('Profile'),'Akun ditemukan. Konfirmasi username untuk melanjutkan.');
             showPendingAccount();
@@ -438,7 +439,7 @@ function invalidate() {
             expectedPlayer = option?.dataset.player || '';
             name.value = option?.dataset.username || '';
             invalidate(); refresh();
-            if (expectedPlayer && namePattern.test(name.value)) lookup();
+            if (expectedPlayer) lookup();
         };
         savedChoice.addEventListener('change', selectSaved);
         if (savedChoice.value) selectSaved();

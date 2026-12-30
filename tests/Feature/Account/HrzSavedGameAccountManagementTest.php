@@ -76,4 +76,14 @@ final class HrzSavedGameAccountManagementTest extends TransactionCase
         $this->actingAs($this->owner)->delete(route('account.game-accounts.destroy',$a->id))->assertRedirect(route('account.game-accounts'));
         $this->assertDatabaseMissing('saved_game_accounts',['id'=>$a->id]);
     }
+    public function test_abnormal_route_ids_are_rejected_without_mutation(): void
+    {
+        $a = $this->account($this->owner);
+        $this->actingAs($this->owner);
+        foreach (['0', '-1', '0001', str_repeat('9', 40)] as $id) {
+            $this->patchJson(route('account.game-accounts.update', $id), ['label'=>'Changed','is_favorite'=>true])->assertNotFound();
+            $this->deleteJson(route('account.game-accounts.destroy', $id))->assertNotFound();
+        }
+        $this->assertDatabaseHas('saved_game_accounts', ['id'=>$a->id,'label'=>'PlayerOne']);
+    }
 }

@@ -81,6 +81,28 @@ final class RobloxLookupService
         }
     }
 
+    public function profileById(string $id): array
+    {
+        abort_unless(preg_match('/^[1-9][0-9]{0,19}$/D', $id), 422);
+        try {
+            $response = Http::acceptJson()->withoutRedirecting()
+                ->connectTimeout(6)->timeout(10)
+                ->get('https://users.roblox.com/v1/users/'.$id);
+            abort_if($response->status() === 429, 429, 'Batas pengecekan tercapai.');
+            abort_if($response->status() === 404, 422, 'Akun tidak ditemukan.');
+            abort_unless($response->successful(), 503, 'Roblox belum merespons.');
+            $data = $response->json();
+            abort_unless(is_array($data) && ($data['isBanned'] ?? null) === false
+                && (is_int($data['id'] ?? null) || is_string($data['id'] ?? null))
+                && (string) $data['id'] === $id, 422, 'Identitas akun tidak sesuai.');
+            $user = ['id'=>$id, 'name'=>$data['name'] ?? null, 'display'=>$data['displayName'] ?? null];
+            abort_unless(\App\Services\PlayerVerification::robloxIdentity($user), 422, 'Identitas akun tidak valid.');
+            return $user + ['avatar'=>$this->avatar($id)];
+        } catch (ConnectionException|GuzzleException) {
+            abort(503, 'Koneksi ke Roblox terputus. Coba cek lagi.');
+        }
+    }
+
     /**
      * Retrieve a Roblox player's avatar headshot.
      */
