@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Game;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,6 +21,10 @@ final class MlbbLookupController extends Controller
         ]);
         $send = static fn(array $body, int $code = 200) =>
             response()->json($body, $code)->header('Cache-Control', 'private, no-store');
+        if (!config('games.availability.mobile-legends', false) || !Game::query()
+            ->where('slug', 'mobile-legends')->where('is_active', true)->where('status', 'available')->exists()) {
+            return $send(['error'=>'game_unavailable'], 404);
+        }
         $key = trim((string) config('hrz_order.ggapi_key'));
         if ($key === '') {
             return $send(['error'=>'not_configured'], 503);

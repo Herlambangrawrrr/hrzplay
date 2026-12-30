@@ -86,4 +86,15 @@ final class HrzSavedGameAccountManagementTest extends TransactionCase
         }
         $this->assertDatabaseHas('saved_game_accounts', ['id'=>$a->id,'label'=>'PlayerOne']);
     }
+    public function test_unavailable_game_is_not_selectable_but_existing_account_remains_manageable(): void
+    {
+        $a = $this->account($this->owner);
+        $this->roblox->update(['status'=>'maintenance']);
+        $this->actingAs($this->owner)->get(route('account.game-accounts'))->assertOk()
+            ->assertViewHas('availableGames', fn ($games) => !$games->contains('slug', 'roblox'))
+            ->assertSee('PlayerOne');
+        $this->patch(route('account.game-accounts.update', $a->id), ['label'=>'Updated','is_favorite'=>true])->assertRedirect(route('account.game-accounts'));
+        $this->delete(route('account.game-accounts.destroy', $a->id))->assertRedirect(route('account.game-accounts'));
+        $this->assertDatabaseMissing('saved_game_accounts', ['id'=>$a->id]);
+    }
 }

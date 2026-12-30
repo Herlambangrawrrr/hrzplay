@@ -23,7 +23,7 @@ final class SavedGameAccountController extends Controller
             $fields = [$account->game?->name, $account->label, $account->username, $account->display_name, $account->game_user_id, $account->game_zone_id];
             return $q === '' || collect($fields)->contains(fn ($value) => mb_stripos((string) $value, $q) !== false);
         });
-        $availableGames = \App\Models\Game::query()->where('is_active', true)
+        $availableGames = \App\Models\Game::query()->where('is_active', true)->where('status', 'available')
             ->whereIn('slug', ['roblox', 'mobile-legends'])->orderBy('name')->get()
             ->filter(fn ($game) => config('games.availability.'.$game->slug, false));
         return view('account.game-accounts', ['availableGames'=>$availableGames, 'accounts'=>$accounts, 'total'=>$all->count(), 'q'=>$q, 'filter'=>$filter,

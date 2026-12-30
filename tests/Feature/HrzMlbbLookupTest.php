@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Game;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -15,6 +16,9 @@ class HrzMlbbLookupTest extends TestCase
     {
         parent::setUp();
         config(['cache.default'=>'array','session.driver'=>'array','hrz_order.ggapi_key'=>'fixture']);
+        $this->migrateSelected(['create_games_table']);
+        config(['games.availability.mobile-legends'=>true]);
+        Game::create(['name'=>'Mobile Legends','slug'=>'mobile-legends','category'=>'MOBA','status'=>'available','is_active'=>true]);
         Http::preventStrayRequests();
         $this->withCredentials()->withCookie(config('session.cookie'), Str::random(40));
     }
@@ -40,6 +44,22 @@ class HrzMlbbLookupTest extends TestCase
         $this->postJson(route('hrz.mlbb.lookup'), self::IDS+['nickname'=>'Fake'])->assertStatus(422);
         config(['hrz_order.ggapi_key'=>'']);
         $this->postJson(route('hrz.mlbb.lookup'), self::IDS)->assertStatus(503)->assertJsonMissingPath('proof');
+        Http::assertNothingSent();
+    }
+
+    public function test_unavailable_game_cannot_issue_proof_or_contact_provider(): void
+    {
+        Http::fake();
+        $game = Game::where('slug', 'mobile-legends')->firstOrFail();
+        config(['games.availability.mobile-legends'=>false]);
+        $this->postJson(route('hrz.mlbb.lookup'), self::IDS)->assertNotFound()->assertJsonPath('error','game_unavailable')->assertJsonMissingPath('proof');
+        config(['games.availability.mobile-legends'=>true]);
+        $game->update(['status'=>'maintenance']);
+        $this->postJson(route('hrz.mlbb.lookup'), self::IDS)->assertNotFound()->assertJsonMissingPath('proof');
+        $game->update(['status'=>'available','is_active'=>false]);
+        $this->postJson(route('hrz.mlbb.lookup'), self::IDS)->assertNotFound()->assertJsonMissingPath('proof');
+        $game->delete();
+        $this->postJson(route('hrz.mlbb.lookup'), self::IDS)->assertNotFound()->assertJsonMissingPath('proof');
         Http::assertNothingSent();
     }
 
