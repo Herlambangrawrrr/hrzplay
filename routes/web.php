@@ -150,9 +150,9 @@ Route::prefix('account')
         Route::get('/transactions', \App\Http\Controllers\Account\TransactionController::class)->name('transactions');
         Route::controller(\App\Http\Controllers\Account\SavedGameAccountController::class)->group(function () {
             Route::get('/game-accounts', 'index')->name('game-accounts');
-            Route::post('/game-accounts', 'store')->middleware('throttle:15,1,hrz-saved-store:')->name('game-accounts.store');
-            Route::patch('/game-accounts/{id}', 'update')->where('id', '[1-9][0-9]{0,17}')->middleware('throttle:30,1,hrz-saved-update:')->name('game-accounts.update');
-            Route::delete('/game-accounts/{id}', 'destroy')->where('id', '[1-9][0-9]{0,17}')->middleware('throttle:15,1,hrz-saved-delete:')->name('game-accounts.destroy');
+            Route::post('/game-accounts', 'store')->middleware('throttle:hrz-saved-store')->name('game-accounts.store');
+            Route::patch('/game-accounts/{id}', 'update')->where('id', '[1-9][0-9]{0,17}')->middleware('throttle:hrz-saved-update')->name('game-accounts.update');
+            Route::delete('/game-accounts/{id}', 'destroy')->where('id', '[1-9][0-9]{0,17}')->middleware('throttle:hrz-saved-delete')->name('game-accounts.destroy');
         });
     });
 
