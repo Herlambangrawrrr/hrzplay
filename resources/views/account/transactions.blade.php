@@ -4,7 +4,7 @@
 @section('account.breadcrumb', __('account.transaction_history'))
 @push('styles')
 <link rel="stylesheet"
-    href="{{ asset('assets/account/transactions.css') }}?v=3.7.4.4-rc1">
+    href="{{ asset('assets/account/transactions.css') }}?v=3.7.4.7.2-rc1">
 @endpush
 
 @push('scripts')

@@ -36,7 +36,7 @@
     border: 1px solid var(--border-control);
     border-radius: var(--ha-radius);
     color: var(--ha-muted);
-    transition: border-color var(--motion-fast) ease;
+    transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
 }
 
 #hrzAccount .ha-filter-search {
@@ -325,7 +325,16 @@
 /* Transaction history rows */
 #hrzAccount .ha-history-month + .ha-history-month { margin-top: var(--space-6); }
 #hrzAccount .ha-history-month h2 { font-size: var(--type-control); }
-#hrzAccount .ha-history-month .ha-orders { margin-top: var(--space-2); }
+#hrzAccount .ha-history-month .ha-orders {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    border-top: 0;
+}
+#hrzAccount .ha-history-month .ha-orders > li {
+    min-width: 0;
+    border-bottom: 0;
+}
 #hrzAccount .ha-tx-row {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) minmax(9rem, auto) minmax(8rem, auto);
@@ -334,13 +343,19 @@
         "icon code date invoice";
     align-items: center;
     gap: var(--space-1) var(--space-4);
-    padding-block: var(--space-4) var(--space-2);
+    min-width: 0;
+    padding: var(--space-3) var(--space-4) var(--space-2);
+    background: var(--ha-paper);
+    border: 1px solid var(--ha-line);
+    border-radius: var(--radius-md);
+    transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
 }
 #hrzAccount .ha-tx-main,
 #hrzAccount .ha-tx-meta,
 #hrzAccount .ha-tx-footer { display: contents; }
 #hrzAccount .ha-tx-main .ha-cover { grid-area: icon; align-self: start; width: 100%; }
-#hrzAccount .ha-tx-product { grid-area: product; }
+#hrzAccount .ha-tx-product { grid-area: product; min-width: 0; overflow-wrap: anywhere; }
+#hrzAccount .ha-tx-product h3 { font-size: var(--type-control); line-height: 1.4; font-weight: var(--weight-heading); }
 #hrzAccount .ha-tx-detail {
     display: flex;
     flex-wrap: wrap;
@@ -366,23 +381,52 @@
 }
 #hrzAccount .ha-tx-status {
     grid-area: state;
+    justify-self: end;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     text-align: end;
     font-weight: var(--weight-action);
     font-size: var(--type-small);
 }
-#hrzAccount .ha-tx-footer .ha-code { grid-area: code; justify-self: start; color: var(--ha-muted); }
-#hrzAccount .ha-tx-footer .ha-code bdi { font-size: var(--type-small); }
-#hrzAccount .ha-tx-footer .ha-copy { min-height: var(--control-min); }
+#hrzAccount .ha-tx-status::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    align-self: center;
+    border-radius: 50%;
+    background: currentColor;
+}
+#hrzAccount .ha-tx-footer .ha-code { grid-area: code; justify-self: start; min-width: 0; color: var(--ha-muted); }
+#hrzAccount .ha-tx-footer .ha-code bdi { font-size: var(--type-small); overflow-wrap: anywhere; }
+#hrzAccount .ha-tx-footer .ha-copy { min-height: var(--control-min); transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
 #hrzAccount .ha-tx-action {
     grid-area: invoice;
     justify-self: end;
     display: inline-flex;
     align-items: center;
     min-height: var(--control-min);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--accent-subtle);
     color: var(--ha-accent);
     font-weight: var(--weight-action);
+    text-align: center;
+    transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
 }
-#hrzAccount .ha-tx-action:hover { text-decoration: underline; text-underline-offset: 4px; }
+#hrzAccount .ha-tx-row:focus-within { border-color: var(--border-hover); }
+#hrzAccount .ha-tx-action:focus-visible,
+#hrzAccount .ha-tx-footer .ha-copy:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+    #hrzAccount .ha-tx-row:hover { background: var(--surface-alt); border-color: var(--border-hover); }
+    #hrzAccount .ha-tx-action:hover { background: var(--ha-accent); color: var(--text-on-accent); }
+    #hrzAccount .ha-tx-footer .ha-copy:hover { background: var(--accent-subtle); }
+    #hrzAccount .ha-filter-search:hover,
+    #hrzAccount .ha-filter-period:hover { border-color: var(--border-hover); }
+}
 
 #hrzAccount .ha-history-empty {
     display: grid;
@@ -461,6 +505,7 @@
             "date date state"
             "code code invoice";
         gap: var(--space-2);
+        padding-inline: var(--space-3);
     }
     #hrzAccount .ha-tx-meta :is(time, .ha-tx-date) { justify-self: start; }
     #hrzAccount .ha-tx-status { max-width: 38cqi; justify-self: end; }
@@ -498,7 +543,10 @@
 @media (prefers-reduced-motion: reduce) {
     #hrzAccount .ha-filter-search,
     #hrzAccount .ha-filter-period,
-    #hrzAccount .ha-status-tab span {
+    #hrzAccount .ha-status-tab span,
+    #hrzAccount .ha-tx-row,
+    #hrzAccount .ha-tx-action,
+    #hrzAccount .ha-tx-footer .ha-copy {
         transition: none;
     }
 }
