@@ -7,8 +7,8 @@
     <span data-ha-en="Security">{{ __('account.security') }}</span>
 @endsection
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.6-rc1">
-    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.4.6-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.7.4-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.4.7.4-rc1">
 @endpush
 
 @section('account.content')
@@ -83,7 +83,10 @@
             <p data-ha-en="Manage your Google connection in Profile.">{{ __('account.manage_your_google_connection_in_profile') }}</p>
         </div>
         <div class="hs-pair">
-            <strong @class(['hp-confirmed' => $linked]) data-ha-en="{{ $linked ? 'Connected' : 'Not connected' }}">{{ request()->cookie('hrz_locale') === 'en' ? (($linked ? 'Connected' : 'Not connected')) : (($linked ? 'Terhubung' : 'Belum terhubung')) }}</strong>
+            <div class="hp-provider">
+                @include('account.partials.settings-icon', ['icon' => 'google'])
+                <strong @class(['hp-confirmed' => $linked]) data-ha-en="{{ $linked ? 'Connected' : 'Not connected' }}">{{ request()->cookie('hrz_locale') === 'en' ? (($linked ? 'Connected' : 'Not connected')) : (($linked ? 'Terhubung' : 'Belum terhubung')) }}</strong>
+            </div>
             <a class="ha-link" href="{{ route('account.profile') }}#hp-google" data-ha-en="Manage in Profile">{{ __('account.manage_in_profile') }}</a>
         </div>
     </section>
@@ -95,21 +98,28 @@
         <div>
             <ul class="hs-devices" role="list">
                 @foreach ($devices as $i => $device)
-                    <li>
-                        <div class="hs-pair">
-                            <strong id="hs-browser-{{ $i }}">{{ $device['browser'] }}{{ $device['os'] ? ' · '.$device['os'] : '' }}</strong>
-                            @if (!$device['ref'])
-                                <span class="hp-confirmed" data-ha-en="This session">{{ __('account.this_session') }}</span>
-                            @endif
+                    <li @class(['hs-current' => !$device['ref']])>
+                        <div class="hs-device-body">
+                            @include('account.partials.settings-icon', ['icon' => match ($device['category'][1]) {
+                                'Phone' => 'phone', 'Tablet' => 'tablet', 'Computer' => 'monitor', default => 'device',
+                            }])
+                            <div class="hs-device-content">
+                                <div class="hs-pair">
+                                    <strong id="hs-browser-{{ $i }}">{{ $device['browser'] }}{{ $device['os'] ? ' · '.$device['os'] : '' }}</strong>
+                                    @if (!$device['ref'])
+                                        <span class="hp-confirmed hp-status" data-ha-en="This session">{{ __('account.this_session') }}</span>
+                                    @endif
+                                </div>
+                                <small><span data-ha-en="{{ $device['category'][1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($device['category'][1])) : (($device['category'][0])) }}</span>{{ $device['masked'] ? ' · IP '.$device['masked'] : '' }}</small>
+                                @if ($device['ref'])
+                                    @php $lastActive = date_create_immutable('@'.$device['time'])->setTimezone(new DateTimeZone('Asia/Jakarta')); @endphp
+                                    <small id="hs-seen-{{ $i }}"><span data-ha-en="Last active">{{ __('account.last_active') }}</span> · <time datetime="{{ $lastActive->format('c') }}">{{ $lastActive->format('d/m/Y H:i') }} WIB</time></small>
+                                    @if ($local !== false)
+                                        @include('account.security.revoke', ['target' => $device['ref'], 'proof' => $device['proof'], 'key' => $i])
+                                    @endif
+                                @endif
+                            </div>
                         </div>
-                        <small><span data-ha-en="{{ $device['category'][1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($device['category'][1])) : (($device['category'][0])) }}</span>{{ $device['masked'] ? ' · IP '.$device['masked'] : '' }}</small>
-                        @if ($device['ref'])
-                            @php $lastActive = date_create_immutable('@'.$device['time'])->setTimezone(new DateTimeZone('Asia/Jakarta')); @endphp
-                            <small id="hs-seen-{{ $i }}"><span data-ha-en="Last active">{{ __('account.last_active') }}</span> · <time datetime="{{ $lastActive->format('c') }}">{{ $lastActive->format('d/m/Y H:i') }} WIB</time></small>
-                            @if ($local !== false)
-                                @include('account.security.revoke', ['target' => $device['ref'], 'proof' => $device['proof'], 'key' => $i])
-                            @endif
-                        @endif
                     </li>
                 @endforeach
             </ul>
@@ -134,7 +144,16 @@
                         $labels = \App\Services\Account\SecurityEvent::from($event->kind)->labels();
                         $at = date_create_immutable('@'.$event->occurred_at)->setTimezone(new DateTimeZone('Asia/Jakarta'));
                     @endphp
-                    <li class="hs-pair">
+                    <li class="hs-pair hs-event">
+                        @include('account.partials.settings-icon', ['icon' => match ($event->kind) {
+                            'login', 'remembered' => 'sign-in',
+                            'logout' => 'sign-out',
+                            'revoked', 'others_revoked' => 'session-revoked',
+                            'password_set', 'password_changed', 'password_reset' => 'key',
+                            'email_verified', 'email_changed' => 'mail',
+                            'google_linked', 'google_unlinked' => 'google',
+                            default => 'shield',
+                        }])
                         <span data-ha-en="{{ $labels[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($labels[1])) : (($labels[0])) }}</span>
                         <time datetime="{{ $at->format('c') }}">{{ $at->format('d/m/Y H:i') }} WIB</time>
                     </li>

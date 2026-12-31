@@ -1,8 +1,11 @@
+<div class="hp-provider">
+    @include('account.partials.settings-icon', ['icon' => 'google'])
 @if ($linked)
     <strong class="hp-confirmed" data-ha-en="Connected">{{ __('account.connected') }}</strong>
 @else
     <strong data-ha-en="Not connected">{{ __('account.not_connected') }}</strong>
 @endif
+</div>
 
 @if ($googleStep)
     <div class="hp-flow hp-pending">

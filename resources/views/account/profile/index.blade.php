@@ -8,7 +8,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.6-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.7.4-rc1">
 @endpush
 
 @section('account.content')
@@ -69,9 +69,9 @@
                 <bdi class="hp-address">{{ $customer['email'] }}</bdi>
             </details>
             @if ($customer['email_verified'])
-                <p class="hp-confirmed" data-ha-en="Email verified">{{ __('account.email_verified') }}</p>
+                <p class="hp-confirmed hp-status" data-ha-en="Email verified">{{ __('account.email_verified') }}</p>
             @else
-                <p class="hp-unverified" data-ha-en="Email not verified">{{ __('account.email_not_verified') }}</p>
+                <p class="hp-unverified hp-status" data-ha-en="Email not verified">{{ __('account.email_not_verified') }}</p>
             @endif
             @include('account.profile.email')
         </div>
