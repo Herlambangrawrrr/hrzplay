@@ -27,7 +27,7 @@
         </div>
     </header>
     @if (session('profile_notice'))
-        <p class="hp-notice" role="status" tabindex="-1" data-profile-focus>@include('account.partials.feedback', ['group' => 'profile_feedback', 'text' => session('profile_notice')])</p>
+        <p class="hp-notice" role="status">@include('account.partials.feedback', ['group' => 'profile_feedback', 'text' => session('profile_notice')])</p>
     @endif
     @if ($errors->has('identity'))
         <p id="hp-identity-error" class="hp-error" role="alert" tabindex="-1" data-profile-focus>@include('account.partials.feedback', ['group' => 'profile_feedback', 'text' => $errors->first('identity')])</p>

@@ -1,0 +1,106 @@
+/* Shared account feedback and native dialog presentation. */
+#hrzAccount .ha-settings > :is(.hp-notice,.hp-error),
+#hrzAccount .ha-saved > :is(.ha-saved-notice,.ha-saved-error) {
+    position: relative;
+    padding: 14px 16px 14px 48px;
+    border: 1px solid var(--ha-line);
+    border-radius: 12px;
+    background: var(--ha-paper);
+    line-height: 1.55;
+}
+#hrzAccount .ha-settings > :is(.hp-notice,.hp-error)::before,
+#hrzAccount .ha-saved > :is(.ha-saved-notice,.ha-saved-error)::before {
+    content: '✓';
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-weight: 700;
+}
+#hrzAccount .ha-settings > .hp-error::before,
+#hrzAccount .ha-saved > .ha-saved-error::before { content: '!'; }
+#hrzAccount .ha-settings .ha-settings-dialog:modal,
+#hrzAccount .ha-saved .ha-saved-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(480px, calc(100% - 32px));
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(18px, 4vw, 28px);
+    border: 1px solid var(--ha-line);
+    border-radius: 18px;
+    background: var(--ha-paper);
+    color: var(--ha-ink);
+    box-shadow: 0 24px 80px rgba(0,0,0,.45);
+}
+#hrzAccount :is(.ha-settings-dialog,.ha-saved-dialog)::backdrop {
+    background: rgba(5,8,12,.76);
+    backdrop-filter: blur(3px);
+}
+#hrzAccount .ha-settings-dialog .ha-dialog-header,
+#hrzAccount .ha-saved-dialog .ha-saved-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ha-line);
+}
+#hrzAccount :is(.ha-dialog-header,.ha-saved-dialog-head) h2 { font-size: 1.25rem; }
+#hrzAccount .ha-dialog-header .ha-dialog-close,
+#hrzAccount .ha-saved-dialog-head button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    color: var(--ha-muted);
+    font-size: 1.5rem;
+}
+#hrzAccount .ha-settings-dialog .ha-dialog-body { margin: 0; }
+#hrzAccount .ha-settings-dialog .ha-primary { margin-top: 16px; }
+#hrzAccount .ha-settings-dialog :is(input,button,a) { scroll-margin-block: 12px; }
+@media (hover: hover) {
+    #hrzAccount :is(.ha-dialog-close,.ha-saved-dialog-head button):hover { color: var(--ha-ink); background: var(--surface-light); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #hrzAccount .ha-settings .ha-settings-dialog:modal,
+    #hrzAccount .ha-saved .ha-saved-dialog[open] { animation: haDialogEnter 180ms ease-out; }
+    @keyframes haDialogEnter { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+    #hrzAccount :is(.ha-primary,.ha-saved-button,.ha-tx-action):enabled:active { transform: translateY(1px); }
+}
+
+/* Non-modal fallback preserves server validation and no-JS form access. */
+#hrzAccount .ha-settings-dialog:not(:modal)[open] {
+    position: static; width: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
+}
+#hrzAccount .ha-settings-dialog:not(:modal) .ha-dialog-header { display: none; }
+#hrzAccount .ha-dialog-close[hidden] { display: none; }
+#hrzAccount .ha-toast {
+    position: fixed; z-index: 1000; inset-inline-end: 24px; bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+    width: min(420px, calc(100% - 32px)); padding: 14px 16px;
+    background: var(--surface); border: 1px solid var(--border-control);
+    border-radius: var(--radius-md); box-shadow: var(--shadow-card);
+}
+#hrzAccount .ha-toast::before { content: '✓'; color: var(--success); flex: none; }
+#hrzAccount .ha-toast :is(.hp-notice,.ha-saved-notice) {
+    flex: 1; margin: 0; padding: 0; border: 0; background: transparent; color: var(--success);
+}
+#hrzAccount .ha-toast button { flex: none; min-width: 44px; min-height: 44px; color: var(--ha-muted); font-size: 1.4rem; }
+@media (max-width: 960px) {
+    #hrzAccount .ha-toast { inset-inline: 16px; margin-inline: auto; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #hrzAccount .ha-toast { animation: haDialogEnter 180ms ease-out; }
+}

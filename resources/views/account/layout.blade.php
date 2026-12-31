@@ -7,6 +7,10 @@
         href="{{ asset('assets/account/account.css') }}?v=3.7.4.3-rc1">
 @endprepend
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/account/dialogs.css') }}?v=3.7.4.7.5-rc2">
+@endpush
+
 @section('content')
     <main id="hrzAccount"
         aria-labelledby="haTitle"
@@ -98,4 +102,5 @@
         src="{{ asset('assets/account/account.js') }}?v=3.7.4.2-rc1"
         defer>
     </script>
+    <script src="{{ asset('assets/account/settings-dialog.js') }}?v=3.7.4.7.5-rc2" defer></script>
 @endpush

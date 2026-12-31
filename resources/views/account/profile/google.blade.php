@@ -34,8 +34,13 @@
         </form>
     </div>
 @elseif ($linked)
-    <details class="hp-flow">
+    <details class="hp-flow" data-ha-modal>
         <summary data-ha-en="Manage connection">{{ __('account.manage_connection') }}</summary>
+        <dialog open data-lenis-prevent class="ha-settings-dialog" aria-labelledby="hp-google-modal">
+            <div class="ha-dialog-header">
+                <h2 id="hp-google-modal"><span data-ha-en="Manage connection">{{ __('account.manage_connection') }}</span></h2>
+                <button type="button" class="ha-dialog-close" data-ha-close hidden aria-label="{{ __('account.cancel') }}" data-ha-aria-en="Cancel">×</button>
+            </div>
         <p data-ha-en="Verify your HRZPLAY password to enable disconnection. If you do not have one, sign out and use Forgot password.">{{ __('account.verify_your_hrzplay_password_to_enable_disconnection_if_you_do_not_have_one_sign_out_and_use_forgot_password') }}</p>
         <form method="POST" action="{{ route('account.profile.google.prepare') }}">
             @csrf
@@ -43,6 +48,7 @@
             <input type="password" id="hp-current-password" name="current_password" required autocomplete="current-password">
             <button type="submit" class="ha-primary ha-secondary" data-ha-en="Verify password">{{ __('account.verify_password') }}</button>
         </form>
+            </dialog>
     </details>
 @elseif ($googleReady)
     <p data-ha-en="Choose the Google account with the same email and confirm with your HRZPLAY password.">{{ __('account.choose_the_google_account_with_the_same_email_and_confirm_with_your_hrzplay_password') }}</p>

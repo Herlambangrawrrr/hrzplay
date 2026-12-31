@@ -19,7 +19,7 @@
 @elseif ($linked && $customer['email_verified'])
     <p data-ha-en="Disconnect Google before changing your email.">{{ __('account.disconnect_google_before_changing_your_email') }}</p>
 @else
-    <details class="hp-flow">
+    <details class="hp-flow" data-ha-modal>
         <summary>
             @if ($linked)
                 <span data-ha-en="Verify this address">{{ __('account.verify_this_address') }}</span>
@@ -29,6 +29,19 @@
                 <span data-ha-en="Verify or change email">{{ __('account.verify_or_change_email') }}</span>
             @endif
         </summary>
+        <dialog open data-lenis-prevent class="ha-settings-dialog" aria-labelledby="hp-email-modal">
+            <div class="ha-dialog-header">
+                <h2 id="hp-email-modal">
+            @if ($linked)
+                <span data-ha-en="Verify this address">{{ __('account.verify_this_address') }}</span>
+            @elseif ($customer['email_verified'])
+                <span data-ha-en="Change email">{{ __('account.change_email') }}</span>
+            @else
+                <span data-ha-en="Verify or change email">{{ __('account.verify_or_change_email') }}</span>
+            @endif
+        </h2>
+                <button type="button" class="ha-dialog-close" data-ha-close hidden aria-label="{{ __('account.cancel') }}" data-ha-aria-en="Cancel">×</button>
+            </div>
         <form method="POST" action="{{ route('account.profile.email.issue') }}">
             @csrf
             @if ($linked)
@@ -44,5 +57,6 @@
             <input type="password" id="hp-mail-password" name="current_password" required autocomplete="current-password">
             <button class="ha-primary" type="submit" data-ha-en="Send code">{{ __('account.send_code') }}</button>
         </form>
+            </dialog>
     </details>
 @endif

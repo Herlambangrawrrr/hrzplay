@@ -33,7 +33,7 @@
                 default => ['Sesi yang dipilih sudah ditutup.', 'Selected session closed.'],
             };
         @endphp
-        <p class="hp-notice" role="status" tabindex="-1" data-hs-focus data-ha-en="{{ $notice[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($notice[1])) : (($notice[0])) }}</p>
+        <p class="hp-notice" role="status" data-ha-en="{{ $notice[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($notice[1])) : (($notice[0])) }}</p>
     @endif
     <section aria-labelledby="hs-password">
         <div>
@@ -43,8 +43,13 @@
         <div>
             <strong><bdi>{{ $customer['masked_email'] }}</bdi></strong>
             @if ($local !== false)
-                <details @if($errors->hasAny(['security', 'password', 'password_confirmation'])) open @endif>
+                <details data-ha-modal @if($errors->hasAny(['security', 'password', 'password_confirmation'])) open @endif>
                     <summary data-ha-en="Change password">{{ __('account.change_password') }}</summary>
+                    <dialog open class="ha-settings-dialog" aria-labelledby="hs-password-modal" data-lenis-prevent>
+                        <div class="ha-dialog-header">
+                            <h2 id="hs-password-modal" data-ha-en="Change password">{{ __('account.change_password') }}</h2>
+                            <button type="button" class="ha-dialog-close" data-ha-close hidden aria-label="{{ __('account.cancel') }}" data-ha-aria-en="Cancel">×</button>
+                        </div>
                     <form method="POST" action="{{ route('account.security.password') }}">
                         @csrf
                         @method('PUT')
@@ -57,6 +62,7 @@
                             <button class="ha-primary" data-ha-en="Save password">{{ __('account.save_password') }}</button>
                         </div>
                     </form>
+                    </dialog>
                 </details>
             @endif
             @if ($linked && $local !== true)
