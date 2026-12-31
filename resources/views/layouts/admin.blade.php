@@ -552,7 +552,7 @@ button, input, select, textarea { font: inherit; }
                 </div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST">
+            <form id="adminLogoutForm" action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="top-button logout-button" title="Logout">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
@@ -571,6 +571,39 @@ button, input, select, textarea { font: inherit; }
 @stack('modals')
 
 <script>
+    // Prevent repeated administrator logout submissions.
+(function initAdminLogoutGuard() {
+    const form = document.getElementById('adminLogoutForm');
+
+    if (!form) return;
+
+    const button = form.querySelector('button[type="submit"]');
+
+    let submitting = false;
+
+    form.addEventListener('submit', (event) => {
+        if (submitting) {
+            event.preventDefault();
+            return;
+        }
+
+        submitting = true;
+
+        if (button) {
+            button.disabled = true;
+            button.setAttribute('aria-busy', 'true');
+        }
+    });
+
+    window.addEventListener('pageshow', () => {
+        submitting = false;
+
+        if (button) {
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
+        }
+    });
+})();
     // Shared responsive sidebar for every admin page.
     (function initAdminSidebar() {
         const sidebar = document.getElementById('sidebar');

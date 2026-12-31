@@ -1,13 +1,13 @@
 @extends('layouts.storefront')
 
-@section('title', $news->title . ' — HRZPLAY')
-@section('description', $news->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($news->content), 155))
+@section('title', $news->localized_title . ' — HRZPLAY')
+@section('description', $news->localized_excerpt ?: \Illuminate\Support\Str::limit(strip_tags($news->localized_content), 155))
 
 @section('content')
 @php
-    $readingMinutes = max(1, (int) ceil(str_word_count(strip_tags($news->content)) / 200));
-    $publishedDate = $news->published_at?->locale('id')->translatedFormat('d F Y');
-    $authorName = $news->author?->name ?? 'Tim HRZPLAY';
+    $readingMinutes = max(1, (int) ceil(str_word_count(strip_tags($news->localized_content)) / 200));
+    $publishedDate = $news->published_at?->copy()->setTimezone('Asia/Jakarta')->locale(app()->getLocale())->translatedFormat('d F Y');
+    $authorName = $news->author?->name ?? __('news.team');
     $articleUrl = route('news.show', $news->slug);
 @endphp
 
@@ -226,13 +226,13 @@
     }
 </style>
 
-<main id="hrzNewsDetail" class="hnd{{ $relatedNews->isEmpty() ? ' hnd-single' : '' }}" lang="id">
-    <nav class="hnd-crumb" aria-label="Lokasi halaman">
-        <a href="{{ route('home') }}">Beranda</a>
+<main id="hrzNewsDetail" class="hnd{{ $relatedNews->isEmpty() ? ' hnd-single' : '' }}" lang="{{ app()->getLocale() }}">
+    <nav class="hnd-crumb" aria-label="{{ __('news.location') }}">
+        <a href="{{ route('home') }}">{{ __('news.home') }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('news.index') }}">Berita &amp; Info Gaming</a>
+        <a href="{{ route('news.index') }}">{{ __('news.heading') }}</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{{ $news->title }}</span>
+        <span aria-current="page" lang="{{ $news->content_locale }}">{{ $news->localized_title }}</span>
     </nav>
 
     <div class="hnd-layout">
@@ -246,14 +246,17 @@
                             </a>
                         @endif
                         @if ($news->is_featured)
-                            <span class="hnd-pick">Pilihan editor</span>
+                            <span class="hnd-pick">{{ __('news.pick') }}</span>
                         @endif
                     </div>
                 @endif
 
-                <h1 id="hndArticleTitle">{{ $news->title }}</h1>
-                @if ($news->excerpt)
-                    <p class="hnd-deck">{{ $news->excerpt }}</p>
+                @if (app()->getLocale() === 'en' && $news->content_locale === 'id')
+                    <p>{{ __('news.fallback') }}</p>
+                @endif
+                <h1 id="hndArticleTitle" lang="{{ $news->content_locale }}">{{ $news->localized_title }}</h1>
+                @if ($news->localized_excerpt)
+                    <p class="hnd-deck" lang="{{ $news->content_locale }}">{{ $news->localized_excerpt }}</p>
                 @endif
 
                 <div class="hnd-tools hrz-article-engagement">
@@ -272,43 +275,43 @@
                                         <circle cx="12" cy="12" r="9"></circle>
                                         <path d="M12 7v5l3 2"></path>
                                     </svg>
-                                    {{ $readingMinutes }} menit baca
+                                    {{ trans_choice('news.minutes', $readingMinutes) }}
                                 </span>
-                                <span class="hnd-views" title="Jumlah tayangan artikel">
+                                <span class="hnd-views" title="{{ __('news.views_title') }}">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path>
                                         <circle cx="12" cy="12" r="3"></circle>
                                     </svg>
-                                    {{ number_format((int) $news->views_count, 0, ',', '.') }}
-                                    <span class="hnd-views-label">kali dibaca</span>
+                                    {{ number_format((int) $news->views_count, 0, app()->getLocale() === 'en' ? '.' : ',', app()->getLocale() === 'en' ? ',' : '.') }}
+                                    <span class="hnd-views-label">{{ trans_choice('news.views', $news->views_count) }}</span>
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="hnd-share" role="group" aria-label="Bagikan artikel">
-                        <span class="hnd-share-label" aria-hidden="true">Bagikan</span>
-                        <a href="https://wa.me/?text={{ rawurlencode($news->title . ' ' . $articleUrl) }}"
-                           target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke WhatsApp" title="WhatsApp">
+                    <div class="hnd-share" role="group" aria-label="{{ __('news.share_article') }}">
+                        <span class="hnd-share-label" aria-hidden="true">{{ __('news.share') }}</span>
+                        <a href="https://wa.me/?text={{ rawurlencode($news->localized_title . ' ' . $articleUrl) }}"
+                           target="_blank" rel="noopener noreferrer" aria-label="{{ __('news.whatsapp') }}" title="WhatsApp">
                             <svg class="hnd-whatsapp" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M21 11.7a9 9 0 0 1-13.2 8L3 21l1.3-4.7A9 9 0 1 1 21 11.7Z"></path>
                                 <path class="hnd-solid" d="M8.5 8.2c.4-.8.8-.8 1.1-.8h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.1.4 0 .6.6 1.1 1.5 1.9 2.6 2.5.2.1.4.1.5-.1l.8-1c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .5-.3 1.2-.8 1.6-.5.4-1.1.6-1.8.5-1.3-.2-2.8-.9-4.3-2.3-1.2-1.1-2.1-2.5-2.4-3.6-.2-.8.1-1.7.5-2.1Z"></path>
                             </svg>
                         </a>
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ rawurlencode($articleUrl) }}"
-                           target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke Facebook" title="Facebook">
+                           target="_blank" rel="noopener noreferrer" aria-label="{{ __('news.facebook') }}" title="Facebook">
                             <svg class="hnd-solid" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M22 12A10 10 0 1 0 10.44 21.88v-7H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.88h-2.33v7A10 10 0 0 0 22 12Z"></path>
                             </svg>
                         </a>
-                        <a href="https://twitter.com/intent/tweet?text={{ rawurlencode($news->title) }}&amp;url={{ rawurlencode($articleUrl) }}"
-                           target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke X" title="X">
+                        <a href="https://twitter.com/intent/tweet?text={{ rawurlencode($news->localized_title) }}&amp;url={{ rawurlencode($articleUrl) }}"
+                           target="_blank" rel="noopener noreferrer" aria-label="{{ __('news.x') }}" title="X">
                             <svg class="hnd-solid" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill-rule="evenodd" d="M3 3h5.7l4.61 6.55L19 3h1.95l-6.76 7.77L21.4 21h-5.7l-4.94-7.02L4.65 21H2.7l7.18-8.24L3 3Zm2.8 1.5 10.68 15h2.16L7.96 4.5H5.8Z"></path>
                             </svg>
                         </a>
-                        <button type="button" data-copy-article-url="{{ $articleUrl }}"
-                                aria-label="Salin tautan artikel" title="Salin tautan">
+                        <button type="button" data-copy-article-url="{{ $articleUrl }}" data-copy-success="{{ __('news.copied') }}" data-copy-failure="{{ __('news.copy_failed') }}" data-copy-label="{{ __('news.copy') }}"
+                                aria-label="{{ __('news.copy') }}" title="{{ __('news.copy_title') }}">
                             <svg class="hnd-copy" viewBox="0 0 24 24" aria-hidden="true">
                                 <rect x="8" y="8" width="12" height="12" rx="2"></rect>
                                 <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
@@ -325,25 +328,25 @@
             @if ($news->thumbnail)
                 <figure class="hnd-cover">
                     <img src="{{ asset('storage/' . $news->thumbnail) }}"
-                         alt="{{ $news->thumbnail_alt ?: $news->title }}" fetchpriority="high">
+                         alt="{{ $news->localized_alt }}" fetchpriority="high">
                 </figure>
             @endif
 
-            <div class="hnd-body">
-                {!! \Illuminate\Support\Str::markdown($news->content, [
+            <div class="hnd-body" lang="{{ $news->content_locale }}">
+                {!! \Illuminate\Support\Str::markdown($news->localized_content, [
                     'html_input' => 'strip',
                     'allow_unsafe_links' => false,
                 ]) !!}
             </div>
 
-            <nav class="hnd-end" aria-label="Navigasi setelah artikel">
-                <a href="{{ route('news.index') }}">Kembali ke berita</a>
+            <nav class="hnd-end" aria-label="{{ __('news.end_nav') }}">
+                <a href="{{ route('news.index') }}">{{ __('news.back') }}</a>
             </nav>
         </article>
 
         @if ($relatedNews->isNotEmpty())
             <aside class="hnd-related" aria-labelledby="hndRelatedTitle">
-                <h2 id="hndRelatedTitle">Artikel terkait</h2>
+                <h2 id="hndRelatedTitle">{{ __('news.related') }}</h2>
                 <div class="hnd-list">
                     @foreach ($relatedNews as $item)
                         <article>
@@ -351,16 +354,16 @@
                                aria-labelledby="hndStory{{ $loop->iteration }}">
                                 @if ($item->thumbnail)
                                     <img class="hnd-thumb" src="{{ asset('storage/' . $item->thumbnail) }}"
-                                         alt="{{ $item->thumbnail_alt ?: $item->title }}" loading="lazy" decoding="async">
+                                         alt="{{ $item->localized_alt }}" loading="lazy" decoding="async">
                                 @endif
                                 <div>
                                     @if ($item->category_label)
                                         <span class="hnd-topic">{{ $item->category_label }}</span>
                                     @endif
-                                    <h3 id="hndStory{{ $loop->iteration }}">{{ $item->title }}</h3>
+                                    <h3 id="hndStory{{ $loop->iteration }}"><span lang="{{ $item->content_locale }}">{{ $item->localized_title }}</span></h3>
                                     @if ($item->published_at)
                                         <time datetime="{{ $item->published_at->toIso8601String() }}">
-                                            {{ $item->published_at->locale('id')->translatedFormat('d M Y') }}
+                                            {{ $item->published_at->copy()->setTimezone('Asia/Jakarta')->locale(app()->getLocale())->translatedFormat('d M Y') }}
                                         </time>
                                     @endif
                                 </div>

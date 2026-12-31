@@ -268,12 +268,12 @@
 
 </style>
 
-<footer class="hfp" aria-label="Informasi HRZPLAY" lang="id">
+<footer class="hfp" aria-label="{{ __('shared.hrzplay_information') }}" lang="{{ app()->getLocale() }}">
     <div class="hfp-matrix-area" data-footer-matrix>
         <canvas class="hfp-matrix" aria-hidden="true"></canvas>
         <div class="hfp-wrap hfp-grid">
             <div class="hfp-company">
-                <a class="hfp-brand" href="{{ $hfHome }}" aria-label="HRZPLAY, kembali ke beranda">
+                <a class="hfp-brand" href="{{ $hfHome }}" aria-label="{{ __('shared.hrzplay_home') }}">
                     @if (is_file(public_path($hfLogo)))
                         <img src="{{ asset($hfLogo) }}" alt="" width="76" height="38" loading="lazy" decoding="async">
                     @endif
@@ -283,16 +283,16 @@
                     {{ $hfStreet }}<br>
                     {{ $hfCity }}
                 </address>
-                <a class="hfp-map" href="{{ $hfMap }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat alamat usaha di Google Maps, buka tab baru">
+                <a class="hfp-map" href="{{ $hfMap }}" target="_blank" rel="noopener noreferrer" aria-label="{{ __('shared.view_business_address_on_google_maps_opens_a_new_tab') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
                         <circle cx="12" cy="10" r="2.4"/>
-                    </svg>{{ request()->cookie('hrz_locale') === 'en' ? 'View on Google Maps' : 'Lihat di Google Maps' }}</a>
+                    </svg>{{ __('shared.view_on_google_maps') }}</a>
 
             </div>
 
             <nav class="hfp-column" aria-labelledby="hfpGames">
-                <h2 id="hfpGames">Game Populer</h2>
+                <h2 id="hfpGames">{{ __('shared.popular_games') }}</h2>
                 <ul>
                     @foreach ($hfFeatured as $hfSlug => $hfName)
                         <li><a href="{{ route('games.show', $hfSlug) }}">{{ $hfName }}</a></li>
@@ -307,33 +307,33 @@
                 </ul>
             </nav>
             <section class="hfp-column hfp-help" aria-labelledby="hfpHelp">
-                <h2 id="hfpHelp">Pusat Bantuan</h2>
+                <h2 id="hfpHelp">{{ __('shared.help_center') }}</h2>
                 <ul>
-                    <li><a href="{{ $hfHome }}#cara-topup">{{ request()->cookie('hrz_locale') === 'en' ? 'How to top up' : 'Cara top up' }}</a></li>
-                    <li><a href="{{ $hfHome }}#faq">{{ request()->cookie('hrz_locale') === 'en' ? 'FAQ' : 'Pertanyaan umum' }}</a></li>
+                    <li><a href="{{ $hfHome }}#cara-topup">{{ __('shared.how_to_top_up') }}</a></li>
+                    <li><a href="{{ $hfHome }}#faq">{{ __('shared.faq') }}</a></li>
                     <li>
                         <details>
-                            <summary>{{ request()->cookie('hrz_locale') === 'en' ? 'Order tracking' : 'Cara cek pesanan' }}</summary>
-                            <p>{{ request()->cookie('hrz_locale') === 'en' ? 'Reopen the details link shown after placing your order. It contains your order code and status.' : 'Buka kembali tautan detail yang muncul setelah kamu membuat pesanan. Kode dan status pesanan ada di halaman tersebut.' }}</p>
+                            <summary>{{ __('shared.order_tracking') }}</summary>
+                            <p>{{ __('shared.reopen_the_details_link_shown_after_placing_your_order_it_contain') }}</p>
                         </details>
                     </li>
                     <li>
                         <details>
-                            <summary>{{ request()->cookie('hrz_locale') === 'en' ? 'Account safety' : 'Keamanan akun' }}</summary>
-                            <p>{{ request()->cookie('hrz_locale') === 'en' ? 'Check your player ID and server before ordering. Never share your password or one-time code.' : 'Cek ID pemain dan server sebelum memesan. Jangan berikan kata sandi atau kode OTP kepada siapa pun.' }}</p>
+                            <summary>{{ __('shared.account_safety') }}</summary>
+                            <p>{{ __('shared.check_your_player_id_and_server_before_ordering_never_share_your_') }}</p>
                         </details>
                     </li>
                 </ul>
             </section>
             <nav class="hfp-column hfp-social-column" aria-labelledby="hfpSocial">
-                <h2 id="hfpSocial">Social Media</h2>
+                <h2 id="hfpSocial">{{ __('shared.social_media') }}</h2>
                 <ul>
                     @foreach (['whatsapp' => 'WhatsApp', 'instagram' => 'Instagram', 'discord' => 'Discord'] as $hfChannel => $hfLabel)
                         <li>
                             @if (isset($hfSocial[$hfChannel]))
-                                <a href="{{ $hfSocial[$hfChannel] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $hfLabel }} HRZPLAY, buka tab baru" title="{{ $hfLabel }}">
+                                <a href="{{ $hfSocial[$hfChannel] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ __('shared.social_open', ['channel' => $hfLabel]) }}" title="{{ $hfLabel }}">
                             @else
-                                <span class="hfp-social-pending" role="img" aria-disabled="true" aria-label="{{ $hfLabel }} belum tersedia" title="{{ $hfLabel }} belum tersedia">
+                                <span class="hfp-social-pending" role="img" aria-disabled="true" aria-label="{{ __('shared.social_unavailable', ['channel' => $hfLabel]) }}" title="{{ __('shared.social_unavailable', ['channel' => $hfLabel]) }}">
                             @endif
                                 @switch($hfChannel)
                                     @case('instagram')
@@ -361,8 +361,8 @@
 
     <div class="hfp-base">
         <div class="hfp-wrap hfp-legal">
-            <p>© {{ date('Y') }} HRZPLAY. Hak cipta dilindungi.</p>
-            <a href="#top">{{ request()->cookie('hrz_locale') === 'en' ? 'Back to top' : 'Kembali ke atas' }}</a>
+            <p>© {{ date('Y') }} HRZPLAY. {{ __('shared.all_rights_reserved') }}</p>
+            <a href="#top">{{ __('shared.back_to_top') }}</a>
         </div>
     </div>
 </footer>

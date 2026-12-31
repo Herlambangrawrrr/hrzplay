@@ -249,49 +249,49 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
     </defs>
 </svg>
 
-<dialog class="hm hm-panel" id="hrzMenu" aria-label="Menu HRZPLAY" lang="id"
+<dialog class="hm hm-panel" id="hrzMenu" aria-label="{{ __('shared.hrzplay_menu') }}" lang="{{ app()->getLocale() }}"
     data-current="{{ $hmActive }}" data-orders="{{ url('/orders') }}">
     <div class="hm-head">
-        <a href="{{ $hmHome }}" class="hm-brand" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'HRZPLAY home' : 'HRZPLAY, beranda' }}">
+        <a href="{{ $hmHome }}" class="hm-brand" aria-label="{{ __('shared.hrzplay_home_2') }}">
             @if (is_file(public_path($hmLogo)))
             @endif
             <span>HRZ<b>PLAY</b></span>
         </a>
-        <button class="hm-square" id="hmPin" type="button" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Pin sidebar' : 'Sematkan sidebar' }}" title="{{ request()->cookie('hrz_locale') === 'en' ? 'Pin sidebar' : 'Sematkan sidebar' }}" aria-pressed="false">
+        <button class="hm-square" id="hmPin" type="button" aria-label="{{ __('shared.pin_sidebar') }}" title="{{ __('shared.pin_sidebar') }}" aria-pressed="false">
             <svg aria-hidden="true"><use href="#hm-pin"/></svg>
         </button>
-        <button class="hm-square" id="hmClose" type="button" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Close menu' : 'Tutup menu' }}" title="{{ request()->cookie('hrz_locale') === 'en' ? 'Close menu' : 'Tutup menu' }}" autofocus>
+        <button class="hm-square" id="hmClose" type="button" aria-label="{{ __('shared.close_menu') }}" title="{{ __('shared.close_menu') }}" autofocus>
             <svg aria-hidden="true"><use href="#hm-close"/></svg>
         </button>
     </div>
     <div class="hm-scroll" data-lenis-prevent>
         <form class="hm-search" action="{{ $hmCatalog }}" method="get" role="search">
-            <button type="submit" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search catalog' : 'Cari di katalog' }}"><svg aria-hidden="true"><use href="#hm-find"/></svg></button>
-            <input type="search" name="search" id="hmQuery" placeholder="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games or items' : 'Cari game atau item' }}" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games or items' : 'Cari game atau item' }}" autocomplete="off" maxlength="90" enterkeyhint="search">
+            <button type="submit" aria-label="{{ __('shared.search_catalog') }}"><svg aria-hidden="true"><use href="#hm-find"/></svg></button>
+            <input type="search" name="search" id="hmQuery" placeholder="{{ __('shared.search_games_or_items') }}" aria-label="{{ __('shared.search_games_or_items') }}" autocomplete="off" maxlength="90" enterkeyhint="search">
             <kbd aria-hidden="true">Ctrl K</kbd>
         </form>
 
-        <nav class="hm-primary" aria-label="Menu utama">
-            <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Home' : 'Beranda' }}</a>
-            <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Game top-ups' : 'Top up game' }}</a>
-            <a data-page="kategori" href="{{ $hmHome }}#kategori"><svg aria-hidden="true"><use href="#hm-category"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Categories' : 'Kategori' }}</a>
-            <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>Berita &amp; info</a>
+        <nav class="hm-primary" aria-label="{{ __('shared.main_menu') }}">
+            <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>{{ __('shared.home') }}</a>
+            <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>{{ __('shared.game_top_ups') }}</a>
+            <a data-page="kategori" href="{{ $hmHome }}#kategori"><svg aria-hidden="true"><use href="#hm-category"/></svg>{{ __('shared.categories') }}</a>
+            <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>{{ __('shared.news_information') }}</a>
             <a data-page="api-docs" href="{{ route('developer.docs.index') }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg>API Documentation</a>
             <button type="button" id="hmCheck" data-page="order" aria-expanded="false" aria-controls="hmOrder">
-                <svg aria-hidden="true"><use href="#hm-list"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Track order' : 'Cek pesanan' }}<span aria-hidden="true"></span>
+                <svg aria-hidden="true"><use href="#hm-list"/></svg>{{ __('shared.track_order') }}<span aria-hidden="true"></span>
             </button>
             <form id="hmOrder" autocomplete="off" hidden>
-                <label for="hmCode">{{ request()->cookie('hrz_locale') === 'en' ? 'Order code' : 'Kode pesanan' }}</label>
-                <div><input id="hmCode" placeholder="Kode HRZPLAY" autocomplete="off" spellcheck="false" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,63}" title="Gunakan 3–64 huruf, angka, tanda hubung, atau garis bawah."><button type="submit">{{ request()->cookie('hrz_locale') === 'en' ? 'Check' : 'Cek' }}</button></div>
-                <p>{{ request()->cookie('hrz_locale') === 'en' ? 'Find your code on the order details page.' : 'Kode ada di halaman detail pesanan.' }}</p>
+                <label for="hmCode">{{ __('shared.order_code') }}</label>
+                <div><input id="hmCode" placeholder="{{ __('shared.hrzplay_code') }}" autocomplete="off" spellcheck="false" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,63}" title="{{ __('shared.use_3_64_letters_numbers_hyphens_or_underscores') }}"><button type="submit">{{ __('shared.check') }}</button></div>
+                <p>{{ __('shared.find_your_code_on_the_order_details_page') }}</p>
             </form>
         </nav>
 
-        <section class="hm-library" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Game collection' : 'Koleksi game' }}">
-            <div class="hm-tabs" role="group" aria-label="Tampilkan game">
-                <button type="button" data-view="all" aria-pressed="true">{{ request()->cookie('hrz_locale') === 'en' ? 'Games' : 'Game' }}</button>
-                <button type="button" data-view="saved" aria-pressed="false">{{ request()->cookie('hrz_locale') === 'en' ? 'Saved' : 'Favorit' }}<span id="hmCount">0</span></button>
-                <button type="button" data-view="recent" aria-pressed="false">{{ request()->cookie('hrz_locale') === 'en' ? 'Recent' : 'Terakhir dilihat' }}</button>
+        <section class="hm-library" aria-label="{{ __('shared.game_collection') }}">
+            <div class="hm-tabs" role="group" aria-label="{{ __('shared.show_games') }}">
+                <button type="button" data-view="all" aria-pressed="true">{{ __('shared.games') }}</button>
+                <button type="button" data-view="saved" aria-pressed="false">{{ __('shared.saved') }}<span id="hmCount">0</span></button>
+                <button type="button" data-view="recent" aria-pressed="false">{{ __('shared.recent') }}</button>
             </div>
             <p id="hmMessage" role="status" hidden></p>
             <div id="hmRows">
@@ -308,21 +308,21 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
                                     <img src="{{ asset($hmImage) }}" alt="" width="40" height="40" loading="lazy">
                                 @endif
                             </span>
-                            <span class="hm-name">{{ $hmTitle }}<small>{{ $hmLive ? 'Tersedia' : 'Belum tersedia' }}</small></span>
+                            <span class="hm-name">{{ $hmTitle }}<small>{{ $hmLive ? __('shared.available') : __('shared.unavailable') }}</small></span>
                         </a>
-                        <button class="hm-square" type="button" aria-label="Favorit {{ $hmTitle }}" aria-pressed="false">
+                        <button class="hm-square" type="button" aria-label="{{ __("shared.favorite_game", ['game' => $hmTitle]) }}" aria-pressed="false">
                             <svg aria-hidden="true"><use href="#hm-save"/></svg>
                         </button>
                     </div>
                 @endforeach
             </div>
-            <button type="button" class="hm-more" id="hmMore" hidden>Tampilkan semua</button>
-            <p id="hmLocal" hidden>{{ request()->cookie('hrz_locale') === 'en' ? 'Browser storage is unavailable. Changes only last while this page is open.' : 'Penyimpanan browser tidak tersedia. Perubahan hanya berlaku selama halaman ini terbuka.' }}</p>
+            <button type="button" class="hm-more" id="hmMore" hidden>{{ __('shared.show_all') }}</button>
+            <p id="hmLocal" hidden>{{ __('shared.browser_storage_is_unavailable_changes_only_last_while_this_page_') }}</p>
         </section>
 
-        <nav class="hm-help" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Help' : 'Bantuan' }}">
-            <a data-page="cara-topup" href="{{ $hmHome }}#cara-topup"><svg aria-hidden="true"><use href="#hm-guide"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'How to order' : 'Cara pesan' }}</a>
-            <a data-page="faq" href="{{ $hmHome }}#faq"><svg aria-hidden="true"><use href="#hm-help"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Help' : 'Bantuan' }}</a>
+        <nav class="hm-help" aria-label="{{ __('shared.help') }}">
+            <a data-page="cara-topup" href="{{ $hmHome }}#cara-topup"><svg aria-hidden="true"><use href="#hm-guide"/></svg>{{ __('shared.how_to_order') }}</a>
+            <a data-page="faq" href="{{ $hmHome }}#faq"><svg aria-hidden="true"><use href="#hm-help"/></svg>{{ __('shared.help') }}</a>
         </nav>
         @if (is_file(public_path($hmAssets . 'waru-night.webp')))
             <img class="hm-night" src="{{ asset($hmAssets . 'waru-night.webp') }}" alt="" loading="lazy">
@@ -330,14 +330,14 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
     </div>
 </dialog>
 
-<nav class="hm hm-dock" id="hrzDock" aria-label="Navigasi cepat" lang="id">
-    <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Home' : 'Beranda' }}</a>
-    <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Top up' : 'Top up' }}</a>
-    <button type="button" id="hmSaved" aria-controls="hrzMenu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#hm-save"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Saved' : 'Favorit' }}</button>
-    <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'News' : 'Berita' }}</a>
+<nav class="hm hm-dock" id="hrzDock" aria-label="{{ __('shared.quick_navigation') }}" lang="{{ app()->getLocale() }}">
+    <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>{{ __('shared.home') }}</a>
+    <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>{{ __('shared.top_up') }}</a>
+    <button type="button" id="hmSaved" aria-controls="hrzMenu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#hm-save"/></svg>{{ __('shared.saved') }}</button>
+    <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>{{ __('shared.news') }}</a>
     <button type="button" data-hm-toggle aria-controls="hrzMenu" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true"><use href="#hm-menu"/></svg>Menu</button>
 </nav>
-<button id="hmFallback" class="hm" type="button" data-hm-toggle hidden aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Open menu' : 'Buka menu' }}" aria-controls="hrzMenu" aria-expanded="false">
+<button id="hmFallback" class="hm" type="button" data-hm-toggle hidden aria-label="{{ __('shared.open_menu') }}" aria-controls="hrzMenu" aria-expanded="false">
     <svg aria-hidden="true"><use href="#hm-menu"/></svg>
 </button>
 <script>
@@ -422,13 +422,13 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
             tabs.forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.view === group)));
             el('hmCount').textContent = rows.filter(row => saved.has(row.dataset.slug)).length;
             el('hmMore').hidden = Boolean(q) || entries.length <= 3;
-            el('hmMore').textContent = expanded ? 'Lebih sedikit' : 'Tampilkan semua (' + entries.length + ')';
+            el('hmMore').textContent = expanded ? @json(__('shared.show_less')) : @json(__('shared.show_all_2')) + entries.length + ')';
             el('hmMore').setAttribute('aria-expanded',String(expanded));
             const message = el('hmMessage');
             message.hidden = entries.length > 0;
-            message.textContent = q ? 'Tidak ada hasil di sini. Tekan Enter untuk mencari di katalog.' :
-                group === 'saved' ? 'Tekan ikon penanda di samping game untuk menyimpannya.' :
-                'Game yang kamu buka akan muncul di sini.';
+            message.textContent = q ? @json(__('shared.no_results_here_press_enter_to_search_the_catalog')) :
+                group === 'saved' ? @json(__('shared.select_the_bookmark_beside_a_game_to_save_it')) :
+                @json(__('shared.games_you_open_will_appear_here'));
         }
         function sync() {
             if (el('hmLocal').hidden) {
@@ -502,7 +502,7 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
             e.preventDefault();
             const id = code.value.trim();
             if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,63}$/.test(id)) {
-                code.setCustomValidity('Periksa kembali format kode pesanan.');
+                code.setCustomValidity(@json(__('shared.check_your_order_code_format')));
                 code.reportValidity();
                 return;
             }
@@ -523,12 +523,12 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
     window.hrzLenis?.start();
 }
             pin.setAttribute('aria-pressed',String(fixed));
-            pin.title = fixed ? 'Lepas sematan' : 'Sematkan sidebar';
+            pin.title = fixed ? @json(__('shared.unpin_sidebar')) : @json(__('shared.pin_sidebar'));
             pin.setAttribute('aria-label',pin.title);
             triggers.forEach(button => {
                 button.setAttribute('aria-expanded',String(open));
                 button.setAttribute('aria-controls','hrzMenu');
-                button.setAttribute('aria-label',open ? 'Tutup menu' : 'Buka menu');
+                button.setAttribute('aria-label',open ? @json(__('shared.close_menu')) : @json(__('shared.open_menu')));
             });
             fallback.hidden = mobile.matches || open || triggers.some(button =>
                 button !== fallback && !dock.contains(button) && button.getClientRects().length > 0

@@ -39,12 +39,12 @@
             </h2>
             @if ($deadline)
                 <span>
-                    <span data-ha-en="Due">{{ request()->cookie('hrz_locale') === 'en' ? ('Due') : ('Batas bayar') }}</span>
+                    <span data-ha-en="Due">{{ __('account.due') }}</span>
                     <time datetime="{{ $deadline->toIso8601String() }}" data-ha-en="{{ $deadline->format('d M Y, H:i') }} WIB">{{ $deadline->copy()->locale('id')->translatedFormat('d M Y, H:i') }} WIB</time>
                 </span>
             @elseif ($created)
                 <span>
-                    <span data-ha-en="Ordered">{{ request()->cookie('hrz_locale') === 'en' ? ('Ordered') : ('Dipesan') }}</span>
+                    <span data-ha-en="Ordered">{{ __('account.ordered') }}</span>
                     <time datetime="{{ $created->toIso8601String() }}" data-ha-en="{{ $created->format('d M Y, H:i') }} WIB">{{ $created->copy()->locale('id')->translatedFormat('d M Y, H:i') }} WIB</time>
                 </span>
             @endif
@@ -61,7 +61,7 @@
             <h3 id="haGame-{{ $rowKey }}">
                 @if (! $featured && $order['invoice_url'])
                     <a class="ha-invoice" href="{{ $order['invoice_url'] }}" aria-describedby="haAmount-{{ $rowKey }} haState-{{ $rowKey }} haCode-{{ $rowKey }}">
-                        <span class="ha-sr" data-ha-en="View invoice for">{{ request()->cookie('hrz_locale') === 'en' ? ('View invoice for') : ('Lihat invoice') }}</span>
+                        <span class="ha-sr" data-ha-en="View invoice for">{{ __('account.view_invoice_for') }}</span>
                         <bdi>{{ $order['game'] ?: 'Game' }}</bdi>
                     </a>
                 @else
@@ -105,7 +105,7 @@
             <span class="ha-copy-help" role="status" aria-atomic="true"></span>
         </span>
         @if (($featured || ($showInvoice ?? false)) && $order['invoice_url'])
-            <a class="ha-primary" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">{{ request()->cookie('hrz_locale') === 'en' ? ('View invoice') : ('Lihat invoice') }}</a>
+            <a class="ha-primary" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">{{ __('account.view_invoice') }}</a>
         @endif
     </div>
 </article>

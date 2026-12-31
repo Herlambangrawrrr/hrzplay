@@ -3,6 +3,7 @@
     const form = document.getElementById('haSavedCreate');
     if (!form || form.dataset.mounted) return;
     form.dataset.mounted = 'true';
+    const t = (id, en) => document.documentElement.lang === 'en' ? en : id;
     const el = id => document.getElementById(id);
     const game = el('haSavedGame'), lookup = el('haLookup'), save = el('haSaveVerified');
     const proof = el('haLookupProof'), status = el('haLookupStatus'), result = el('haLookupResult');
@@ -27,10 +28,10 @@
         const username = el('haRbxName').value.trim(), user_id = el('haMlId').value.trim(), zone_id = el('haMlZone').value.trim();
         const roblox = slug === 'roblox';
         if (roblox ? !/^[A-Za-z0-9_]{3,20}$/.test(username) : !/^[0-9]{5,15}$/.test(user_id) || !/^[0-9]{3,6}$/.test(zone_id)) {
-            status.textContent = 'Periksa kembali identitas pemain.'; return;
+            status.textContent = t('Periksa kembali identitas pemain.', 'Check the player identity.'); return;
         }
         pending = new AbortController(); const controller = pending;
-        lookup.disabled = true; status.textContent = 'Memeriksa akun…';
+        lookup.disabled = true; status.textContent = t('Memeriksa akun…', 'Verifying account…');
         const timeout = setTimeout(() => controller.abort(), 20000);
         try {
             const response = await fetch(roblox ? form.dataset.robloxUrl : form.dataset.mlbbUrl, {
@@ -39,7 +40,7 @@
                 body:JSON.stringify(roblox ? {username} : {user_id,zone_id})
             });
             if (token !== generation) return;
-            if (!response.ok) { status.textContent = response.status === 429 ? 'Terlalu banyak percobaan. Tunggu sebentar.' : response.status === 419 || response.status === 401 ? 'Sesi berakhir. Muat ulang halaman.' : response.status === 404 ? 'Akun tidak ditemukan.' : 'Verifikasi gagal. Periksa identitas atau coba lagi.'; return; }
+            if (!response.ok) { status.textContent = response.status === 429 ? t('Terlalu banyak percobaan. Tunggu sebentar.', 'Too many attempts. Please wait.') : response.status === 419 || response.status === 401 ? t('Sesi berakhir. Muat ulang halaman.', 'Session expired. Reload the page.') : response.status === 404 ? t('Akun tidak ditemukan.', 'Account not found.') : t('Verifikasi gagal. Periksa identitas atau coba lagi.', 'Verification failed. Check the identity or try again.'); return; }
             const data = await response.json();
             if (token !== generation) return;
             const name = roblox ? data.display : data.nickname;
@@ -47,9 +48,9 @@
             el('haLookupName').textContent = name;
             el('haLookupIdentity').textContent = roblox ? '@' + data.name + ' · ID ' + data.id : 'ID ' + user_id + ' (' + zone_id + ')';
             proof.value = data.proof; result.hidden = false; save.disabled = false;
-            status.textContent = 'Akun ditemukan. Pastikan identitas sudah benar.';
-            expiry = setTimeout(() => { reset(); status.textContent = 'Verifikasi kedaluwarsa. Cek akun kembali.'; }, 590000);
-        } catch (error) { if (token === generation) status.textContent = 'Verifikasi gagal atau waktu habis. Coba lagi.'; }
+            status.textContent = t('Akun ditemukan. Pastikan identitas sudah benar.', 'Account found. Confirm the identity is correct.');
+            expiry = setTimeout(() => { reset(); status.textContent = t('Verifikasi kedaluwarsa. Cek akun kembali.', 'Verification expired. Verify the account again.'); }, 590000);
+        } catch (error) { if (token === generation) status.textContent = t('Verifikasi gagal atau waktu habis. Coba lagi.', 'Verification failed or timed out. Try again.'); }
         finally { clearTimeout(timeout); if (token === generation) lookup.disabled = false; }
     });
     form.addEventListener('submit', event => { if (!proof.value || save.disabled) { event.preventDefault(); return; } save.disabled = true; });

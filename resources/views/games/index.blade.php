@@ -1,7 +1,7 @@
 @extends('layouts.storefront')
 
 @section('title', 'Top Up Game — HRZPLAY')
-@section('description', 'Jelajahi game di HRZPLAY, pilih judul favoritmu, lalu cek paket top up yang tersedia.')
+@section('description', __('browse.explore_games_on_hrzplay_choose'))
 
 @section('content')
 
@@ -266,39 +266,39 @@
 
 </style>
 
-<main class="cg" id="hrzCatalog" lang="id">
+<main class="cg" id="hrzCatalog" lang="{{ app()->getLocale() }}">
     <header class="cg-hero">
         <img class="cg-visual" src="{{ $cgBannerUrl }}" alt="" fetchpriority="high" decoding="async">
         <div class="cg-copy">
-            <div class="cg-kicker"><i></i>HRZPLAY <span>/</span> Katalog</div>
-            <h1 id="catalogPageTitle">Top up game</h1>
+            <div class="cg-kicker"><i></i>HRZPLAY <span>/</span> {{ __('browse.catalog') }}</div>
+            <h1 id="catalogPageTitle">{{ __('browse.game_top_ups') }}</h1>
             <form class="cg-search" role="search" method="get" action="{{ route('games.index') }}" data-ui hidden>
-                <button type="submit" aria-label="Cari game">
+                <button type="submit" aria-label="{{ __('browse.search_games') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
                 </button>
-                <input id="cgQuery" name="search" type="search" placeholder="Cari game atau item..." aria-label="Cari nama game atau item" autocomplete="off" maxlength="90" enterkeyhint="search">
+                <input id="cgQuery" name="search" type="search" placeholder="{{ __('browse.search_games_or_items_75') }}" aria-label="{{ __('browse.search_game_names_or_items') }}" autocomplete="off" maxlength="90" enterkeyhint="search">
                 <kbd aria-hidden="true">/</kbd>
             </form>
         </div>
     </header>
 
-    <section id="catalogGrid" aria-label="Pilihan game">
+    <section id="catalogGrid" aria-label="{{ __('browse.featured_games') }}">
         <div class="cg-tools" data-ui hidden>
-            <div class="cg-tabs" role="group" aria-label="Koleksi game">
-                <button type="button" data-group="all" aria-pressed="true">Semua game <span>{{ count($cgRows) }}</span></button>
-                <button type="button" data-group="saved" aria-pressed="false">Favorit <span id="cgSaved">0</span></button>
-                <button type="button" data-group="recent" aria-pressed="false">Terakhir dilihat</button>
+            <div class="cg-tabs" role="group" aria-label="{{ __('browse.game_collection') }}">
+                <button type="button" data-group="all" aria-pressed="true">{{ __('browse.all_games') }} <span>{{ count($cgRows) }}</span></button>
+                <button type="button" data-group="saved" aria-pressed="false">{{ __('browse.saved') }} <span id="cgSaved">0</span></button>
+                <button type="button" data-group="recent" aria-pressed="false">{{ __('browse.recent') }}</button>
             </div>
             <div class="cg-actions">
                 <button type="button" class="cg-filter" aria-expanded="false" aria-controls="cgFilters">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></svg>
                     Filter <span id="cgBadge" hidden></span>
                 </button>
-                <div class="cg-switch" role="group" aria-label="Tampilan katalog">
-                    <button type="button" aria-label="Tampilan kartu" title="Kartu" data-mode="grid" aria-pressed="true">
+                <div class="cg-switch" role="group" aria-label="{{ __('browse.catalog_view') }}">
+                    <button type="button" aria-label="{{ __('browse.grid_view') }}" title="{{ __('browse.grid') }}" data-mode="grid" aria-pressed="true">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                     </button>
-                    <button type="button" aria-label="Tampilan daftar" title="Daftar" data-mode="list" aria-pressed="false">
+                    <button type="button" aria-label="{{ __('browse.list_view') }}" title="{{ __('browse.list') }}" data-mode="list" aria-pressed="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>
                     </button>
                 </div>
@@ -306,27 +306,27 @@
         </div>
 
         <div id="cgFilters" hidden>
-            <div class="cg-categories" role="group" aria-label="Kategori game">
-                <button type="button" data-kind="" aria-pressed="true">Semua kategori</button>
+            <div class="cg-categories" role="group" aria-label="{{ __('browse.game_categories') }}">
+                <button type="button" data-kind="" aria-pressed="true">{{ __('browse.all_categories') }}</button>
                 @foreach ($cgCategories as $category)
                     <button type="button" data-kind="{{ $category }}" aria-pressed="false">{{ $category }}</button>
                 @endforeach
             </div>
             <div class="cg-options">
-                <label><input type="checkbox" id="cgReady"> Tersedia saja</label>
-                <label>Urutkan
+                <label><input type="checkbox" id="cgReady"> {{ __('browse.available_only') }}</label>
+                <label>{{ __('browse.sort_by') }}
                     <select id="cgOrder">
-                        <option value="default">Bawaan</option>
-                        <option value="name">Nama A–Z</option>
-                        <option value="ready">Tersedia dulu</option>
+                        <option value="default">{{ __('browse.default') }}</option>
+                        <option value="name">{{ __('browse.name_a_z') }}</option>
+                        <option value="ready">{{ __('browse.available_first') }}</option>
                     </select>
                 </label>
             </div>
         </div>
         <div class="cg-meta">
             <span id="cgStatus" class="cg-sr" role="status" aria-atomic="true"></span>
-            <button id="cgClear" type="button" hidden>Hapus riwayat</button>
-            <button id="cgReset" type="button" hidden>Reset filter</button>
+            <button id="cgClear" type="button" hidden>{{ __('browse.clear_history') }}</button>
+            <button id="cgReset" type="button" hidden>{{ __('browse.reset_filters') }}</button>
         </div>
 
         <div class="cg-grid">
@@ -335,7 +335,7 @@
                     data-title="{{ $entry['title'] }}" data-terms="{{ $entry['type'] }} {{ $entry['aliases'] }}"
                     data-ready="{{ $entry['ready'] ? '1' : '0' }}">
                     <a class="cg-open" href="{{ route('games.show', $entry['slug']) }}"
-                       aria-label="{{ $entry['title'] }}. {{ $entry['ready'] ? 'Tersedia, lihat paket' : 'Belum tersedia, lihat detail' }}">
+                       aria-label="{{ $entry['title'] }}. {{ $entry['ready'] ? __('browse.available_view_packs') : __('browse.unavailable_view_details') }}">
                         @if ($entry['art'])
                             <img class="cg-poster" src="{{ $entry['art'] }}" alt="" loading="lazy" decoding="async">
                         @endif
@@ -350,10 +350,10 @@
                             <div class="cg-type">{{ $entry['type'] }}</div>
                             <span class="cg-kind">{{ $entry['category'] }}</span>
                         </div>
-                        <span class="cg-state">{{ $entry['ready'] ? 'Tersedia' : 'Belum tersedia' }}</span>
+                        <span class="cg-state">{{ $entry['ready'] ? __('browse.available') : __('browse.unavailable') }}</span>
                     </a>
                     <button type="button" class="cg-save" aria-pressed="false" data-ui hidden
-                        aria-label="Favorit {{ $entry['title'] }}">
+                        aria-label="{{ __('browse.save_name', ['name' => $entry['title']]) }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg>
                     </button>
                 </article>
@@ -361,19 +361,19 @@
         </div>
 
         <div class="cg-empty" @if (count($cgRows)) hidden @endif>
-            <h2>Katalog masih kosong</h2>
-            <p>Daftar game akan muncul setelah ditambahkan.</p>
-            <button type="button" id="cgAll" hidden>Lihat semua game</button>
+            <h2>{{ __('browse.the_catalog_is_empty') }}</h2>
+            <p>{{ __('browse.games_will_appear_once_added') }}</p>
+            <button type="button" id="cgAll" hidden>{{ __('browse.view_all_games') }}</button>
         </div>
-        <p class="cg-local" hidden>Penyimpanan browser tidak tersedia. Perubahan hanya berlaku selama halaman ini terbuka.</p>
+        <p class="cg-local" hidden>{{ __('browse.browser_storage_is_unavailable_changes') }}</p>
     </section>
 
     <details class="cg-help">
-        <summary>Cara top up di HRZPLAY</summary>
+        <summary>{{ __('browse.how_to_top_up_on') }}</summary>
         <ol>
-            <li><strong>Pilih game</strong><p>Buka game berstatus tersedia untuk melihat paket dan harga.</p></li>
-            <li><strong>Cek nominal</strong><p>Pilih jumlah item yang ingin kamu beli. Periksa kembali total harganya.</p></li>
-            <li><strong>Periksa akun</strong><p>Pastikan ID pemain dan server sesuai sebelum membuat pesanan. Simpan kode pesananmu.</p></li>
+            <li><strong>{{ __('browse.choose_a_game') }}</strong><p>{{ __('browse.open_an_available_game_to') }}</p></li>
+            <li><strong>{{ __('browse.review_amount') }}</strong><p>{{ __('browse.choose_an_amount_and_review') }}</p></li>
+            <li><strong>{{ __('browse.check_account_details') }}</strong><p>{{ __('browse.verify_your_player_id_and') }}</p></li>
         </ol>
     </details>
 </main>
@@ -478,15 +478,15 @@
         reset.hidden = !applied && !input.value;
         clear.hidden = group !== 'recent' || !recent.length;
         status.classList.toggle('cg-sr', reset.hidden && clear.hidden);
-        status.textContent = count + ' game' + (kind ? ' · ' + kind : '') + (ready.checked ? ' · Tersedia' : '');
+        status.textContent = count + ' ' + (count === 1 ? @json(__('browse.game')) : @json(__('browse.games'))) + (kind ? ' · ' + kind : '') + (ready.checked ? ' · ' + @json(__('browse.available')) : '');
         empty.hidden = count !== 0;
         if (!cards.length) return;
         const noSaved = group === 'saved' && !saved.size;
         const noRecent = group === 'recent' && !recent.length;
-        one('.cg-empty h2').textContent = noSaved ? 'Belum ada favorit' :
-            noRecent ? 'Belum ada game yang dilihat' : 'Game tidak ditemukan';
-        one('.cg-empty p').textContent = noSaved ? 'Gunakan ikon penanda pada kartu game untuk menyimpannya.' :
-            noRecent ? 'Game yang kamu buka akan muncul di sini.' : 'Coba judul lain atau hapus filter aktif.';
+        one('.cg-empty h2').textContent = noSaved ? @json(__('browse.no_saved_games')) :
+            noRecent ? @json(__('browse.no_recent_games')) : @json(__('browse.no_matching_games_78'));
+        one('.cg-empty p').textContent = noSaved ? @json(__('browse.use_the_bookmark_on_a')) :
+            noRecent ? @json(__('browse.games_you_open_will_appear')) : @json(__('browse.try_another_title_or_clear'));
         one('#cgAll').hidden = count !== 0;
     }
 

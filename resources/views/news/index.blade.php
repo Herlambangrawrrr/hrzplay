@@ -1,7 +1,7 @@
 @extends('layouts.storefront')
 
-@section('title', 'Berita & Info Gaming — HRZPLAY')
-@section('description', 'Baca kabar terbaru seputar game, esports, tips gaming, dan informasi HRZPLAY.')
+@section('title', __('news.heading').' — HRZPLAY')
+@section('description', __('news.description'))
 
 @section('content')
 @php
@@ -235,22 +235,22 @@
     }
 </style>
 
-<main id="hrzNewsroom" class="hn" lang="id">
+<main id="hrzNewsroom" class="hn" lang="{{ app()->getLocale() }}">
     <header>
-        <nav class="hn-crumb" aria-label="Lokasi halaman">
-            <a href="{{ route('home') }}">Beranda</a>
+        <nav class="hn-crumb" aria-label="{{ __('news.location') }}">
+            <a href="{{ route('home') }}">{{ __('news.home') }}</a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Berita &amp; Info Gaming</span>
+            <span aria-current="page">{{ __('news.heading') }}</span>
         </nav>
 
-        <h1>Berita &amp; Info Gaming</h1>
-        <p class="hn-intro">Update game, kabar esports, tips gaming, dan informasi terbaru dari HRZPLAY.</p>
+        <h1>{{ __('news.heading') }}</h1>
+        <p class="hn-intro">{{ __('news.intro') }}</p>
 
         <div class="hn-toolbar" id="hrzNewsExplore">
-            <nav class="hn-categories" aria-label="Kategori berita">
+            <nav class="hn-categories" aria-label="{{ __('news.categories') }}">
                 <a href="{{ route('news.index', ['q' => $filters['q'] ?? null]) }}"
                    @if ($activeCategory === '') aria-current="page" @endif>
-                    Semua berita
+                    {{ __('news.all') }}
                 </a>
                 @foreach ($categories as $key => $label)
                     <a href="{{ route('news.index', ['kategori' => $key, 'q' => $filters['q'] ?? null]) }}"
@@ -260,30 +260,30 @@
                 @endforeach
             </nav>
 
-            <form action="{{ route('news.index') }}" method="GET" class="hn-search" role="search" aria-label="Pencarian berita">
+            <form action="{{ route('news.index') }}" method="GET" class="hn-search" role="search" aria-label="{{ __('news.search_label') }}">
                 @if (isset($filters['kategori']))
                     <input type="hidden" name="kategori" value="{{ $activeCategory }}">
                 @endif
-                <label class="hn-sr" for="hrzNewsSearch">Cari berita</label>
-                <button type="submit" aria-label="Cari berita">
+                <label class="hn-sr" for="hrzNewsSearch">{{ __('news.search') }}</label>
+                <button type="submit" aria-label="{{ __('news.search') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="10.5" cy="10.5" r="7.5"></circle>
                         <path d="m16 16 5 5"></path>
                     </svg>
                 </button>
                 <input id="hrzNewsSearch" type="search" name="q" value="{{ $search }}"
-                       placeholder="Cari berita..." enterkeyhint="search">
+                       placeholder="{{ __('news.placeholder') }}" enterkeyhint="search">
             </form>
         </div>
 
         @if ($filters && ($lead || $items->isNotEmpty()))
             <p class="hn-results">
                 <span>
-                    {{ number_format($total, 0, ',', '.') }} berita
-                    @if ($search !== '') untuk <strong>“{{ $search }}”</strong> @endif
-                    @if (isset($filters['kategori'])) di <strong>{{ $categories[$activeCategory] ?? $activeCategory }}</strong> @endif
+                    {{ trans_choice('news.count', $total) }}
+                    @if ($search !== '') {{ __('news.for') }} <strong>“{{ $search }}”</strong> @endif
+                    @if (isset($filters['kategori'])) {{ __('news.in') }} <strong>{{ $categories[$activeCategory] ?? $activeCategory }}</strong> @endif
                 </span>
-                <a href="{{ route('news.index') }}">Hapus filter</a>
+                <a href="{{ route('news.index') }}">{{ __('news.clear') }}</a>
             </p>
         @endif
     </header>
@@ -293,16 +293,16 @@
             @if ($lead)
                 @php
                     $leadAuthor = ($lead === $featuredNews || $lead->relationLoaded('author'))
-                        ? ($lead->author?->name ?? 'Tim HRZPLAY')
+                        ? ($lead->author?->name ?? __('news.team'))
                         : null;
-                    $summary = $lead->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($lead->content ?? ''), 190);
+                    $summary = $lead->localized_excerpt ?: \Illuminate\Support\Str::limit(strip_tags($lead->localized_content ?? ''), 190);
                 @endphp
                 <article class="hn-feature" aria-labelledby="hnLeadTitle">
                     <a class="hn-lead" href="{{ route('news.show', $lead->slug) }}" aria-labelledby="hnLeadTitle">
                         <div class="hn-photo">
                             @if ($lead->thumbnail)
                                 <img src="{{ asset('storage/' . $lead->thumbnail) }}"
-                                     alt="{{ $lead->thumbnail_alt ?: $lead->title }}" fetchpriority="high">
+                                     alt="{{ $lead->localized_alt }}" fetchpriority="high">
                             @else
                                 <span class="hn-fallback" aria-hidden="true">HRZ<span>PLAY</span></span>
                             @endif
@@ -311,9 +311,9 @@
                             @if ($lead->category_label)
                                 <span class="hn-tag">{{ $lead->category_label }}</span>
                             @endif
-                            <h2 id="hnLeadTitle">{{ $lead->title }}</h2>
+                            <h2 id="hnLeadTitle"><span lang="{{ $lead->content_locale }}">{{ $lead->localized_title }}</span></h2>
                             @if ($summary)
-                                <p>{{ $summary }}</p>
+                                <p lang="{{ $lead->content_locale }}">{{ $summary }}</p>
                             @endif
                             <div class="hn-meta">
                                 @if ($leadAuthor)
@@ -325,7 +325,7 @@
                                 @endif
                                 @if ($lead->published_at)
                                     <time datetime="{{ $lead->published_at->toIso8601String() }}">
-                                        {{ $lead->published_at->locale('id')->translatedFormat('d M Y') }}
+                                        {{ $lead->published_at->copy()->setTimezone('Asia/Jakarta')->locale(app()->getLocale())->translatedFormat('d M Y') }}
                                     </time>
                                 @endif
                             </div>
@@ -342,7 +342,7 @@
                 @endphp
                 <section class="hn-{{ $position }}" aria-labelledby="{{ $headingId }}">
                     <h2 id="{{ $headingId }}" @if ($isRail) class="hn-sr" @endif>
-                        {{ $isRail ? 'Berita lainnya' : ($search !== '' ? 'Hasil pencarian' : ($categories[$activeCategory] ?? 'Berita Terbaru')) }}
+                        {{ $isRail ? __('news.other') : ($search !== '' ? __('news.results') : ($categories[$activeCategory] ?? __('news.latest'))) }}
                     </h2>
 
                     <div class="hn-list">
@@ -357,7 +357,7 @@
                                     <div class="hn-photo">
                                         @if ($item->thumbnail)
                                             <img src="{{ asset('storage/' . $item->thumbnail) }}"
-                                                 alt="{{ $item->thumbnail_alt ?: $item->title }}"
+                                                 alt="{{ $item->localized_alt }}"
                                                  loading="{{ $isRail || (!$lead && $loop->iteration <= 2) ? 'eager' : 'lazy' }}"
                                                  decoding="async">
                                         @else
@@ -368,11 +368,11 @@
                                         @endif
                                     </div>
                                     <div>
-                                        <h3 id="{{ $titleId }}">{{ $item->title }}</h3>
+                                        <h3 id="{{ $titleId }}"><span lang="{{ $item->content_locale }}">{{ $item->localized_title }}</span></h3>
                                         <div class="hn-meta">
                                             @if ($item->published_at)
                                                 <time datetime="{{ $item->published_at->toIso8601String() }}">
-                                                    {{ $item->published_at->locale('id')->translatedFormat('d M Y') }}
+                                                    {{ $item->published_at->copy()->setTimezone('Asia/Jakarta')->locale(app()->getLocale())->translatedFormat('d M Y') }}
                                                 </time>
                                             @endif
                                             @if ($byline)
@@ -390,19 +390,19 @@
     @else
         <section class="hn-empty">
             @if ($search !== '')
-                <h2>Berita tidak ditemukan</h2>
-                <p>Coba kata kunci lain atau pilih kategori yang berbeda.</p>
+                <h2>{{ __('news.not_found') }}</h2>
+                <p>{{ __('news.try') }}</p>
             @elseif ($activeCategory !== '')
-                <h2>Belum ada berita di kategori ini</h2>
-                <p>Pilih kategori lain untuk melihat berita yang tersedia.</p>
+                <h2>{{ __('news.empty_category') }}</h2>
+                <p>{{ __('news.choose') }}</p>
             @elseif ($news->currentPage() > 1)
-                <h2>Halaman ini kosong</h2>
+                <h2>{{ __('news.empty_page') }}</h2>
             @else
-                <h2>Belum ada berita</h2>
-                <p>Berita terbaru HRZPLAY akan muncul di sini.</p>
+                <h2>{{ __('news.empty') }}</h2>
+                <p>{{ __('news.empty_desc') }}</p>
             @endif
             @if ($filters || $news->currentPage() > 1)
-                <a href="{{ route('news.index') }}">Lihat semua berita</a>
+                <a href="{{ route('news.index') }}">{{ __('news.view_all') }}</a>
             @endif
         </section>
     @endif
@@ -417,15 +417,15 @@
                 : array_values(array_unique([1, ...range($start, $start + 2), $lastPage]));
             $pagination = (clone $news)->appends($filters);
         @endphp
-        <nav class="hn-pages" aria-label="Halaman berita">
+        <nav class="hn-pages" aria-label="{{ __('news.pages') }}">
             @foreach ($pages as $index => $page)
                 @if ($index > 0 && $page > $pages[$index - 1] + 1)
                     <span aria-hidden="true">…</span>
                 @endif
                 @if ($page === $currentPage)
-                    <span aria-current="page" aria-label="Halaman {{ $page }}">{{ $page }}</span>
+                    <span aria-current="page" aria-label="{{ __('news.page', ['page' => $page]) }}">{{ $page }}</span>
                 @else
-                    <a href="{{ $pagination->url($page) }}" aria-label="Halaman {{ $page }}">{{ $page }}</a>
+                    <a href="{{ $pagination->url($page) }}" aria-label="{{ __('news.page', ['page' => $page]) }}">{{ $page }}</a>
                 @endif
             @endforeach
         </nav>

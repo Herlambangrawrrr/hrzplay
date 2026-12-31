@@ -12,6 +12,6 @@
         @if ($name === 'password') aria-describedby="hs-policy" @endif>
     <button hidden class="ha-link" type="button" aria-controls="{{ $id }}" aria-pressed="false"
         data-ha-aria-en="Show password" aria-label="Tampilkan kata sandi" data-hs-reveal>
-        <span data-ha-en="Show">{{ request()->cookie('hrz_locale') === 'en' ? ('Show') : ('Lihat') }}</span><span data-ha-en="Hide">{{ request()->cookie('hrz_locale') === 'en' ? ('Hide') : ('Tutup') }}</span>
+        <span data-ha-en="Show">{{ __('account.show') }}</span><span data-ha-en="Hide">{{ __('account.hide') }}</span>
     </button>
 </div>

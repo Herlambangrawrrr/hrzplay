@@ -1,7 +1,7 @@
 @extends('layouts.storefront')
 
-@section('title', 'HRZPLAY — Top Up Game & Layanan Digital')
-@section('description', 'Temukan game, cek ketersediaan paket, dan buat pesanan top up di HRZPLAY.')
+@section('title', __('browse.hrzplay_game_top_ups_digital'))
+@section('description', __('browse.find_games_check_pack_availability'))
 
 @section('content')
 @php
@@ -39,8 +39,8 @@
             $featured["cover"] = asset("assets/images/home/hrz-spotlight.webp");
         }
         $featured['caption'] = $key === 'joki-avatar'
-            ? 'Cek layanan dan ketentuan pembuatan avatar di katalog.'
-            : ($featured['available'] ? 'Pilih paket ' . $featured['unit'] . ' dan cek harganya.' : 'Paket belum tersedia. Jelajahi pilihan lain di katalog.');
+            ? __('browse.see_avatar_services_and_terms')
+            : ($featured['available'] ? __('browse.choose_a_unit_pack_and', ['unit' => $featured['unit']]) : __('browse.no_packs_available_yet_explore'));
         $hpFeatures[] = $featured;
     }
     $hpNews = collect($latestNews ?? [])->take(3);
@@ -637,28 +637,28 @@
 
 </style>
 
-<main id="homepage" class="hp" lang="id">
-    <h1 class="hp-sr">Top up game di HRZPLAY</h1>
-    <section id="beranda" aria-label="Pilihan HRZPLAY" aria-roledescription="karusel">
+<main id="homepage" class="hp" lang="{{ app()->getLocale() }}">
+    <h1 class="hp-sr">{{ __('browse.game_top_ups_at_hrzplay') }}</h1>
+    <section id="beranda" aria-label="{{ __('browse.hrzplay_picks') }}" aria-roledescription="{{ __('browse.carousel') }}">
         @foreach ($hpFeatures as $index => $feature)
             <article class="hp-slide" data-slide="{{ $index }}" @if ($index !== 0) hidden @endif>
                 <img class="hp-cover" src="{{ $feature['cover'] }}" alt=""
                      data-backup="{{ $feature['image'] }}" fetchpriority="{{ $index === 0 ? 'high' : 'low' }}">
                 <div class="hp-copy">
-                    <div class="hp-label"><i></i>Pilihan HRZPLAY <span>/</span> {{ $feature['genre'] }}</div>
+                    <div class="hp-label"><i></i>{{ __('browse.hrzplay_picks') }} <span>/</span> {{ $feature['genre'] }}</div>
                     <h2>{{ $feature['name'] }}</h2>
                     <p>{{ $feature['caption'] }}</p>
                     <a class="hp-cta" href="{{ $feature['url'] }}" data-visit="{{ $feature['available'] ? $feature['slug'] : '' }}">
-                        {{ $feature['available'] ? 'Pilih paket' : 'Buka katalog' }}
+                        {{ $feature['available'] ? __('browse.choose_a_pack') : __('browse.open_catalog') }}
                     </a>
                 </div>
             </article>
         @endforeach
         <div class="hp-deck" data-tools hidden>
-            <button type="button" id="hpPlay" aria-label="Jeda pergantian banner"><span></span></button>
+            <button type="button" id="hpPlay" aria-label="{{ __('browse.pause_banner_rotation') }}"><span></span></button>
             @foreach ($hpFeatures as $index => $feature)
                 <button type="button" data-pick="{{ $index }}" aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
-                    aria-label="Tampilkan {{ $feature['name'] }}" title="{{ $feature['name'] }}">
+                    aria-label="{{ __('browse.show_name', ['name' => $feature['name']]) }}" title="{{ $feature['name'] }}">
                     <img src="{{ $feature['image'] }}" alt="">
                 </button>
             @endforeach
@@ -667,36 +667,36 @@
 
     <section id="game" aria-labelledby="hpTitle">
         <div class="hp-row">
-            <h2 id="hpTitle">Top up game</h2>
+            <h2 id="hpTitle">{{ __('browse.game_top_ups') }}</h2>
             <form class="hp-search" action="{{ $hpCatalog }}" role="search" method="get">
-                <button type="submit" aria-label="Cari game">
+                <button type="submit" aria-label="{{ __('browse.search_games') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
                 </button>
-                <input type="search" id="hpQuery" name="search" placeholder="Cari game atau item" aria-label="Cari game atau item" autocomplete="off">
+                <input type="search" id="hpQuery" name="search" placeholder="{{ __('browse.search_games_or_items') }}" aria-label="{{ __('browse.search_games_or_items') }}" autocomplete="off">
                 <kbd aria-hidden="true">/</kbd>
             </form>
-            <a class="hp-link" href="{{ $hpCatalog }}">Katalog lengkap</a>
+            <a class="hp-link" href="{{ $hpCatalog }}">{{ __('browse.full_catalog') }}</a>
         </div>
         <div id="kategori" data-tools hidden>
-            <div class="hp-tabs" role="group" aria-label="Koleksi game">
-                <button type="button" data-tab="all" aria-pressed="true">Semua</button>
-                <button type="button" data-tab="saved" aria-pressed="false">Favorit <span id="hpCount">0</span></button>
-                <button type="button" data-tab="recent" aria-pressed="false">Terakhir dilihat</button>
+            <div class="hp-tabs" role="group" aria-label="{{ __('browse.game_collection') }}">
+                <button type="button" data-tab="all" aria-pressed="true">{{ __('browse.all') }}</button>
+                <button type="button" data-tab="saved" aria-pressed="false">{{ __('browse.saved') }} <span id="hpCount">0</span></button>
+                <button type="button" data-tab="recent" aria-pressed="false">{{ __('browse.recent') }}</button>
             </div>
             <div class="hp-options">
-                <select id="hpGenre" aria-label="Genre game">
-                    <option value="">Semua genre</option>
+                <select id="hpGenre" aria-label="{{ __('browse.game_genre') }}">
+                    <option value="">{{ __('browse.all_genres') }}</option>
                     @foreach (array_unique(array_column($hpGames, 'genre')) as $genre)
                         <option>{{ $genre }}</option>
                     @endforeach
                 </select>
-                <label><input type="checkbox" id="hpReady"> Tersedia saja</label>
+                <label><input type="checkbox" id="hpReady"> {{ __('browse.available_only') }}</label>
             </div>
         </div>
         <div class="hp-feedback" role="status">
             <span id="hpStatus" class="hp-sr"></span>
-            <button type="button" id="hpClear" hidden>Hapus riwayat</button>
-            <button type="button" id="hpReset" hidden>Reset filter</button>
+            <button type="button" id="hpClear" hidden>{{ __('browse.clear_history') }}</button>
+            <button type="button" id="hpReset" hidden>{{ __('browse.reset_filters') }}</button>
         </div>
         <div class="hp-grid">
             @foreach ($hpGames as $item)
@@ -704,7 +704,7 @@
                          data-terms="{{ $item['name'] }} {{ $item['genre'] }} {{ $item['unit'] }} {{ $item['keywords'] }}"
                          data-ready="{{ $item['available'] ? '1' : '0' }}">
                     <a href="{{ $item['url'] }}" data-visit="{{ $item['available'] ? $item['slug'] : '' }}"
-                       aria-label="{{ $item['name'] }} · {{ $item['available'] ? 'Lihat paket' : 'Belum tersedia, buka katalog' }}">
+                       aria-label="{{ $item['name'] }} · {{ $item['available'] ? __('browse.view_packs') : __('browse.unavailable_open_catalog') }}">
                         <div class="hp-art">
                             <b aria-hidden="true">{{ strtoupper(substr($item['name'], 0, 2)) }}</b>
                             <img loading="lazy" decoding="async" src="{{ $item['image'] }}" alt="">
@@ -712,10 +712,10 @@
                         <div class="hp-caption">
                             <small>{{ $item['unit'] }}</small>
                             <h3>{{ $item['name'] }}</h3>
-                            <span class="hp-state">{{ $item['available'] ? 'Tersedia' : 'Belum tersedia' }}</span>
+                            <span class="hp-state">{{ $item['available'] ? __('browse.available') : __('browse.unavailable') }}</span>
                         </div>
                     </a>
-                    <button type="button" class="hp-save" data-tools hidden aria-label="Favorit {{ $item['name'] }}" aria-pressed="false">
+                    <button type="button" class="hp-save" data-tools hidden aria-label="{{ __('browse.save_name', ['name' => $item['name']]) }}" aria-pressed="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg>
                     </button>
                 </article>
@@ -724,15 +724,15 @@
         <div class="hp-empty" hidden>
             <h3 id="hpEmpty"></h3>
             <p id="hpHint"></p>
-            <a class="hp-link" href="{{ $hpCatalog }}">Jelajahi katalog</a>
+            <a class="hp-link" href="{{ $hpCatalog }}">{{ __('browse.browse_catalog') }}</a>
         </div>
-        <p class="hp-local" hidden>Penyimpanan browser tidak tersedia. Favorit dan riwayat hanya aktif selama halaman terbuka.</p>
+        <p class="hp-local" hidden>{{ __('browse.browser_storage_is_unavailable_saved') }}</p>
     </section>
 
     <section id="info-terbaru" aria-labelledby="homeNewsTitle">
         <div class="hp-row">
-            <h2 id="homeNewsTitle">Berita &amp; update</h2>
-            <a class="hp-link" href="{{ route('news.index') }}">Semua berita</a>
+            <h2 id="homeNewsTitle">{{ __('browse.news_updates') }}</h2>
+            <a class="hp-link" href="{{ route('news.index') }}">{{ __('browse.all_news') }}</a>
         </div>
         <div class="hp-news">
             @forelse ($hpNews as $story)
@@ -744,12 +744,12 @@
                     </div>
                     <div>
                         <small>{{ $story->category_label }}</small>
-                        <h3>{{ $story->title }}</h3>
-                        <time datetime="{{ $story->published_at?->toIso8601String() }}">{{ $story->published_at?->locale('id')->translatedFormat('d M Y') }}</time>
+                        <h3 lang="{{ $story->content_locale }}">{{ $story->localized_title }}</h3>
+                        <time datetime="{{ $story->published_at?->toIso8601String() }}">{{ $story->published_at?->locale(app()->getLocale())->translatedFormat('d M Y') }}</time>
                     </div>
                 </a>
             @empty
-                <p>Belum ada berita terbaru.</p>
+                <p>{{ __('browse.no_news_yet') }}</p>
             @endforelse
         </div>
     </section>
@@ -788,11 +788,11 @@
                         <path fill="#f1f8ff" d="M1 45 25 1H39L31 16H43L51 1H95L87 15 80 10H58L50 25H26L15 45Z"/>
                         <path fill="#28d5f3" d="M27 45 35 30H48L44 37 78 30 91 27 81 45ZM64 14 75 23 56 32Z"/>
                     </svg>
-                    KENAPA HRZPLAY
+                    {{ __('browse.why_hrzplay') }}
                 </span>
-                <span class="hp-why-head">Saatnya bermain <span> tanpa batas.</span></span>
+                <span class="hp-why-head">{{ __('browse.time_to_play') }} <span> {{ __('browse.without_limits') }}</span></span>
             </h2>
-            <p>Lebih dekat dengan dunia game favoritmu. Temukan berbagai pilihan top up dalam satu platform.</p>
+            <p>{{ __('browse.get_closer_to_your_favorite') }}</p>
             <div class="hp-hazu" aria-hidden="true">
                 <img src="{{ asset('assets/images/home/hazu-sambutan.webp') }}" alt="" width="597" height="768" loading="lazy" decoding="async">
                 {{-- Koordinat sendi mengikuti kanvas WebP 597 × 768. Saat diam, hanya WebP asli yang terlihat. --}}
@@ -852,8 +852,8 @@
                             <rect x="16.2" y="10.5" width="4.8" height="7.5" rx="2"/>
                         </svg>
                     </span>
-                    <h2 id="hpCareTitle">Butuh Bantuan?</h2>
-                    <p>Tim customer care kami online setiap hari dan siap membantu menangani kendala transaksi.</p>
+                    <h2 id="hpCareTitle">{{ __('browse.need_help') }}</h2>
+                    <p>{{ __('browse.our_customer_care_team_is') }}</p>
                 </div>
                 <div class="hp-care-art" aria-hidden="true">
                     <img src="{{ asset('assets/images/home/hazu-customer-support.webp') }}" alt=""
@@ -862,60 +862,60 @@
                 <div class="hp-care-actions">
                     @if ($hpHasWhatsApp)
                         <a class="hp-care-chat" href="{{ $hpWhatsApp }}" target="_blank" rel="noopener noreferrer"
-                           aria-label="Chat WhatsApp dengan tim HRZPLAY, buka tab baru">
+                           aria-label="{{ __('browse.chat_with_hrzplay_on_whatsapp') }}">
                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path d="M21.6 11.7A9.5 9.5 0 0 1 7.4 20L2 21.5l1.5-5.2a9.5 9.5 0 1 1 18.1-4.6Z"/>
                                 <path fill="currentColor" stroke="none" d="M8.5 6.8c.3 0 .6 0 .8.5l1 2.3c.1.3.1.5-.1.8l-.8 1c-.2.2-.2.3 0 .6a8 8 0 0 0 3.9 3c.3.1.5.1.7-.2l1-1.3c.2-.3.4-.3.8-.2l2.1 1c.4.2.5.3.5.6 0 1.8-1.7 2.8-3.2 2.7-2.4-.2-5.7-2.2-7.8-5.2-1.1-1.6-1.8-3.7-.2-5.2.4-.4.8-.4 1.3-.4Z"/>
                             </svg>
-                            Chat WhatsApp
+                            {{ __('browse.chat_on_whatsapp') }}
                         </a>
                     @else
-                        <span class="hp-care-unavailable">WhatsApp belum tersedia</span>
+                        <span class="hp-care-unavailable">{{ __('browse.whatsapp_is_unavailable') }}</span>
                     @endif
                     <div class="hp-care-hours">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2"/>
                         </svg>
-                        <span><span class="hp-sr">Jam operasional </span><time datetime="08:30">08.30</time>–<time datetime="22:00">22.00</time> WIB</span>
+                        <span><span class="hp-sr">{{ __('browse.opening_hours') }} </span><time datetime="08:30">08.30</time>–<time datetime="22:00">22.00</time> WIB</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="faq" class="hp-faq" aria-labelledby="homeFaqTitle">
-            <h2 id="homeFaqTitle"></h2>
+            <h2 id="homeFaqTitle" class="hp-sr">{{ __('browse.faq') }}</h2>
             <div class="hp-questions">
                 <details>
                     <summary>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.2a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21"/></svg>
-                        <span>Apakah saya perlu login?</span>
+                        <span>{{ __('browse.do_i_need_to_sign') }}</span>
                         <span class="hp-faq-toggle" aria-hidden="true"></span>
                     </summary>
-                    <p>Tidak. Gunakan email aktif saat memesan agar kamu bisa dihubungi jika diperlukan. Jangan bagikan kata sandi atau kode OTP kepada siapa pun.</p>
+                    <p>{{ __('browse.no_use_an_active_email') }}</p>
                 </details>
                 <details>
                     <summary>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>
-                        <span>Bagaimana cara mengecek pesanan?</span>
+                        <span>{{ __('browse.how_do_i_check_my') }}</span>
                         <span class="hp-faq-toggle" aria-hidden="true"></span>
                     </summary>
-                    <p>Buka kembali tautan detail yang muncul setelah pesanan dibuat. Di sana kamu bisa melihat kode, paket, dan status pesanan.</p>
+                    <p>{{ __('browse.open_the_order_details_link') }}</p>
                 </details>
                 <details>
                     <summary>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 9h20M6 15h4"/></svg>
-                        <span>Apakah pembayaran online sudah aktif?</span>
+                        <span>{{ __('browse.are_online_payments_available') }}</span>
                         <span class="hp-faq-toggle" aria-hidden="true"></span>
                     </summary>
-                    <p>Belum. HRZPLAY saat ini mencatat pesanan. Pembayaran online dan pengiriman otomatis belum tersedia. Jangan transfer ke rekening atau nomor pribadi.</p>
+                    <p>{{ __('browse.not_yet_hrzplay_currently_records') }}</p>
                 </details>
                 <details>
                     <summary>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 4.5 21V4.5A1.5 1.5 0 0 1 6 3Z"/></svg>
-                        <span>Di mana favorit saya disimpan?</span>
+                        <span>{{ __('browse.where_are_my_saved_games') }}</span>
                         <span class="hp-faq-toggle" aria-hidden="true"></span>
                     </summary>
-                    <p>Favorit dan game terakhir yang kamu buka tersimpan di browser ini. Riwayat game tidak memuat ID pemain atau data pesanan.</p>
+                    <p>{{ __('browse.saved_and_recent_games_are') }}</p>
                 </details>
             </div>
         </section>
@@ -1023,7 +1023,7 @@
     function schedule() {
         clearTimeout(timer);
         play.classList.toggle('hp-paused', paused);
-        play.setAttribute('aria-label', paused ? 'Putar banner otomatis' : 'Jeda pergantian banner');
+        play.setAttribute('aria-label', paused ? @json(__('browse.play_banner_rotation')) : @json(__('browse.pause_banner_rotation')));
         if (!paused && (!hovered || document.activeElement === play) && inView && !document.hidden && (!stage.contains(document.activeElement) || document.activeElement === play)) {
             timer = setTimeout(() => choose(active + 1, false), 8000);
         }
@@ -1118,13 +1118,13 @@
         const noSaved = tab === 'saved' && saved.size === 0;
         const noRecent = tab === 'recent' && recent.length === 0;
         one('.hp-empty').hidden = count > 0;
-        one('#hpEmpty').textContent = noSaved ? 'Belum ada favorit' : noRecent ? 'Belum ada game yang dilihat' : 'Tidak ada game yang cocok';
-        one('#hpHint').textContent = noSaved ? 'Tekan ikon penanda di sudut kartu untuk menyimpan game.' :
-            noRecent ? 'Game yang kamu buka dari beranda akan tampil di sini.' : 'Coba kata kunci lain atau reset filter.';
+        one('#hpEmpty').textContent = noSaved ? @json(__('browse.no_saved_games')) : noRecent ? @json(__('browse.no_recent_games')) : @json(__('browse.no_matching_games'));
+        one('#hpHint').textContent = noSaved ? @json(__('browse.select_the_bookmark_on_a')) :
+            noRecent ? @json(__('browse.games_you_open_from_the')) : @json(__('browse.try_another_keyword_or_reset'));
         reset.hidden = !filtered;
         clear.hidden = tab !== 'recent' || !recent.length;
         status.classList.toggle('hp-sr', !filtered && clear.hidden);
-        status.textContent = count + ' game';
+        status.textContent = count + ' ' + (count === 1 ? @json(__('browse.game')) : @json(__('browse.games')));
     }
     function setTab(value) {
         tab = value;

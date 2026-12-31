@@ -45,9 +45,9 @@
                     <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
                         <circle cx="10" cy="10" r="8"/><path d="m6.5 10 2.3 2.4 4.8-5"/>
                     </svg>
-                    <span data-ha-en="Email verified">{{ request()->cookie('hrz_locale') === 'en' ? ('Email verified') : ('Email terverifikasi') }}</span>
+                    <span data-ha-en="Email verified">{{ __('account.email_verified') }}</span>
                 @else
-                    <span data-ha-en="Email not verified">{{ request()->cookie('hrz_locale') === 'en' ? ('Email not verified') : ('Email belum terverifikasi') }}</span>
+                    <span data-ha-en="Email not verified">{{ __('account.email_not_verified') }}</span>
                 @endif
             </span>
         </div>
@@ -59,7 +59,7 @@
         @endif
         @if ($hasOrders)
             <a @class(['ha-primary', 'ha-secondary' => $priorityOrder !== null])
-                href="{{ route('games.index') }}" data-ha-en="Top up a game">{{ request()->cookie('hrz_locale') === 'en' ? ('Top up a game') : ('Top up game') }}</a>
+                href="{{ route('games.index') }}" data-ha-en="Top up a game">{{ __('account.top_up_a_game') }}</a>
         @endif
     </div>
 </header>
@@ -71,7 +71,7 @@
 
         @if ($recentOrders)
             <section aria-labelledby="haTransactions">
-                <h2 id="haTransactions" data-ha-en="Recent orders">{{ request()->cookie('hrz_locale') === 'en' ? ('Recent orders') : ('Transaksi terbaru') }}</h2>
+                <h2 id="haTransactions" data-ha-en="Recent orders">{{ __('account.recent_orders') }}</h2>
                 <ul class="ha-orders" role="list">
                     @foreach ($recentOrders as $order)
                         <li>
@@ -82,9 +82,9 @@
             </section>
         @elseif (! $priorityOrder)
             <section @class(['ha-welcome', 'ha-art' => $hasHazu]) aria-labelledby="haWelcome">
-                <h2 id="haWelcome" data-ha-en="Ready for your first top-up?">{{ request()->cookie('hrz_locale') === 'en' ? ('Ready for your first top-up?') : ('Mau top up game apa?') }}</h2>
-                <p data-ha-en="Pick a game to get started. Orders placed while signed in will appear here.">{{ request()->cookie('hrz_locale') === 'en' ? ('Pick a game to get started. Orders placed while signed in will appear here.') : ('Pilih game untuk mulai. Pesanan yang kamu buat saat login akan muncul di sini.') }}</p>
-                <a class="ha-primary" href="{{ route('games.index') }}" data-ha-en="Browse games">{{ request()->cookie('hrz_locale') === 'en' ? ('Browse games') : ('Lihat katalog game') }}</a>
+                <h2 id="haWelcome" data-ha-en="Ready for your first top-up?">{{ __('account.ready_for_your_first_top_up') }}</h2>
+                <p data-ha-en="Pick a game to get started. Orders placed while signed in will appear here.">{{ __('account.pick_a_game_to_get_started_orders_placed_while_signed_in_will_appear_here') }}</p>
+                <a class="ha-primary" href="{{ route('games.index') }}" data-ha-en="Browse games">{{ __('account.browse_games') }}</a>
                 @if ($hasHazu)
                     <img src="{{ asset($hazu) }}" alt="" width="597" height="768" decoding="async">
                 @endif
@@ -108,7 +108,7 @@
                 ];
             @endphp
             <details class="ha-summary">
-                <summary><span data-ha-en="All-time order summary">{{ request()->cookie('hrz_locale') === 'en' ? ('All-time order summary') : ('Ringkasan semua transaksi') }}</span></summary>
+                <summary><span data-ha-en="All-time order summary">{{ __('account.all_time_order_summary') }}</span></summary>
                 <div class="ha-modes">
                     @foreach ($summaryByMode as $mode => $counts)
                         @continue($counts['total'] === 0)
@@ -123,7 +123,7 @@
                                         <div><dt data-ha-en="{{ $label[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($label[1])) : (($label[0])) }}</dt><dd>{{ number_format($counts[$key], 0, ',', '.') }}</dd></div>
                                     @endif
                                 @endforeach
-                                <div class="ha-total"><dt data-ha-en="Total orders">{{ request()->cookie('hrz_locale') === 'en' ? ('Total orders') : ('Total pesanan') }}</dt><dd>{{ number_format($counts['total'], 0, ',', '.') }}</dd></div>
+                                <div class="ha-total"><dt data-ha-en="Total orders">{{ __('account.total_orders') }}</dt><dd>{{ number_format($counts['total'], 0, ',', '.') }}</dd></div>
                             </dl>
                         </section>
                     @endforeach
@@ -134,7 +134,7 @@
 
     <aside class="ha-rail" aria-label="Akun game dan bantuan" data-ha-aria-en="Game accounts and help">
         <section aria-labelledby="haSaved">
-            <h2 id="haSaved" data-ha-en="Saved game accounts">{{ request()->cookie('hrz_locale') === 'en' ? ('Saved game accounts') : ('Akun game tersimpan') }}</h2>
+            <h2 id="haSaved" data-ha-en="Saved game accounts">{{ __('account.saved_game_accounts') }}</h2>
             @if ($savedAccounts)
                 <ul class="ha-players" role="list">
                     @foreach ($savedAccounts as $account)
@@ -160,7 +160,7 @@
                             </div>
                             @if ($account['is_favorite'])
                                 <svg class="ha-star" width="16" height="16" viewBox="0 0 24 24" role="img">
-                                    <title data-ha-en="Favorite">{{ request()->cookie('hrz_locale') === 'en' ? ('Favorite') : ('Favorit') }}</title>
+                                    <title data-ha-en="Favorite">{{ __('account.favorite') }}</title>
                                     <path d="m12 2.5 2.96 6 6.62.96-4.79 4.67 1.13 6.59L12 17.6l-5.92 3.12 1.13-6.59-4.79-4.67 6.62-.96z"/>
                                 </svg>
                             @endif
@@ -168,14 +168,14 @@
                     @endforeach
                 </ul>
             @else
-                <p class="ha-none" data-ha-en="You haven’t saved any game accounts yet.">{{ request()->cookie('hrz_locale') === 'en' ? ('You haven’t saved any game accounts yet.') : ('Belum ada akun game yang kamu simpan.') }}</p>
+                <p class="ha-none" data-ha-en="You haven’t saved any game accounts yet.">{{ __('account.you_haven_t_saved_any_game_accounts_yet') }}</p>
             @endif
-            <a class="ha-link" href="{{ route('account.game-accounts') }}" data-ha-en="Manage game accounts">{{ request()->cookie('hrz_locale') === 'en' ? ('Manage game accounts') : ('Kelola akun game') }}</a>
+            <a class="ha-link" href="{{ route('account.game-accounts') }}" data-ha-en="Manage game accounts">{{ __('account.manage_game_accounts') }}</a>
         </section>
         <section @class(['ha-guest', 'ha-art' => $hasOrders && $hasHazu]) data-ha-guest aria-labelledby="haGuestTitle" hidden>
-            <h2 id="haGuestTitle" data-ha-en="Ordered as a guest?">{{ request()->cookie('hrz_locale') === 'en' ? ('Ordered as a guest?') : ('Pesan tanpa login?') }}</h2>
-            <p data-ha-en="Enter the order code to check its status.">{{ request()->cookie('hrz_locale') === 'en' ? ('Enter the order code to check its status.') : ('Gunakan kode pesanan untuk mengecek statusnya.') }}</p>
-            <button type="button" class="ha-link" aria-haspopup="dialog" aria-controls="htOrder" data-ha-en="Track order">{{ request()->cookie('hrz_locale') === 'en' ? ('Track order') : ('Cek pesanan') }}</button>
+            <h2 id="haGuestTitle" data-ha-en="Ordered as a guest?">{{ __('account.ordered_as_a_guest') }}</h2>
+            <p data-ha-en="Enter the order code to check its status.">{{ __('account.enter_the_order_code_to_check_its_status') }}</p>
+            <button type="button" class="ha-link" aria-haspopup="dialog" aria-controls="htOrder" data-ha-en="Track order">{{ __('account.track_order') }}</button>
             @if ($hasOrders && $hasHazu)
                 <img src="{{ asset($hazu) }}" alt="" width="1280" height="1232" loading="lazy" decoding="async">
             @endif

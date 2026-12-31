@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['hrz_locale']);
-        $middleware->web(append: [\App\Http\Middleware\CheckCustomerSession::class]);
+        $middleware->web(append: [\App\Http\Middleware\ResolveStorefrontLocale::class, \App\Http\Middleware\CheckCustomerSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

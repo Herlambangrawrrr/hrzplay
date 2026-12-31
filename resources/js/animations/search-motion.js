@@ -44,7 +44,8 @@ export function initSearchMotion() {
         mounted++;
 
         const originalPlaceholder =
-            input.getAttribute('placeholder') || 'Cari game...';
+            input.getAttribute('placeholder') || (document.documentElement.lang === 'en' ? 'Search games...' : 'Cari game...');
+        const searchPrefix = document.documentElement.lang === 'en' ? 'Search' : 'Cari';
 
         let gameIndex = 0;
         let charIndex = 0;
@@ -85,7 +86,7 @@ export function initSearchMotion() {
             }
 
             input.placeholder =
-                `Cari ${game.slice(0, charIndex)}|`;
+                `${searchPrefix} ${game.slice(0, charIndex)}|`;
 
             if (!deleting && charIndex === game.length) {
                 deleting = true;

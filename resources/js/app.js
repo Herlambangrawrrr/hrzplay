@@ -577,20 +577,20 @@ document.addEventListener('click', async (event) => {
 
     if (copied) {
         button.classList.add('is-copied');
-        button.setAttribute('aria-label', 'Tautan berhasil disalin');
+        button.setAttribute('aria-label', button.dataset.copySuccess || 'Tautan berhasil disalin');
 
         if (status) {
-            status.textContent = 'Tautan berhasil disalin!';
+            status.textContent = button.dataset.copySuccess || 'Tautan berhasil disalin!';
         }
     } else {
         if (status) {
-            status.textContent = 'Gagal menyalin. Silakan salin URL dari browser.';
+            status.textContent = button.dataset.copyFailure || 'Gagal menyalin. Silakan salin URL dari browser.';
         }
     }
 
     window.setTimeout(() => {
         button.classList.remove('is-copied');
-        button.setAttribute('aria-label', 'Salin tautan artikel');
+        button.setAttribute('aria-label', button.dataset.copyLabel || 'Salin tautan artikel');
 
         if (status) {
             status.textContent = '';

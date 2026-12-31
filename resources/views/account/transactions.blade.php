@@ -1,7 +1,7 @@
 @extends('account.layout')
 @section('title', 'Riwayat transaksi — HRZPLAY')
 @section('account.titleEn', 'Transaction history — HRZPLAY')
-@section('account.breadcrumb', 'Riwayat transaksi')
+@section('account.breadcrumb', __('account.transaction_history'))
 @push('styles')
 <link rel="stylesheet"
     href="{{ asset('assets/account/transactions.css') }}?v=3.3.7.7">
@@ -25,9 +25,9 @@
 <section class="ha-history">
     <header class="ha-history-head">
     <div>
-        <h1 id="haTitle" data-ha-en="Transaction history">{{ request()->cookie('hrz_locale') === 'en' ? ('Transaction history') : ('Riwayat transaksi') }}</h1>
+        <h1 id="haTitle" data-ha-en="Transaction history">{{ __('account.transaction_history') }}</h1>
 
-        <p data-ha-en="Track and manage your orders.">{{ request()->cookie('hrz_locale') === 'en' ? ('Track and manage your orders.') : ('Pantau seluruh pesananmu.') }}</p>
+        <p data-ha-en="Track and manage your orders.">{{ __('account.track_and_manage_your_orders') }}</p>
     </div>
 </header>
     @php
@@ -132,7 +132,7 @@
 
         <button class="ha-primary ha-filter-apply"
             type="submit"
-            data-ha-en="Apply">{{ request()->cookie('hrz_locale') === 'en' ? ('Apply') : ('Terapkan') }}</button>
+            data-ha-en="Apply">{{ __('account.apply') }}</button>
 
     </div>
 
@@ -160,7 +160,7 @@
 <fieldset class="ha-status-tabs">
 
     <legend class="ha-filter-sr-only"
-        data-ha-en="Transaction status">{{ request()->cookie('hrz_locale') === 'en' ? ('Transaction status') : ('Status transaksi') }}</legend>
+        data-ha-en="Transaction status">{{ __('account.transaction_status') }}</legend>
 
     <div class="ha-status-primary">
 
@@ -210,7 +210,7 @@
                 @if($secondaryActive)
                     <span data-ha-en="{{ $statusLabels[$status][1] ?? $states[$status] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($statusLabels[$status][1] ?? $states[$status])) : (($statusLabels[$status][0] ?? $states[$status])) }}</span>
                 @else
-                    <span data-ha-en="More statuses">{{ request()->cookie('hrz_locale') === 'en' ? ('More statuses') : ('Status lainnya') }}</span>
+                    <span data-ha-en="More statuses">{{ __('account.more_statuses') }}</span>
                 @endif
 
             </summary>
@@ -260,13 +260,13 @@
     <div class="ha-filter-meta">
         <p class="ha-history-count">
             {{ $transactions->total() }}
-            <span data-ha-en="transactions found">{{ request()->cookie('hrz_locale') === 'en' ? ('transactions found') : ('transaksi ditemukan') }}</span>
+            <span data-ha-en="transactions found">{{ __('account.transactions_found') }}</span>
         </p>
 
         @if($filterActive)
             <a class="ha-filter-reset"
                 href="{{ route('account.transactions') }}"
-                data-ha-en="Reset filters">{{ request()->cookie('hrz_locale') === 'en' ? ('Reset filters') : ('Reset filter') }}</a>
+                data-ha-en="Reset filters">{{ __('account.reset_filters') }}</a>
         @endif
     </div>
 
@@ -285,14 +285,14 @@
         <div class="ha-history-empty">
             @if($filterActive || $transactions->total() > 0)
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 8l5 5m0-5-5 5"/></svg>
-                <h2 data-ha-en="No transactions found">{{ request()->cookie('hrz_locale') === 'en' ? ('No transactions found') : ('Transaksi tidak ditemukan') }}</h2>
-                <p data-ha-en="Try another search or filter.">{{ request()->cookie('hrz_locale') === 'en' ? ('Try another search or filter.') : ('Coba kata kunci atau filter yang berbeda.') }}</p>
-                <a class="ha-empty-action" href="{{ route('account.transactions') }}" data-ha-en="Reset filters">{{ request()->cookie('hrz_locale') === 'en' ? ('Reset filters') : ('Reset filter') }}</a>
+                <h2 data-ha-en="No transactions found">{{ __('account.no_transactions_found') }}</h2>
+                <p data-ha-en="Try another search or filter.">{{ __('account.try_another_search_or_filter') }}</p>
+                <a class="ha-empty-action" href="{{ route('account.transactions') }}" data-ha-en="Reset filters">{{ __('account.reset_filters') }}</a>
             @else
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6M9 13h6"/></svg>
-                <h2 data-ha-en="No transactions yet">{{ request()->cookie('hrz_locale') === 'en' ? ('No transactions yet') : ('Belum ada transaksi') }}</h2>
-                <p data-ha-en="Your orders will appear here.">{{ request()->cookie('hrz_locale') === 'en' ? ('Your orders will appear here.') : ('Pesanan yang kamu buat akan muncul di sini.') }}</p>
-                <a class="ha-empty-action ha-empty-primary" href="{{ route('games.index') }}" data-ha-en="Explore games">{{ request()->cookie('hrz_locale') === 'en' ? ('Explore games') : ('Jelajahi game') }}</a>
+                <h2 data-ha-en="No transactions yet">{{ __('account.no_transactions_yet') }}</h2>
+                <p data-ha-en="Your orders will appear here.">{{ __('account.your_orders_will_appear_here') }}</p>
+                <a class="ha-empty-action ha-empty-primary" href="{{ route('games.index') }}" data-ha-en="Explore games">{{ __('account.explore_games') }}</a>
             @endif
         </div>
     @endforelse
@@ -305,7 +305,7 @@
     @endif
     </div>
     <div class="ha-history-loading" data-ha-history-loading hidden>
-        <p role="status" data-ha-en="Loading transactions…">{{ request()->cookie('hrz_locale') === 'en' ? ('Loading transactions…') : ('Memuat transaksi…') }}</p>
+        <p role="status" data-ha-en="Loading transactions…">{{ __('account.loading_transactions') }}</p>
         <div aria-hidden="true">
             @for($i = 0; $i < 3; $i++)
                 <div class="ha-skeleton-row">

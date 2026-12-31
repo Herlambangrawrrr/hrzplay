@@ -88,6 +88,33 @@
         </label>
     </div>
 
+    <div class="admin-news-panel">
+        <h2>Terjemahan Inggris (opsional)</h2>
+        <p>Judul dan isi Inggris diperlukan agar versi Inggris tampil. Ringkasan dan alt text bersifat opsional.</p>
+        <div class="admin-news-form-grid">
+            <div class="admin-news-field" style="grid-column:1/-1">
+                <label for="title_en">Judul Inggris</label>
+                <input id="title_en" name="title_en" type="text" maxlength="180" value="{{ old('title_en', $news->title_en) }}">
+                @error('title_en')<span class="admin-news-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="admin-news-field" style="grid-column:1/-1">
+                <label for="excerpt_en">Ringkasan Inggris</label>
+                <textarea id="excerpt_en" name="excerpt_en" maxlength="320">{{ old('excerpt_en', $news->excerpt_en) }}</textarea>
+                @error('excerpt_en')<span class="admin-news-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="admin-news-field" style="grid-column:1/-1">
+                <label for="content_en">Isi Inggris (Markdown)</label>
+                <textarea id="content_en" name="content_en">{{ old('content_en', $news->content_en) }}</textarea>
+                @error('content_en')<span class="admin-news-error">{{ $message }}</span>@enderror
+            </div>
+            <div class="admin-news-field" style="grid-column:1/-1">
+                <label for="thumbnail_alt_en">Alt text Inggris</label>
+                <input id="thumbnail_alt_en" name="thumbnail_alt_en" type="text" maxlength="180" value="{{ old('thumbnail_alt_en', $news->thumbnail_alt_en) }}">
+                @error('thumbnail_alt_en')<span class="admin-news-error">{{ $message }}</span>@enderror
+            </div>
+        </div>
+    </div>
+
     <div class="admin-news-form-actions">
         <button type="submit" class="admin-news-primary">{{ $editing ? 'Simpan perubahan' : 'Simpan berita' }}</button>
         <a href="{{ route('admin.news.index') }}" class="admin-news-secondary">Kembali</a>

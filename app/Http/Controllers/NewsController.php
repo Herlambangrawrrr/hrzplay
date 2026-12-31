@@ -51,7 +51,10 @@ class NewsController extends Controller
             $query->where(function ($builder) use ($search) {
                 $builder->where('title', 'like', "%{$search}%")
                     ->orWhere('excerpt', 'like', "%{$search}%")
-                    ->orWhere('content', 'like', "%{$search}%");
+                    ->orWhere('content', 'like', "%{$search}%")
+                    ->orWhere('title_en', 'like', "%{$search}%")
+                    ->orWhere('excerpt_en', 'like', "%{$search}%")
+                    ->orWhere('content_en', 'like', "%{$search}%");
             });
         }
 
@@ -60,7 +63,7 @@ class NewsController extends Controller
         return view('news.index', [
             'news' => $news,
             'featuredNews' => $featuredNews,
-            'categories' => self::CATEGORIES,
+            'categories' => array_map(fn ($key) => __('news.category_'.$key), array_combine(array_keys(self::CATEGORIES), array_keys(self::CATEGORIES))),
             'activeCategory' => $category,
             'search' => $search,
         ]);

@@ -71,7 +71,7 @@ class NewsController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatedData($request);
-        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title']);
+        $data['slug'] = $this->uniqueSlug(($data['slug'] ?? null) ?: $data['title']);
         $data['created_by'] = $request->user()->id;
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $this->publicationDateToUtc($data['published_at'] ?? null);
@@ -102,7 +102,7 @@ class NewsController extends Controller
     public function update(Request $request, News $news): RedirectResponse
     {
         $data = $this->validatedData($request, $news);
-        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title'], $news->id);
+        $data['slug'] = $this->uniqueSlug(($data['slug'] ?? null) ?: $news->slug, $news->id);
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $this->publicationDateToUtc($data['published_at'] ?? null);
 
@@ -159,6 +159,10 @@ class NewsController extends Controller
         }
 
         return $request->validate([
+            'title_en' => ['nullable', 'string', 'max:180'],
+            'excerpt_en' => ['nullable', 'string', 'max:320'],
+            'content_en' => ['nullable', 'string', 'min:30'],
+            'thumbnail_alt_en' => ['nullable', 'string', 'max:180'],
             'title' => ['required', 'string', 'max:180'],
             'slug' => ['nullable', 'string', 'max:200', $slugRule],
             'category' => ['required', Rule::in(array_keys(self::CATEGORIES))],
