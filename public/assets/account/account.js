@@ -5,6 +5,10 @@
     const root = document.getElementById('hrzAccount');
     if (!root || root.hasAttribute('data-ha-ready')) return;
     root.setAttribute('data-ha-ready', '');
+    // A restored account page may contain pre-rotation tokens and private data.
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) window.location.reload();
+    });
 
     // Hanya label UI yang diberi penanda. Nama, email dan kode transaksi tetap apa adanya.
     const page = document.documentElement;

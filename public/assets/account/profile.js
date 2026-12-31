@@ -62,8 +62,5 @@
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden) conceal(); });
     window.addEventListener('pagehide', conceal);
-    window.addEventListener('pageshow', event => {
-        if (event.persisted) window.location.reload();
-    });
     root.querySelector('[data-profile-focus]')?.focus();
 })();

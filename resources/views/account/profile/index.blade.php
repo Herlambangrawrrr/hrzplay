@@ -8,7 +8,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.7.4-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.5-rc1">
 @endpush
 
 @section('account.content')
@@ -100,5 +100,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/account/profile.js') }}?v=3.5.1" defer></script>
+    <script src="{{ asset('assets/account/profile.js') }}?v=3.7.5-rc1" defer></script>
 @endpush

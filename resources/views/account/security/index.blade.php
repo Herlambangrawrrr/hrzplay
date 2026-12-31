@@ -7,8 +7,8 @@
     <span data-ha-en="Security">{{ __('account.security') }}</span>
 @endsection
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.7.4-rc1">
-    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.4.7.4-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.5-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.5-rc1">
 @endpush
 
 @section('account.content')
@@ -183,5 +183,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/account/security.js') }}?v=3.6.0" defer></script>
+    <script src="{{ asset('assets/account/security.js') }}?v=3.7.5-rc1" defer></script>
 @endpush

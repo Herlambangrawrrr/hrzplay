@@ -4,11 +4,11 @@
 @prepend('styles')
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet"
-        href="{{ asset('assets/account/account.css') }}?v=3.7.4.3-rc1">
+        href="{{ asset('assets/account/account.css') }}?v=3.7.5-rc1">
 @endprepend
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/dialogs.css') }}?v=3.7.4.7.5-rc2">
+    <link rel="stylesheet" href="{{ asset('assets/account/dialogs.css') }}?v=3.7.5-rc1">
 @endpush
 
 @section('content')
@@ -99,8 +99,8 @@
 
 @push('scripts')
     <script
-        src="{{ asset('assets/account/account.js') }}?v=3.7.4.2-rc1"
+        src="{{ asset('assets/account/account.js') }}?v=3.7.5-rc1"
         defer>
     </script>
-    <script src="{{ asset('assets/account/settings-dialog.js') }}?v=3.7.4.7.5-rc2" defer></script>
+    <script src="{{ asset('assets/account/settings-dialog.js') }}?v=3.7.5-rc1" defer></script>
 @endpush

@@ -299,6 +299,14 @@ function scenarios(): void
     $changed = finish(launch(changeJob($page, $password, $new)));
     verify($changed['notice'] === 'password' && $changed['csrf'] !== $page['csrf'] && $changed['sid'] !== $page['sid']
         && denied($page) && visit(SECURITY, $changed)['status'] === 200 && !Password::broker()->tokenExists($a, $token), 'Rotation');
+    $fresh = visit(SECURITY, $changed);
+    $stale = visit(SECURITY.'/password', $fresh, [
+        '_token' => $page['csrf'], '_method' => 'PUT', 'proof' => $page['passwordProof'],
+        'current_password' => $new, 'password' => Str::random(25),
+    ]);
+    verify($stale['status'] === 419, 'Stale tab CSRF accepted');
+    verify(visit(SECURITY, $fresh)['status'] === 200, 'Stale tab invalidated current session');
+    echo "PASS HTTP-04A stale tab rejected with current session intact\n";
     DB::table('customer_session_grants')->where('user_id', $a->id)->update(['last_seen' => now()->subHours(3)->timestamp]);
     verify(denied($changed), 'Expired grant accepted');
     echo "PASS HTTP-04 credential rotation, current session, old token and expiry\n";

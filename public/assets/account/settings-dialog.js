@@ -2,7 +2,8 @@
 (() => {
     'use strict';
     const root = document.getElementById('hrzAccount');
-    if (!root) return;
+    if (!root || root.hasAttribute('data-ha-dialog-ready')) return;
+    root.setAttribute('data-ha-dialog-ready', '');
     if (window.HTMLDialogElement?.prototype.showModal) {
         for (const details of root.querySelectorAll('[data-ha-modal]')) {
             const trigger = details.querySelector(':scope > summary');
@@ -50,7 +51,12 @@
         wrapper.append(close);
         let timer;
         const stop = () => window.clearTimeout(timer);
-        const dismiss = () => { stop(); wrapper.remove(); };
+        const visibility = () => document.hidden ? stop() : start();
+        const dismiss = () => {
+            stop();
+            document.removeEventListener('visibilitychange', visibility);
+            wrapper.remove();
+        };
         const start = () => { stop(); timer = window.setTimeout(() => {
             if (!wrapper.matches(':hover, :focus-within') && !document.hidden) dismiss();
         }, 6000); };
@@ -59,7 +65,7 @@
         wrapper.addEventListener('mouseleave', start);
         wrapper.addEventListener('focusin', stop);
         wrapper.addEventListener('focusout', start);
-        document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+        document.addEventListener('visibilitychange', visibility);
         start();
     }
 })();

@@ -3,11 +3,11 @@
 @section('account.titleEn', 'Game accounts — HRZPLAY')
 @section('account.breadcrumb', __('account.game_accounts'))
 @push('styles')
-<link rel="stylesheet" href="{{ asset('assets/account/game-accounts.css') }}?v=3.7.4.7.3-rc1">
+<link rel="stylesheet" href="{{ asset('assets/account/game-accounts.css') }}?v=3.7.5-rc1">
 @endpush
 @push('scripts')
-<script src="{{ asset('assets/account/game-account-lookup.js') }}?v=3.7.2.6" defer></script>
-<script src="{{ asset('assets/account/saved-ui.js') }}?v=3.7.4.5-rc1" defer></script>
+<script src="{{ asset('assets/account/game-account-lookup.js') }}?v=3.7.5-rc1" defer></script>
+<script src="{{ asset('assets/account/saved-ui.js') }}?v=3.7.5-rc1" defer></script>
 @endpush
 @section('account.content')
 @php
