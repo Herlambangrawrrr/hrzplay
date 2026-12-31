@@ -1,10 +1,10 @@
 @if ($pendingEmail)
-    <div class="hp-flow">
+    <div class="hp-flow hp-pending">
         <form method="POST" action="{{ route('account.profile.email.confirm') }}">
             @csrf
             <label for="hp-code" data-ha-en="Email verification code">{{ __('account.email_verification_code') }}</label>
             <input type="text" id="hp-code" name="verification_code" autocomplete="one-time-code"
-                required minlength="8" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" aria-describedby="hp-code-help">
+                required minlength="8" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" aria-describedby="hp-code-help{{ $errors->has('identity') ? ' hp-identity-error' : '' }}">
             <small id="hp-code-help" data-ha-en="Use the latest 8-digit code within 10 minutes. Five attempts allowed.">{{ __('account.use_the_latest_8_digit_code_within_10_minutes_five_attempts_allowed') }}</small>
             <button type="submit" class="ha-primary" data-ha-en="Confirm email">{{ __('account.confirm_email') }}</button>
         </form>
@@ -15,7 +15,7 @@
         </form>
     </div>
 @elseif (!$mailReady)
-    <p data-ha-en="Email delivery is unavailable.">{{ __('account.email_delivery_is_unavailable') }}</p>
+    <p class="hp-unavailable" data-ha-en="Email delivery is unavailable.">{{ __('account.email_delivery_is_unavailable') }}</p>
 @elseif ($linked && $customer['email_verified'])
     <p data-ha-en="Disconnect Google before changing your email.">{{ __('account.disconnect_google_before_changing_your_email') }}</p>
 @else

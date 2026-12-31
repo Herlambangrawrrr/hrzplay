@@ -1,20 +1,35 @@
 /* Account profile. Keep storefront and overview styles outside this scope. */
 #hrzAccount .ha-settings {
-    max-width: 1010px;
+    max-width: 1080px;
 }
 #hrzAccount .ha-settings .hp-identity {
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-4);
 }
-#hrzAccount .hp-identity .ha-initials { flex: none; }
-#hrzAccount .ha-settings time { display: block; margin-top: 4px; color: var(--ha-muted); }
+#hrzAccount .hp-identity .ha-initials {
+    flex: none;
+    width: clamp(52px, 7cqi, 72px);
+    align-self: center;
+    border: 1px solid var(--border-hover);
+}
+#hrzAccount .hp-identity h1 { font-size: clamp(1.25rem, 3cqi, 1.875rem); }
+#hrzAccount .hp-identity :is(.hp-caption, time) { display: block; color: var(--ha-muted); font-size: var(--type-small); }
+#hrzAccount .hp-identity time { margin-top: var(--space-1); }
+#hrzAccount .ha-settings .hp-pair {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
 #hrzAccount .ha-settings section {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
+    scroll-margin-block-start: 108px;
     border-top: 1px solid var(--ha-line);
-    padding-block: var(--space-6);
+    padding-block: var(--space-4);
     align-items: start;
 }
 #hrzAccount .ha-settings p, #hrzAccount .ha-settings small {
@@ -23,9 +38,11 @@
     color: var(--ha-muted);
     font-size: var(--type-body);
 }
+#hrzAccount .ha-settings small { font-size: var(--type-small); }
 #hrzAccount .ha-settings :is(label, strong) { display: block; font-weight: var(--weight-action); }
 #hrzAccount .ha-settings input:not([type="hidden"]) { margin-top: 6px; }
 #hrzAccount .ha-settings .hp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-4); }
+#hrzAccount .ha-settings :is(.hp-unverified, .hp-unavailable) { color: var(--ha-wait); }
 #hrzAccount .ha-settings .hp-error { color: var(--ha-alert); }
 #hrzAccount .ha-settings :is(.hp-notice,.hp-confirmed) { color: var(--ha-ok); }
 #hrzAccount .ha-settings > [role] {
@@ -56,16 +73,47 @@
 #hrzAccount .ha-settings summary bdi { color: var(--ha-ink); }
 #hrzAccount .ha-settings [data-contact]:not([open]) summary span:last-child,
 #hrzAccount .ha-settings [data-contact][open] summary :is(span:first-of-type,bdi) { display: none; }
-#hrzAccount .ha-settings .hp-flow { margin-top: 14px; }
+#hrzAccount .ha-settings [data-contact] summary { justify-content: space-between; }
+#hrzAccount .ha-settings .hp-address { display: block; user-select: all; }
+#hrzAccount .ha-settings [data-contact] + p { margin-top: 0; font-size: var(--type-small); }
+#hrzAccount .ha-settings .hp-connection form > .ha-secondary { margin-top: var(--space-3); }
+#hrzAccount .ha-settings .hp-flow { margin-top: var(--space-1); }
+#hrzAccount .ha-settings .hp-pending,
+#hrzAccount .ha-settings details[open]:not([data-contact]) {
+    padding-inline-start: var(--space-4);
+    border-inline-start: 2px solid var(--ha-accent);
+}
+#hrzAccount .ha-settings .hp-pending { margin-top: var(--space-3); }
+#hrzAccount .ha-settings #hp-code {
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .18em;
+    max-width: 17rem;
+}
+#hrzAccount .ha-settings details[open]:not([data-contact]) > summary {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+@media (hover:hover) {
+    #hrzAccount .ha-settings summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
 #hrzAccount .ha-settings .hp-flow label { margin-top: 12px; }
 #hrzAccount .ha-settings .hp-flow form + form { margin-top: 6px; }
-#hrzAccount .ha-settings .hp-flow summary { text-decoration: underline; text-underline-offset: 4px; }
 #hrzAccount .ha-settings .hp-flow .ha-primary { margin-top: 14px; }
 @container hrz-account (min-width: 700px) {
     #hrzAccount .ha-settings section {
         grid-template-columns: minmax(230px, .85fr) minmax(300px, 1.4fr);
-        gap: clamp(32px, 7cqi, 94px);
-        padding-block: 30px;
+        gap: clamp(32px, 6cqi, 80px);
+        padding-block: var(--space-6);
     }
     #hrzAccount .ha-settings section > div:first-child { max-width: 35ch; }
+}
+
+@container hrz-account (max-width: 480px) {
+    #hrzAccount .ha-settings .hp-actions > .ha-primary,
+    #hrzAccount .ha-settings .hp-flow :is(.ha-primary, .ha-link),
+    #hrzAccount .ha-settings .hp-connection form > .ha-secondary { width: 100%; }
+    #hrzAccount .ha-settings .hp-actions { justify-content: center; }
+    #hrzAccount .ha-settings .hp-pending,
+    #hrzAccount .ha-settings details[open]:not([data-contact]) { padding-inline-start: var(--space-3); }
 }

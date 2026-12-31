@@ -1,14 +1,14 @@
 @extends('account.layout')
 
-@section('title', 'Keamanan akun — HRZPLAY')
-@section('description', 'Atur kata sandi, perangkat yang masuk, dan aktivitas keamanan akun HRZPLAY.')
+@section('title', __('account.account_security').' — HRZPLAY')
+@section('description', __('account.security_description'))
 @section('account.titleEn', 'Account security — HRZPLAY')
 @section('account.breadcrumb')
     <span data-ha-en="Security">{{ __('account.security') }}</span>
 @endsection
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.3-rc1">
-    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.3-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.6-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.4.6-rc1">
 @endpush
 
 @section('account.content')
@@ -18,8 +18,13 @@
         <p data-ha-en="Manage how you sign in and review activity on your devices.">{{ __('account.manage_how_you_sign_in_and_review_activity_on_your_devices') }}</p>
     </header>
     @if ($errors->any())
-        <p role="alert" tabindex="-1" class="hp-error" data-hs-focus
-            data-ha-en="{{ $errors->has('sessions') ? 'Check your password and select an active session again.' : ($errors->has('setup') ? 'Could not send the link. Try again later.' : 'Check your current password and enter a different, matching password of at least 8 characters. Refresh expired forms.') }}">{{ $errors->first() }}</p>
+        <div role="alert" tabindex="-1" class="hp-error" data-hs-focus>
+            @foreach ($errors->getMessages() as $field => $messages)
+                <div id="hs-error-{{ $field }}">
+                    @include('account.partials.feedback', ['group' => 'security_feedback', 'text' => $messages[0]])
+                </div>
+            @endforeach
+        </div>
     @elseif (session('security_notice'))
         @php
             $notice = match (session('security_notice')) {
@@ -78,7 +83,7 @@
             <p data-ha-en="Manage your Google connection in Profile.">{{ __('account.manage_your_google_connection_in_profile') }}</p>
         </div>
         <div class="hs-pair">
-            <strong data-ha-en="{{ $linked ? 'Connected' : 'Not connected' }}">{{ request()->cookie('hrz_locale') === 'en' ? (($linked ? 'Connected' : 'Not connected')) : (($linked ? 'Terhubung' : 'Belum terhubung')) }}</strong>
+            <strong @class(['hp-confirmed' => $linked]) data-ha-en="{{ $linked ? 'Connected' : 'Not connected' }}">{{ request()->cookie('hrz_locale') === 'en' ? (($linked ? 'Connected' : 'Not connected')) : (($linked ? 'Terhubung' : 'Belum terhubung')) }}</strong>
             <a class="ha-link" href="{{ route('account.profile') }}#hp-google" data-ha-en="Manage in Profile">{{ __('account.manage_in_profile') }}</a>
         </div>
     </section>
@@ -88,18 +93,19 @@
             <p data-ha-en="Device names are estimated from browser information. All times are in WIB.">{{ __('account.device_names_are_estimated_from_browser_information_all_times_are_in_wib') }}</p>
         </div>
         <div>
-            <ul class="hs-devices">
+            <ul class="hs-devices" role="list">
                 @foreach ($devices as $i => $device)
                     <li>
                         <div class="hs-pair">
-                            <strong>{{ $device['browser'] }}{{ $device['os'] ? ' · '.$device['os'] : '' }}</strong>
+                            <strong id="hs-browser-{{ $i }}">{{ $device['browser'] }}{{ $device['os'] ? ' · '.$device['os'] : '' }}</strong>
                             @if (!$device['ref'])
                                 <span class="hp-confirmed" data-ha-en="This session">{{ __('account.this_session') }}</span>
                             @endif
                         </div>
                         <small><span data-ha-en="{{ $device['category'][1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($device['category'][1])) : (($device['category'][0])) }}</span>{{ $device['masked'] ? ' · IP '.$device['masked'] : '' }}</small>
                         @if ($device['ref'])
-                            <small><span data-ha-en="Last active">{{ __('account.last_active') }}</span> · {{ date_create_immutable('@'.$device['time'])->setTimezone(new DateTimeZone('Asia/Jakarta'))->format('d/m/Y H:i') }} WIB</small>
+                            @php $lastActive = date_create_immutable('@'.$device['time'])->setTimezone(new DateTimeZone('Asia/Jakarta')); @endphp
+                            <small id="hs-seen-{{ $i }}"><span data-ha-en="Last active">{{ __('account.last_active') }}</span> · <time datetime="{{ $lastActive->format('c') }}">{{ $lastActive->format('d/m/Y H:i') }} WIB</time></small>
                             @if ($local !== false)
                                 @include('account.security.revoke', ['target' => $device['ref'], 'proof' => $device['proof'], 'key' => $i])
                             @endif
@@ -122,7 +128,7 @@
             <p data-ha-en="Sign-ins and account changes in the last 90 days.">{{ __('account.sign_ins_and_account_changes_in_the_last_90_days') }}</p>
         </div>
         <div>
-            <ul class="hs-events">
+            <ul class="hs-events" role="list">
                 @forelse ($events as $event)
                     @php
                         $labels = \App\Services\Account\SecurityEvent::from($event->kind)->labels();
@@ -133,11 +139,11 @@
                         <time datetime="{{ $at->format('c') }}">{{ $at->format('d/m/Y H:i') }} WIB</time>
                     </li>
                 @empty
-                    <li data-ha-en="No activity on this page.">{{ __('account.no_activity_on_this_page') }}</li>
+                    <li class="hs-empty" data-ha-en="No activity on this page.">{{ __('account.no_activity_on_this_page') }}</li>
                 @endforelse
             </ul>
             @if (!$events->onFirstPage() || $events->hasMorePages())
-                <nav class="hp-actions" aria-label="Halaman aktivitas" data-ha-aria-en="Activity pages">
+                <nav class="hp-actions" aria-label="{{ __('account.activity_pages') }}" data-ha-aria-en="Activity pages">
                     @if (!$events->onFirstPage())
                         <a class="ha-link" href="{{ $events->previousPageUrl() }}#activity" data-ha-en="Newer">{{ __('account.newer') }}</a>
                     @endif

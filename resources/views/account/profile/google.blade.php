@@ -1,11 +1,11 @@
 @if ($linked)
-    <strong data-ha-en="Connected">{{ __('account.connected') }}</strong>
+    <strong class="hp-confirmed" data-ha-en="Connected">{{ __('account.connected') }}</strong>
 @else
     <strong data-ha-en="Not connected">{{ __('account.not_connected') }}</strong>
 @endif
 
 @if ($googleStep)
-    <div class="hp-flow">
+    <div class="hp-flow hp-pending">
         @if ($googleStep['action'] !== 'oauth')
             <form method="POST" action="{{ route('account.profile.google.confirm') }}">
                 @csrf
@@ -45,7 +45,7 @@
     <p data-ha-en="Choose the Google account with the same email and confirm with your HRZPLAY password.">{{ __('account.choose_the_google_account_with_the_same_email_and_confirm_with_your_hrzplay_password') }}</p>
     <form method="POST" action="{{ route('account.profile.google.start') }}">
         @csrf
-        <button class="ha-link" type="submit" data-ha-en="Connect Google">{{ __('account.connect_google') }}</button>
+        <button class="ha-primary ha-secondary" type="submit" data-ha-en="Connect Google">{{ __('account.connect_google') }}</button>
     </form>
 @else
     <p data-ha-en="Google sign-in is unavailable.">{{ __('account.google_sign_in_is_unavailable') }}</p>

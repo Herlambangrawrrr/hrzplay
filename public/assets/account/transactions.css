@@ -1,19 +1,6 @@
 /* =========================================================
    HRZPLAY — TRANSACTION HISTORY
-   Phase 3.3.7.7
 ========================================================= */
-
-#hrzAccount .ha-history {
-    max-width: 100%;
-}
-
-#hrzAccount .ha-history-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-}
 
 #hrzAccount .ha-history-head p { margin-top: 6px; }
 #hrzAccount .ha-history-head p,
@@ -28,8 +15,8 @@
 #hrzAccount .ha-history-filter {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    margin-block: var(--space-6) var(--space-4);
+    gap: var(--space-3);
+    margin-block: var(--space-4);
 }
 
 #hrzAccount .ha-filter-toolbar {
@@ -53,14 +40,20 @@
 }
 
 #hrzAccount .ha-filter-search {
-    flex: 1 1 560px;
-    width: 100%;
-    max-width: 600px;
+    flex: 1;
+    padding-inline-end: var(--space-1);
 }
 
 #hrzAccount .ha-filter-period {
-    flex: 0 0 auto;
-    margin-inline-start: auto;
+    flex: 0 0 14rem;
+    position: relative;
+    padding: 0;
+}
+
+#hrzAccount .ha-filter-period svg {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    pointer-events: none;
 }
 
 #hrzAccount .ha-filter-search:focus-within,
@@ -99,9 +92,8 @@
 }
 
 #hrzAccount .ha-filter-period select {
-    appearance: none;
     cursor: pointer;
-    padding-inline: 4px;
+    padding-inline: 40px var(--space-2);
 }
 
 #hrzAccount .ha-filter-period option {
@@ -113,8 +105,8 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
+    width: var(--control-min);
+    height: var(--control-min);
     padding: 0;
     border: 0;
     background: transparent;
@@ -140,7 +132,8 @@
     flex-wrap: wrap;
     gap: var(--space-3);
     margin: 0;
-    padding: 0 0 14px;
+    position: relative;
+    padding: 0 0 var(--space-2);
     border: 0;
     border-bottom: 1px solid var(--ha-line);
     overflow: visible;
@@ -181,7 +174,8 @@
     color: var(--ha-muted);
     font-size: var(--type-small);
     font-weight: var(--weight-label);
-    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
     transition:
         color var(--motion-fast) ease,
         background-color var(--motion-fast) ease;
@@ -191,7 +185,9 @@
     color: var(--ha-ink);
 }
 
-#hrzAccount .ha-status-tab input:checked + span {
+#hrzAccount .ha-status-tab input:checked + span,
+#hrzAccount .ha-status-more.is-active .ha-status-more-trigger {
+    box-shadow: inset 0 -2px currentColor;
     color: var(--ha-accent);
     background: var(--accent-subtle);
 }
@@ -204,7 +200,6 @@
 /* Additional statuses */
 
 #hrzAccount .ha-status-more {
-    position: relative;
     margin-inline-start: auto;
     flex-shrink: 0;
 }
@@ -238,11 +233,6 @@
     color: var(--ha-ink);
 }
 
-#hrzAccount .ha-status-more.is-active .ha-status-more-trigger {
-    color: var(--ha-accent);
-    background: var(--accent-subtle);
-}
-
 #hrzAccount .ha-status-more-trigger:focus-visible {
     outline: var(--focus-ring);
     outline-offset: 2px;
@@ -253,12 +243,12 @@
 #hrzAccount .ha-status-menu {
     position: absolute;
     inset-inline-end: 0;
-    top: calc(100% + 8px);
+    top: 100%;
     z-index: 30;
     display: grid;
     gap: 2px;
     width: 230px;
-    max-width: min(230px, calc(100vw - 48px));
+    max-width: 100%;
     padding: 6px;
     background: var(--ha-paper);
     border: 1px solid var(--ha-line);
@@ -278,7 +268,7 @@
     gap: 10px;
     min-height: var(--control-min);
     padding: 8px 12px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     color: var(--ha-muted);
     font-size: var(--type-small);
     cursor: pointer;
@@ -333,59 +323,78 @@
 }
 
 /* Transaction history rows */
-#hrzAccount .ha-history .ha-tx-row {
+#hrzAccount .ha-history-month + .ha-history-month { margin-top: var(--space-6); }
+#hrzAccount .ha-history-month h2 { font-size: var(--type-control); }
+#hrzAccount .ha-history-month .ha-orders { margin-top: var(--space-2); }
+#hrzAccount .ha-tx-row {
     display: grid;
-    gap: 8px;
-    padding: 16px 0;
-}
-#hrzAccount .ha-tx-meta,
-#hrzAccount .ha-tx-footer {
-    display: flex;
+    grid-template-columns: 48px minmax(0, 1fr) minmax(9rem, auto) minmax(8rem, auto);
+    grid-template-areas:
+        "icon product amount state"
+        "icon code date invoice";
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-4) var(--space-2);
+}
+#hrzAccount .ha-tx-main,
+#hrzAccount .ha-tx-meta,
+#hrzAccount .ha-tx-footer { display: contents; }
+#hrzAccount .ha-tx-main .ha-cover { grid-area: icon; align-self: start; width: 100%; }
+#hrzAccount .ha-tx-product { grid-area: product; }
+#hrzAccount .ha-tx-detail {
+    display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    align-items: baseline;
+    gap: 2px var(--space-2);
+    margin-top: var(--space-1);
     color: var(--ha-muted);
-    font-size: var(--type-small);
-    line-height: 1.4;
 }
-#hrzAccount .ha-tx-status { display: inline-flex; align-items: center; gap: 7px; font-weight: var(--weight-label); }
-#hrzAccount .ha-tx-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
-#hrzAccount .ha-tx-main { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-#hrzAccount .ha-tx-main .ha-cover { width: 48px; }
-#hrzAccount .ha-tx-product h3 { margin: 0; font-size: 1rem; line-height: 1.4; font-weight: var(--weight-action); }
-#hrzAccount .ha-tx-detail { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-top: 3px; }
-#hrzAccount .ha-tx-detail p { color: var(--ha-muted); font-size: var(--type-body); margin: 0; line-height: 1.4; }
 #hrzAccount .ha-tx-detail .ha-sandbox { margin: 0; }
-#hrzAccount .ha-tx-detail p + .ha-sandbox::before { content: '·'; margin-inline-end: 8px; color: var(--ha-muted); }
-#hrzAccount .ha-tx-amount { font-size: 1rem; font-weight: var(--weight-heading); text-align: end; font-variant-numeric: tabular-nums; }
-#hrzAccount .ha-tx-footer .ha-copy { min-width: 44px; min-height: var(--control-min); padding: 0 8px; font-size: 0; }
-#hrzAccount .ha-tx-footer .ha-copy::before { content: ''; display: inline-block; width: 10px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; box-shadow: -3px -3px 0 -1px var(--ha-paper), -3px -3px 0 0 currentColor; }
-#hrzAccount .ha-tx-footer .ha-copy[data-copied]::before { width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; border-radius: 0; box-shadow: none; transform: rotate(-45deg); }
-#hrzAccount .ha-tx-footer .ha-tx-action { color: var(--ha-accent); font-weight: var(--weight-label); min-height: var(--control-min); display: inline-flex; align-items: center; }
-#hrzAccount .ha-tx-footer .ha-tx-action:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Existing transaction content */
-
-#hrzAccount .ha-history-month h2 {
-    margin: 24px 0 12px;
-    font-size: var(--type-body);
+#hrzAccount .ha-tx-amount {
+    grid-area: amount;
+    text-align: end;
+    font-size: var(--type-control);
+    font-weight: var(--weight-heading);
+    font-variant-numeric: tabular-nums;
 }
+#hrzAccount .ha-tx-meta :is(time, .ha-tx-date) {
+    grid-area: date;
+    justify-self: end;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--type-small);
+    color: var(--ha-muted);
+}
+#hrzAccount .ha-tx-status {
+    grid-area: state;
+    text-align: end;
+    font-weight: var(--weight-action);
+    font-size: var(--type-small);
+}
+#hrzAccount .ha-tx-footer .ha-code { grid-area: code; justify-self: start; color: var(--ha-muted); }
+#hrzAccount .ha-tx-footer .ha-code bdi { font-size: var(--type-small); }
+#hrzAccount .ha-tx-footer .ha-copy { min-height: var(--control-min); }
+#hrzAccount .ha-tx-action {
+    grid-area: invoice;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-min);
+    color: var(--ha-accent);
+    font-weight: var(--weight-action);
+}
+#hrzAccount .ha-tx-action:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Contextual empty and loading states */
 #hrzAccount .ha-history-empty {
     display: grid;
     justify-items: center;
-    gap: 8px;
-    padding: 32px 16px;
+    gap: var(--space-2);
+    padding: var(--ha-gap) var(--space-4);
     text-align: center;
-    border: 1px solid var(--ha-line);
+    background: var(--ha-paper);
     border-radius: var(--radius-md);
 }
-#hrzAccount .ha-history-empty svg { color: var(--ha-muted); }
-#hrzAccount .ha-history-empty h2 { margin: 0; font-size: 19px; }
-#hrzAccount .ha-history-empty p { margin: 0; color: var(--ha-muted); font-size: var(--type-body); }
-#hrzAccount .ha-empty-action:not(.ha-empty-primary):hover { text-decoration: underline; }
+#hrzAccount .ha-history-empty p { color: var(--ha-muted); }
+#hrzAccount .ha-history-empty a { margin-top: var(--space-2); }
 #hrzAccount .ha-history-loading > p { color: var(--ha-muted); font-size: var(--type-small); }
 #hrzAccount .ha-skeleton-row { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--ha-line); }
 #hrzAccount .ha-skeleton-line,
@@ -397,90 +406,94 @@
 #hrzAccount .ha-skeleton-main > div i { width: 120px; max-width: 100%; }
 #hrzAccount .ha-skeleton-main > div i:last-child { width: 85px; }
 
+
 #hrzAccount .ha-history-pages {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--space-4);
     flex-wrap: wrap;
-    margin: 24px 0;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    font-size: var(--type-small);
+    color: var(--ha-muted);
+    font-variant-numeric: tabular-nums;
 }
-
 #hrzAccount .ha-history-pages a {
-    padding: 8px 12px;
     display: inline-flex;
     align-items: center;
     min-height: var(--control-min);
-    color: var(--ha-accent);
+    padding-inline: var(--space-3);
     border: 1px solid var(--border-control);
-    border-radius: var(--radius-sm);
+    border-radius: var(--ha-radius);
+    color: var(--ha-ink);
+    font-weight: var(--weight-label);
 }
-
-#hrzAccount .ha-history-pages a:hover { background: var(--accent-subtle); }
+#hrzAccount .ha-history-pages a:hover { color: var(--ha-accent); border-color: currentColor; }
 #hrzAccount .ha-history-guest { margin-top: var(--space-4); }
+#hrzAccount .ha-history-guest button { margin-inline-start: var(--space-1); }
 
-@container hrz-account (max-width: 560px) {
-    #hrzAccount .ha-tx-main { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 9px; }
-    #hrzAccount .ha-tx-main .ha-cover { width: 44px; }
-    #hrzAccount .ha-tx-amount { font-size: .9375rem; max-width: 38cqi; }
-    #hrzAccount .ha-filter-toolbar {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    #hrzAccount .ha-filter-search {
-        flex: 1 1 100%;
-        max-width: none;
-    }
-
-    #hrzAccount .ha-filter-period {
-        flex: 1 1 auto;
-        margin-inline-start: 0;
-    }
-
-    #hrzAccount .ha-history-filter {
-        margin-top: 20px;
-        gap: 14px;
-    }
-
+@container hrz-account (max-width: 780px) {
     #hrzAccount .ha-status-tabs {
-        gap: 8px;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-1);
     }
-
-    #hrzAccount .ha-status-primary {
-        flex: 1 1 100%;
-        gap: 4px;
-    }
-
+    #hrzAccount .ha-status-primary { display: contents; }
+    #hrzAccount .ha-status-more { margin: 0; }
+    #hrzAccount .ha-status-more-trigger,
     #hrzAccount .ha-status-tab span {
-        padding-inline: var(--space-2);
+        padding: var(--space-1);
+        height: 100%;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.3;
     }
-
-    #hrzAccount .ha-status-more {
-        margin-inline-start: 0;
-    }
-
-    #hrzAccount .ha-status-more-trigger {
-        padding-inline: 10px;
-    }
-
+    #hrzAccount .ha-status-more-trigger svg { display: none; }
     #hrzAccount .ha-status-menu {
-        inset-inline-start: 0;
-        inset-inline-end: auto;
-        width: min(230px, 100cqw);
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    #hrzAccount .ha-history-empty { padding: 28px 12px; }
-    #hrzAccount .ha-history-pages { gap: 8px; }
+    #hrzAccount .ha-status-option { gap: var(--space-1); padding: var(--space-2); }
+    #hrzAccount .ha-tx-row {
+        grid-template-columns: 40px minmax(0, 1fr) minmax(6rem, auto);
+        grid-template-areas:
+            "icon product amount"
+            "date date state"
+            "code code invoice";
+        gap: var(--space-2);
+    }
+    #hrzAccount .ha-tx-meta :is(time, .ha-tx-date) { justify-self: start; }
+    #hrzAccount .ha-tx-status { max-width: 38cqi; justify-self: end; }
+    #hrzAccount .ha-tx-amount { font-size: .9375rem; }
 }
-
-@container hrz-account (max-width: 330px) {
-    #hrzAccount .ha-tx-main { grid-template-columns: 44px minmax(0, 1fr); }
-    #hrzAccount .ha-tx-amount { grid-column: 2; text-align: start; max-width: none; }
+@container hrz-account (max-width: 580px) {
+    #hrzAccount .ha-filter-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+    #hrzAccount .ha-tx-detail { font-size: var(--type-small); }
+    #hrzAccount .ha-tx-row:has(.ha-tx-wide) {
+        grid-template-areas:
+            "icon product product"
+            "icon amount amount"
+            "date date state"
+            "code code invoice";
+    }
+    #hrzAccount .ha-tx-wide { text-align: start; }
+    #hrzAccount .ha-tx-action { font-size: var(--type-small); }
+    #hrzAccount .ha-tx-footer .ha-copy { min-width: var(--control-min); }
+    #hrzAccount .ha-history-pages { gap: var(--space-2); }
+    #hrzAccount .ha-history-pages a { padding-inline: var(--space-2); }
 }
-
-/* Accessibility — reduced motion */
+@container hrz-account (max-width: 320px) {
+    #hrzAccount .ha-status-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #hrzAccount .ha-tx-row, #hrzAccount .ha-tx-row:has(.ha-tx-wide) {
+        grid-template-columns: 40px minmax(0, 1fr);
+        grid-template-areas: "icon product" "icon amount" "state state" "date date" "code code" "invoice invoice";
+    }
+    #hrzAccount .ha-tx-status, #hrzAccount .ha-tx-action, #hrzAccount .ha-tx-amount {
+        max-width: 100%;
+        justify-self: start;
+        text-align: start;
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     #hrzAccount .ha-filter-search,

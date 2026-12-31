@@ -8,35 +8,65 @@
 }
 #hrzAccount .ha-saved summary {list-style:none;cursor:pointer}
 #hrzAccount .ha-saved summary::-webkit-details-marker {display:none}
-#hrzAccount .ha-saved-search,#hrzAccount .ha-saved-edit {display:grid;gap:var(--space-3)}
-#hrzAccount .ha-saved-controls {display:flex;max-width:760px;flex-wrap:wrap;gap:var(--space-2);align-items:center}
-#hrzAccount .ha-saved-controls input {flex:1 1 180px}
-#hrzAccount .ha-saved-controls select {width:auto}
-#hrzAccount .ha-saved-list {border:1px solid var(--ha-line);border-radius:var(--radius-md)}
-#hrzAccount .ha-saved-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-4);padding:var(--space-4);border-bottom:1px solid var(--ha-line)}
-#hrzAccount .ha-saved-identity {display:flex;gap:var(--space-3);align-items:center}
-#hrzAccount .ha-saved-identity img {flex:none;width:44px;height:44px;object-fit:contain;border-radius:var(--ha-radius)}
-#hrzAccount .ha-saved-identity h2 {font-size:1rem;margin:0 0 3px}
-#hrzAccount .ha-saved-identity p {font-size:var(--type-body);line-height:1.5;margin:0}
-#hrzAccount .ha-saved-actions {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-#hrzAccount .ha-saved-actions summary {display:flex;align-items:center;min-height:var(--control-min);padding:var(--space-2);color:var(--ha-accent);font-size:var(--type-body)}
+#hrzAccount .ha-saved-edit {display:grid;gap:var(--space-3)}
+#hrzAccount .ha-saved-controls {display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+#hrzAccount .ha-saved-controls input {flex:1 1 230px}
+#hrzAccount .ha-saved-controls select {width:13rem}
+#hrzAccount .ha-saved-controls .ha-link {padding-inline:var(--space-1)}
+#hrzAccount .ha-saved-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(10rem,.45fr) auto;
+    align-items:center;
+    gap:var(--space-4);
+    padding-block:var(--space-4);
+    border-top:1px solid var(--ha-line);
+}
+#hrzAccount .ha-saved-identity {display:flex;gap:var(--space-3);align-items:start}
+#hrzAccount .ha-saved-identity .ha-cover {width:48px}
+#hrzAccount .ha-saved-copy h2 {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:var(--space-1) var(--space-2);
+    font-size:var(--type-control);
+    margin-bottom:var(--space-1);
+}
+#hrzAccount .ha-saved-copy .ha-saved-favorite {color:var(--ha-wait);font-size:var(--type-small);font-weight:var(--weight-label)}
+#hrzAccount .ha-saved-identity .ha-saved-id {display:flex;flex-wrap:wrap;gap:0 var(--space-3);margin-top:2px;font-variant-numeric:tabular-nums;font-size:var(--type-small)}
+#hrzAccount .ha-saved-meta {font-size:var(--type-small);color:var(--ha-muted)}
+#hrzAccount .ha-saved-meta time {display:block;color:var(--ha-ink);font-variant-numeric:tabular-nums}
+#hrzAccount .ha-saved-actions {grid-column:3;display:flex;flex-wrap:wrap;justify-content:end;align-items:center;gap:var(--space-2)}
+#hrzAccount .ha-saved-actions summary {display:flex;align-items:center;justify-content:center;min-height:var(--control-min);padding:var(--space-2);color:var(--ha-accent);font-weight:var(--weight-label)}
+#hrzAccount .ha-saved-row:has(details[open]) .ha-saved-actions {grid-column:1 / -1;justify-content:start}
+#hrzAccount .ha-saved-actions details[open] {flex-basis:100%}
+#hrzAccount .ha-saved-actions details[open] summary {justify-content:start}
+#hrzAccount .ha-saved-actions>a.ha-saved-button {background:var(--accent-subtle);border-color:transparent}
+@media (hover:hover) {
+ #hrzAccount .ha-saved-actions summary:hover {text-decoration:underline;text-underline-offset:4px}
+}
 #hrzAccount .ha-saved-check {display:flex;align-items:center;gap:var(--space-2);min-height:var(--control-min)}
 #hrzAccount .ha-saved-check input {accent-color:var(--ha-accent);width:17px;height:17px;flex:none}
 #hrzAccount .ha-saved label {font-weight:var(--weight-label)}
 #hrzAccount .ha-saved .ha-saved-danger,#hrzAccount .ha-saved-error {color:var(--ha-alert)}
-#hrzAccount .ha-saved-notice,#hrzAccount .ha-saved-identity .ha-saved-favorite {color:var(--ha-ok)}
+#hrzAccount .ha-saved-notice {color:var(--ha-ok)}
 #hrzAccount .ha-saved-notice,#hrzAccount .ha-saved-error {padding:var(--space-3) var(--space-4);background:var(--ha-paper);border-inline-start:3px solid currentColor;border-radius:var(--radius-sm)}
-#hrzAccount .ha-saved-empty {padding:var(--space-6) var(--space-4);text-align:center}
+#hrzAccount .ha-saved-empty {padding:var(--ha-gap) var(--space-4);background:var(--ha-paper);border-radius:var(--radius-md);text-align:center}
 #hrzAccount .ha-saved-empty p {margin-top:var(--space-2)}
-#hrzAccount #haSavedCreate {display:grid;gap:var(--space-3);padding:16px 0}
+#hrzAccount .ha-saved-add:not([open]) > #haSavedCreate {display:none}
+#hrzAccount #haSavedCreate {display:grid;gap:var(--space-2);padding-block:var(--space-4)}
 #hrzAccount #haSavedCreate [data-lookup-fields]:not([hidden]) {display:grid;gap:var(--space-2)}
+#hrzAccount #haSavedCreate [data-lookup-fields="mobile-legends"] {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#hrzAccount #haSavedCreate [data-lookup-fields] label {display:block;margin-bottom:var(--space-1)}
+#hrzAccount #haSavedCreate [data-lookup-fields="roblox"]:not([hidden]) {gap:0}
+#hrzAccount #haSavedCreate #haLookup {margin-top:var(--space-1)}
 #hrzAccount #haLookupStatus {color:var(--ha-muted);font-size:var(--type-small)}
 #hrzAccount #haLookupStatus:empty {position:absolute}
-#hrzAccount #haLookupStatus:has(+ :where(#haLookupResult):not([hidden])) {color:var(--ha-ok)}
+#hrzAccount #haLookup:enabled + #haLookupStatus {color:var(--ha-alert)}
+#hrzAccount #haSavedCreate #haLookupStatus:has(+ :where(#haLookupResult):not([hidden])) {color:var(--ha-ok)}
 #hrzAccount #haLookupResult {background:var(--surface-alt);border-inline-start:3px solid var(--ha-ok);border-radius:var(--radius-sm);padding:var(--space-3)}
-#hrzAccount .ha-saved-dialog {position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-height:90dvh;overflow:auto;padding:var(--dialog-pad);box-shadow:var(--shadow-card);border:1px solid var(--ha-line);border-radius:var(--radius-md);background:var(--ha-paper);color:var(--ha-ink);overscroll-behavior:contain}
-#hrzAccount .ha-saved-dialog::backdrop {background:var(--dialog-backdrop, #05090ec2)}
-#hrzAccount .ha-saved-dialog-head {display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:8px}
+#hrzAccount .ha-saved-dialog {position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-height:90vh;max-height:90dvh;overflow:auto;padding:var(--dialog-pad);box-shadow:var(--shadow-card);border:1px solid var(--ha-line);border-radius:var(--radius-md);background:var(--ha-paper);color:var(--ha-ink);overscroll-behavior:contain}
+#hrzAccount .ha-saved-dialog::backdrop {background:var(--dialog-backdrop)}
+#hrzAccount .ha-saved-dialog-head {display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4);padding-bottom:var(--space-2);border-bottom:1px solid var(--ha-line)}
 #hrzAccount .ha-saved-dialog-head h2 {font-size:1.25rem}
 #hrzAccount .ha-saved-dialog-head button {flex:none;min-width:var(--control-min);min-height:var(--control-min);color:var(--ha-ink);font-size:1.5rem}
 @media(prefers-reduced-motion:no-preference){#hrzAccount .ha-saved-dialog[open]{animation:haSavedEnter var(--motion-fast) ease-out}@keyframes haSavedEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
@@ -44,21 +74,30 @@
 #hrzAccount .ha-saved-add {align-self:center;justify-self:end;min-width:0}
 #hrzAccount .ha-saved-add[open] {grid-column:1 / -1;justify-self:stretch}
 #hrzAccount .ha-saved-head p {margin-top:6px;font-size:var(--type-body)}
-#hrzAccount .ha-saved-row:last-child {border-bottom:0}
-#hrzAccount .ha-saved-copy h2 {display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);font-weight:700}
-#hrzAccount .ha-saved-copy .ha-saved-favorite {font-size:var(--type-small);font-weight:500}
-#hrzAccount .ha-saved-copy .ha-saved-meta {font-size:var(--type-small);margin-top:4px}
-#hrzAccount .ha-saved-actions>a.ha-saved-button {background:var(--accent-subtle);border-color:transparent}
-#hrzAccount .ha-saved-dialog .ha-saved-edit {gap:14px}
+#hrzAccount .ha-remove-actions {display:flex;align-items:center;justify-content:end;flex-wrap:wrap;gap:var(--space-4)}
+#hrzAccount .ha-remove-actions .ha-link {padding-inline:var(--space-2)}
+#hrzAccount .ha-saved-dialog :is(input:not([type="checkbox"]),select) {background:var(--surface-alt)}
 #hrzAccount .ha-saved-context {margin:0;color:var(--ha-muted);overflow-wrap:anywhere}
 #hrzAccount .ha-saved-edit button.ha-saved-danger {background:var(--danger-surface);color:var(--ha-alert);border-color:currentColor}
 #hrzAccount .ha-saved-dialog #haSaveVerified {width:100%}
 #hrzAccount .ha-saved-dialog #haSavedCreate {padding:0}
+@container hrz-account (max-width:800px){
+ #hrzAccount .ha-saved-row {grid-template-columns:minmax(0,1fr) auto;gap:var(--space-1) var(--space-3)}
+ #hrzAccount .ha-saved-meta {grid-column:1;padding-inline-start:60px}
+ #hrzAccount .ha-saved-meta time {display:inline;color:inherit}
+ #hrzAccount .ha-saved-actions {grid-column:2;grid-row:1 / span 2}
+ #hrzAccount .ha-saved-row:has(details[open]) .ha-saved-actions {grid-row:auto}
+}
 @container hrz-account (max-width:640px){
  #hrzAccount .ha-saved {grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
  #hrzAccount .ha-saved-add {justify-self:stretch}
  #hrzAccount .ha-saved .ha-saved-add>summary.ha-saved-button {width:100%}
- #hrzAccount .ha-saved-row {grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 12px}
- #hrzAccount .ha-saved-actions {gap:4px 8px}
+ #hrzAccount .ha-saved-identity .ha-cover {width:40px}
+ #hrzAccount .ha-saved-row {grid-template-columns:minmax(0,1fr);gap:var(--space-1)}
+ #hrzAccount .ha-saved-meta {padding-inline-start:52px}
+ #hrzAccount .ha-saved-actions {grid-area:auto;justify-content:start;gap:var(--space-2);margin-top:var(--space-2)}
+ #hrzAccount .ha-saved-actions>a.ha-saved-button {flex:1}
+ #hrzAccount .ha-saved-controls {gap:var(--space-2)}
  #hrzAccount .ha-saved-controls input {flex-basis:100%}
+ #hrzAccount .ha-saved-controls select {flex:1 1 9rem}
 }

@@ -1,35 +1,47 @@
 @extends('account.layout')
-@section('title', 'Riwayat transaksi — HRZPLAY')
+@section('title', __('account.transaction_history').' — HRZPLAY')
 @section('account.titleEn', 'Transaction history — HRZPLAY')
 @section('account.breadcrumb', __('account.transaction_history'))
 @push('styles')
 <link rel="stylesheet"
-    href="{{ asset('assets/account/transactions.css') }}?v=3.7.3-rc1">
+    href="{{ asset('assets/account/transactions.css') }}?v=3.7.4.4-rc1">
 @endpush
 
 @push('scripts')
 <script
-    src="{{ asset('assets/account/transactions.js') }}?v=3.3.7.7"
+    src="{{ asset('assets/account/transactions.js') }}?v=3.7.4.4-rc1"
     defer>
 </script>
 @endpush
 @section('account.content')
 @php
     $coverFor = static function (?string $slug): ?string {
-        if (!$slug || !preg_match('/\A[a-z0-9-]+\z/', $slug)) return null;
-        $path = 'assets/images/games/'.$slug.'.webp';
-        return is_file(public_path($path)) ? asset($path) : null;
+        static $covers = [];
+        if (! $slug || ! preg_match('/\A[a-z0-9-]+\z/', $slug)) {
+            return null;
+        }
+        if (! array_key_exists($slug, $covers)) {
+            $icon = match ($slug) {
+                'roblox' => 'roblox-blue',
+                'call-of-duty-mobile' => 'call-of-duty',
+                default => $slug,
+            };
+            $path = 'assets/icon/'.$icon.'.webp';
+            if (! is_file(public_path($path))) {
+                $path = 'assets/images/games/'.$slug.'.webp';
+            }
+            $covers[$slug] = is_file(public_path($path)) ? asset($path) : null;
+        }
+
+        return $covers[$slug];
     };
     $months = $transactions->getCollection()->groupBy(fn ($order) => $order['created_at']?->format('Y-m') ?? 'unknown');
 @endphp
 <section class="ha-history">
     <header class="ha-history-head">
-    <div>
         <h1 id="haTitle" data-ha-en="Transaction history">{{ __('account.transaction_history') }}</h1>
-
         <p data-ha-en="Track and manage your orders.">{{ __('account.track_and_manage_your_orders') }}</p>
-    </div>
-</header>
+    </header>
     @php
     $filterActive = $q !== ''
         || $status !== 'all'
@@ -58,7 +70,7 @@
     ];
 @endphp
 
-<form class="ha-history-filter"
+<form class="ha-history-filter" role="search"
     method="GET"
     action="{{ route('account.transactions') }}"
     data-ha-history-filter>
@@ -82,16 +94,17 @@
                 type="search"
                 maxlength="100"
                 value="{{ $q }}"
-                placeholder="Cari kode pesanan, game, produk"
-                data-placeholder-en="Search order code, game, product"
-                aria-label="Cari transaksi"
+                placeholder="{{ __('account.history_hint') }}"
+                data-placeholder-id="{{ __('account.history_hint', [], 'id') }}"
+                data-placeholder-en="{{ __('account.history_hint', [], 'en') }}"
+                aria-label="{{ __('account.history_search') }}"
                 data-ha-aria-en="Search transactions"
                 autocomplete="off">
 
             <button type="button"
                 class="ha-search-clear"
                 data-ha-search-clear
-                aria-label="Hapus pencarian"
+                aria-label="{{ __('account.history_clear') }}"
                 data-ha-aria-en="Clear search"
                 hidden>
                 <svg width="16" height="16"
@@ -118,7 +131,7 @@
             </svg>
 
             <select name="period"
-                aria-label="Periode transaksi"
+                aria-label="{{ __('account.history_period') }}"
                 data-ha-aria-en="Transaction period">
 
                 @foreach($periodLabels as $key => $labels)
@@ -274,7 +287,7 @@
     <div class="ha-history-results" data-ha-history-results>
     @forelse($months as $month=>$rows)
         <section class="ha-history-month">
-            <h2>{{ $rows->first()['created_at']?->copy()->locale('id')->translatedFormat('F Y') ?? 'Tanggal tidak tersedia' }}</h2>
+            <h2>{{ $rows->first()['created_at']?->copy()->locale(app()->getLocale())->translatedFormat('F Y') ?? __('account.date_unavailable') }}</h2>
             <ul class="ha-orders" role="list">
                 @foreach($rows as $order)
                     <li>@include('account.partials.transaction-row', ['order'=>$order,'rowKey'=>'history-'.$month.'-'.$loop->index])</li>
@@ -284,12 +297,9 @@
     @empty
         <div class="ha-history-empty">
             @if($filterActive || $transactions->total() > 0)
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 8l5 5m0-5-5 5"/></svg>
                 <h2 data-ha-en="No transactions found">{{ __('account.no_transactions_found') }}</h2>
                 <p data-ha-en="Try another search or filter.">{{ __('account.try_another_search_or_filter') }}</p>
-                <a class="ha-empty-action" href="{{ route('account.transactions') }}" data-ha-en="Reset filters">{{ __('account.reset_filters') }}</a>
             @else
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6M9 13h6"/></svg>
                 <h2 data-ha-en="No transactions yet">{{ __('account.no_transactions_yet') }}</h2>
                 <p data-ha-en="Your orders will appear here.">{{ __('account.your_orders_will_appear_here') }}</p>
                 <a class="ha-empty-action ha-empty-primary" href="{{ route('games.index') }}" data-ha-en="Explore games">{{ __('account.explore_games') }}</a>
@@ -297,10 +307,10 @@
         </div>
     @endforelse
     @if($transactions->hasPages())
-        <nav class="ha-history-pages" aria-label="Halaman transaksi">
-            @if($transactions->previousPageUrl())<a href="{{ $transactions->previousPageUrl() }}">Sebelumnya</a>@endif
-            <span>Halaman {{ $transactions->currentPage() }} / {{ $transactions->lastPage() }}</span>
-            @if($transactions->nextPageUrl())<a href="{{ $transactions->nextPageUrl() }}">Berikutnya</a>@endif
+        <nav class="ha-history-pages" aria-label="{{ __('account.history_pages') }}">
+            @if($transactions->previousPageUrl())<a href="{{ $transactions->previousPageUrl() }}" rel="prev">{{ __('account.history_prev') }}</a>@endif
+            <span aria-current="page">{{ __('account.history_page') }} {{ $transactions->currentPage() }} / {{ $transactions->lastPage() }}</span>
+            @if($transactions->nextPageUrl())<a href="{{ $transactions->nextPageUrl() }}" rel="next">{{ __('account.history_next') }}</a>@endif
         </nav>
     @endif
     </div>
@@ -316,6 +326,9 @@
             @endfor
         </div>
     </div>
-    <p class="ha-history-guest">Pesanan tanpa login? Gunakan fitur Cek pesanan di topbar untuk mengakses invoice tamu.</p>
+    <p class="ha-history-guest" data-ha-guest hidden>
+        {{ __('account.ordered_as_a_guest') }}
+        <button type="button" class="ha-link" aria-haspopup="dialog" aria-controls="htOrder">{{ __('account.track_order') }}</button>
+    </p>
 </section>
 @endsection

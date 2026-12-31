@@ -1,6 +1,5 @@
 /* =========================================================
    HRZPLAY — TRANSACTION FILTER INTERACTIONS
-   Phase 3.3.7.7
 ========================================================= */
 
 (() => {
@@ -58,7 +57,7 @@
         let submitting = false;
         let composing = false;
 
-        const originalPlaceholder = search.placeholder;
+        const originalPlaceholder = search.dataset.placeholderId || search.placeholder;
 
         function filterSignature() {
             const selected = form.querySelector(
@@ -160,6 +159,18 @@
         if (moreStatuses) {
             const trigger = moreStatuses.querySelector("summary");
 
+            // A checked radio outside the disclosure otherwise takes the only Tab stop.
+            moreStatuses.addEventListener("toggle", () => {
+                if (!moreStatuses.open || !trigger?.matches(":focus-visible")) return;
+                const option = moreStatuses.querySelector("input:checked") || moreStatuses.querySelector("input");
+                option?.focus();
+            });
+            moreStatuses.addEventListener("focusout", event => {
+                if (event.relatedTarget && !moreStatuses.contains(event.relatedTarget)) {
+                    moreStatuses.open = false;
+                }
+            });
+
             document.addEventListener("click", event => {
                 if (
                     moreStatuses.open &&
@@ -169,8 +180,22 @@
                 }
             });
 
-            moreStatuses.addEventListener("keydown", event => {
-                if (event.key === "Escape" && moreStatuses.open) {
+            form.addEventListener("keydown", event => {
+                const radio = event.target.matches('input[name="status"]');
+                if (!radio && event.target !== trigger) return;
+                // Move focus without a GET on each arrow. Space or Enter applies the choice.
+                // With a secondary selection the closed disclosure is the only Tab stop.
+                const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -1, ArrowRight: 1 }[event.key];
+                if (step) {
+                    const group = moreStatuses.open ? moreStatuses : form.querySelector(".ha-status-primary");
+                    const choices = [...group.querySelectorAll("input")];
+                    const current = radio ? choices.indexOf(event.target) : (step > 0 ? -1 : 0);
+                    event.preventDefault();
+                    choices[(current + step + choices.length) % choices.length]?.focus();
+                } else if (radio && event.key === "Enter") {
+                    event.preventDefault();
+                    event.target.click();
+                } else if (event.key === "Escape" && moreStatuses.open) {
                     event.preventDefault();
 
                     moreStatuses.open = false;

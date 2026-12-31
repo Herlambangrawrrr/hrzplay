@@ -18,14 +18,6 @@
     };
 @endphp
 <article class="ha-tx-row" aria-labelledby="haGame-{{ $rowKey }}">
-    <div class="ha-tx-meta">
-        @if ($created)
-            <time datetime="{{ $created->toIso8601String() }}" data-ha-en="{{ $created->format('d M Y, H:i') }} WIB">{{ $created->copy()->locale('id')->translatedFormat('d M Y, H:i') }} WIB</time>
-        @else
-            <span data-ha-en="Date unavailable">{{ __('account.date_unavailable') }}</span>
-        @endif
-        <span class="ha-tx-status ha-{{ $state[2] }}"><span data-ha-en="{{ $state[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($state[1])) : (($state[0])) }}</span></span>
-    </div>
     <div class="ha-tx-main">
         @if ($art)
             <img class="ha-cover" src="{{ $art }}" width="48" height="48" alt="" loading="lazy" decoding="async">
@@ -42,16 +34,24 @@
                 @if ($order['payment_mode'] === 'sandbox')<span class="ha-sandbox">Sandbox</span>@endif
             </div>
         </div>
-        <strong class="ha-tx-amount" id="haAmount-{{ $rowKey }}">Rp{{ number_format($order['total_amount'], 0, ',', '.') }}</strong>
+        <strong @class(['ha-tx-amount', 'ha-tx-wide' => $order['total_amount'] >= 10000000]) id="haAmount-{{ $rowKey }}">Rp{{ number_format($order['total_amount'], 0, ',', '.') }}</strong>
+    </div>
+    <div class="ha-tx-meta">
+        @if ($created)
+            <time datetime="{{ $created->toIso8601String() }}" data-ha-en="{{ $created->format('d M Y, H:i') }} WIB">{{ $created->copy()->locale(app()->getLocale())->translatedFormat('d M Y, H:i') }} WIB</time>
+        @else
+            <span class="ha-tx-date" data-ha-en="Date unavailable">{{ __('account.date_unavailable') }}</span>
+        @endif
+        <span class="ha-tx-status ha-{{ $state[2] }}"><span data-ha-en="{{ $state[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($state[1])) : (($state[0])) }}</span></span>
     </div>
     <div class="ha-tx-footer">
         <span class="ha-code">
             <bdi id="haCode-{{ $rowKey }}" data-ha-code>{{ $order['code'] }}</bdi>
-            <button type="button" class="ha-copy" data-ha-copy aria-describedby="haCode-{{ $rowKey }}" hidden>Salin</button>
+            <button type="button" class="ha-copy" data-ha-copy aria-describedby="haCode-{{ $rowKey }}" hidden>{{ __('account.copy') }}</button>
             <span class="ha-copy-help" role="status" aria-atomic="true"></span>
         </span>
         @if ($order['invoice_url'])
-            <a class="ha-tx-action" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">{{ __('account.view_invoice') }}</a>
+            <a class="ha-tx-action" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }} haCode-{{ $rowKey }}" data-ha-en="View invoice">{{ __('account.view_invoice') }}</a>
         @endif
     </div>
 </article>

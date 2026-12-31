@@ -1,14 +1,14 @@
 @extends('account.layout')
 
-@section('title', 'Profil — HRZPLAY')
-@section('description', 'Kelola nama tampilan, informasi masuk dan bahasa HRZPLAY.')
+@section('title', __('account.profile').' — HRZPLAY')
+@section('description', __('account.profile_description'))
 @section('account.titleEn', 'Profile — HRZPLAY')
 @section('account.breadcrumb')
     <span data-ha-en="Profile">{{ __('account.profile') }}</span>
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.3-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.4.6-rc1">
 @endpush
 
 @section('account.content')
@@ -16,20 +16,21 @@
     <header class="hp-identity">
         <span class="ha-initials" aria-hidden="true">{{ $customer['initials'] }}</span>
         <div>
-            <h1 id="haTitle" data-ha-en="My profile">{{ __('account.my_profile') }}</h1>
+            <span class="hp-caption" data-ha-en="My profile">{{ __('account.my_profile') }}</span>
+            <h1 id="haTitle"><bdi>{{ $customer['name'] }}</bdi></h1>
             @if ($customer['joined'])
                 <time datetime="{{ $customer['joined']->toIso8601String() }}"
                     data-ha-en="Member since {{ $customer['joined']->format('j F Y') }}">
-                    Bergabung sejak {{ $customer['joined']->copy()->locale('id')->translatedFormat('j F Y') }}
+                    {{ __('account.member_since', ['month' => $customer['joined']->copy()->locale(app()->getLocale())->translatedFormat('j F Y')]) }}
                 </time>
             @endif
         </div>
     </header>
     @if (session('profile_notice'))
-        <p class="hp-notice" role="status" tabindex="-1" data-profile-focus>{{ session('profile_notice') }}</p>
+        <p class="hp-notice" role="status" tabindex="-1" data-profile-focus>@include('account.partials.feedback', ['group' => 'profile_feedback', 'text' => session('profile_notice')])</p>
     @endif
     @if ($errors->has('identity'))
-        <p class="hp-error" role="alert" tabindex="-1" data-profile-focus>{{ $errors->first('identity') }}</p>
+        <p id="hp-identity-error" class="hp-error" role="alert" tabindex="-1" data-profile-focus>@include('account.partials.feedback', ['group' => 'profile_feedback', 'text' => $errors->first('identity')])</p>
     @endif
 
     <section aria-labelledby="hp-personal">
@@ -47,7 +48,7 @@
                 aria-describedby="hp-name-hint{{ $errors->has('name') ? ' hp-name-error' : '' }}"
                 @error('name') aria-invalid="true" data-profile-focus @enderror>
             <small id="hp-name-hint" data-ha-en="Up to 120 characters.">{{ __('account.up_to_120_characters') }}</small>
-            @error('name') <p id="hp-name-error" class="hp-error" role="alert">{{ $message }}</p> @enderror
+            @error('name') <p id="hp-name-error" class="hp-error" role="alert">@include('account.partials.feedback', ['group' => 'profile_feedback', 'text' => $message])</p> @enderror
             <div class="hp-actions">
                 <button type="submit" class="ha-primary" data-ha-en="Save name">{{ __('account.save_name') }}</button>
                 <button type="button" class="ha-link" data-revert hidden data-ha-en="Undo changes">{{ __('account.undo_changes') }}</button>
@@ -65,17 +66,17 @@
                     <span data-ha-en="Show email">{{ __('account.show_email') }}</span>
                     <span data-ha-en="Hide email">{{ __('account.hide_email') }}</span>
                 </summary>
-                <bdi>{{ $customer['email'] }}</bdi>
+                <bdi class="hp-address">{{ $customer['email'] }}</bdi>
             </details>
             @if ($customer['email_verified'])
                 <p class="hp-confirmed" data-ha-en="Email verified">{{ __('account.email_verified') }}</p>
             @else
-                <p data-ha-en="Email not verified">{{ __('account.email_not_verified') }}</p>
+                <p class="hp-unverified" data-ha-en="Email not verified">{{ __('account.email_not_verified') }}</p>
             @endif
             @include('account.profile.email')
         </div>
     </section>
-    <section aria-labelledby="hp-google">
+    <section aria-labelledby="hp-google" class="hp-connection">
         <div>
             <h2 id="hp-google" data-ha-en="Google account">{{ __('account.google_account') }}</h2>
             <p data-ha-en="Sign in to HRZPLAY with Google.">{{ __('account.sign_in_to_hrzplay_with_google') }}</p>
@@ -89,7 +90,7 @@
             <h2 id="hp-language" data-ha-en="Language">{{ __('account.language') }}</h2>
             <p data-ha-en="Your choice applies to this browser.">{{ __('account.your_choice_applies_to_this_browser') }}</p>
         </div>
-        <div>
+        <div class="hp-pair">
             <strong data-ha-en="English">{{ __('account.english') }}</strong>
             <button class="ha-link" data-open-language type="button" aria-controls="htSettings"
                 aria-haspopup="dialog" data-ha-en="Change language">{{ __('account.change_language') }}</button>
