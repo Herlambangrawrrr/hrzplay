@@ -15,7 +15,7 @@
     container: hrz-account / inline-size;
     width: var(--hrz-content);
     margin: 0 auto;
-    padding-block: clamp(14px, 2vw, 24px) clamp(48px, 7vw, 96px);
+    padding-block: clamp(10px, 1.5vw, 20px) clamp(48px, 7vw, 96px);
     color: var(--ha-ink);
     font: var(--font-body);
     overflow-wrap: anywhere;
@@ -63,7 +63,7 @@
     gap: 12px;
 }
 #hrzAccount .ha-bar { justify-content: space-between; color: var(--ha-muted); font-size: var(--type-small); font-weight: 600; }
-#hrzAccount .ha-bar nav { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+#hrzAccount .ha-bar nav { display: flex; gap: 2px var(--space-2); align-items: center; flex-wrap: wrap; }
 #hrzAccount .ha-bar [aria-current] { color: var(--ha-ink); }
 #hrzAccount .ha-bar form { flex: none; }
 #hrzAccount :is(.ha-bar a, .ha-bar button, .ha-link) {
@@ -478,97 +478,63 @@
     }
 }
 
-/* =========================================================
-   HRZPLAY — SHARED ACCOUNT NAVIGATION
-   Phase 3.3.7.2
-========================================================= */
-
+/* Shared account navigation — one scrollable row, independent of storefront. */
 #hrzAccount .ha-account-nav {
     display: flex;
     align-items: stretch;
-    flex-wrap: wrap;
-    gap: 0 clamp(24px, 3cqi, 36px);
-    margin-block: var(--space-2) var(--space-6);
+    gap: var(--space-2);
+    margin-block: var(--space-1) var(--space-6);
+    padding: var(--space-1) 0 var(--space-2);
     border-bottom: 1px solid var(--ha-line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-color: var(--border-control) transparent;
 }
 
+.ha-account-nav::-webkit-scrollbar {
+    display: none;
+}
 #hrzAccount .ha-account-nav-link {
-    position: relative;
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 0 2px;
+    gap: var(--space-2);
+    min-height: var(--control-min);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--ha-radius);
     color: var(--ha-muted);
     font-size: var(--type-body);
-    font-weight: 650;
+    font-weight: var(--weight-label);
     line-height: 1.4;
     white-space: nowrap;
-    text-decoration: none;
-    transition: color var(--motion-fast) ease;
 }
-
-#hrzAccount .ha-account-nav-link::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--ha-accent);
-    opacity: 0;
-    transition: opacity var(--motion-fast) ease;
-}
-
-#hrzAccount .ha-account-nav-link:hover {
-    color: var(--ha-ink);
-}
-
 #hrzAccount .ha-account-nav-link.is-active {
+    background: var(--accent-subtle);
     color: var(--ha-accent);
-    font-weight: var(--weight-heading);
+    font-weight: var(--weight-action);
+    box-shadow: inset 0 -2px var(--ha-accent);
 }
-
-#hrzAccount .ha-account-nav-link.is-active::after {
-    opacity: 1;
+#hrzAccount .ha-account-nav-link:focus-visible { outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+    #hrzAccount .ha-account-nav-link:not(.is-active):hover {
+        color: var(--ha-ink);
+        background: var(--ha-paper);
+    }
 }
-
-#hrzAccount .ha-account-nav-link:focus-visible {
-    outline-offset: -4px;
+@media (prefers-reduced-motion: no-preference) {
+    #hrzAccount .ha-account-nav-link {
+        transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+    }
 }
-
-/* Compact account navigation */
 @container hrz-account (max-width: 560px) {
-    #hrzAccount .ha-account-nav {
-        gap: 0 clamp(8px, 3cqi, 24px);
-        margin-block: var(--space-1) var(--space-4);
-    }
-
+    #hrzAccount .ha-account-nav { gap: var(--space-1); margin-bottom: var(--space-4); }
     #hrzAccount .ha-account-nav-link {
+        flex-direction: column;
+        gap: var(--space-1);
+        padding-inline: var(--space-2);
         font-size: var(--type-small);
-        flex-shrink: 0;
-    }
-}
-
-@container hrz-account (max-width: 440px) {
-    #hrzAccount .ha-account-nav {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        column-gap: 6px;
-    }
-
-    #hrzAccount .ha-account-nav-link:nth-child(-n+2) { grid-column: span 3; }
-
-    #hrzAccount .ha-account-nav-link {
-        grid-column: span 2;
-        white-space: normal;
-        text-align: center;
-    }
-}
-
-/* Accessibility — reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    #hrzAccount .ha-account-nav-link,
-    #hrzAccount .ha-account-nav-link::after {
-        transition: none;
+        min-height: 56px;
     }
 }

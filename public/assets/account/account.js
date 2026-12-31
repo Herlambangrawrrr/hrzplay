@@ -10,7 +10,7 @@
     const page = document.documentElement;
     const title = document.title;
     const labels = Array.from(root.querySelectorAll('[data-ha-en]'), node => ({
-        node, id: node.textContent, en: node.getAttribute('data-ha-en')
+        node, id: node.getAttribute('data-ha-id') ?? node.textContent, en: node.getAttribute('data-ha-en')
     }));
     const descriptions = Array.from(root.querySelectorAll('[data-ha-aria-en]'), node => ({
         node, id: node.getAttribute('aria-label'), en: node.getAttribute('data-ha-aria-en')
@@ -116,6 +116,17 @@
 
     const updateButtons = Array.from(root.querySelectorAll('.ha-code'), mountCopy).filter(Boolean);
 
+    // Scroll only the navigation strip; never move the page or steal focus.
+    const navigation = root.querySelector('.ha-account-nav');
+    const activeLink = navigation?.querySelector('[aria-current="page"]');
+    function revealActiveLink() {
+        if (!navigation || !activeLink) return;
+        const bounds = navigation.getBoundingClientRect();
+        const item = activeLink.getBoundingClientRect();
+        if (item.left < bounds.left) navigation.scrollLeft += item.left - bounds.left;
+        else if (item.right > bounds.right) navigation.scrollLeft += item.right - bounds.right;
+    }
+
     function syncLanguage() {
         if (root.dataset.haTitleEn) document.title = translate(title, root.dataset.haTitleEn);
         for (const { node, id, en } of labels) {
@@ -126,6 +137,7 @@
             node.setAttribute('aria-label', translate(id, en));
         }
         for (const update of updateButtons) update();
+        revealActiveLink();
     }
 
     syncLanguage();
