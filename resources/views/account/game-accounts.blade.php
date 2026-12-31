@@ -3,7 +3,7 @@
 @section('account.titleEn', 'Game accounts — HRZPLAY')
 @section('account.breadcrumb', __('account.game_accounts'))
 @push('styles')
-<link rel="stylesheet" href="{{ asset('assets/account/game-accounts.css') }}?v=3.7.4.5-rc1">
+<link rel="stylesheet" href="{{ asset('assets/account/game-accounts.css') }}?v=3.7.4.7.3-rc1">
 @endpush
 @push('scripts')
 <script src="{{ asset('assets/account/game-account-lookup.js') }}?v=3.7.2.6" defer></script>
@@ -70,7 +70,10 @@
     <form method="GET" action="{{ route('account.game-accounts') }}" class="ha-saved-search" role="search">
         <label class="ha-sr" for="haSavedSearch" data-ha-en="Search accounts">{{ __('account.search_accounts') }}</label>
         <div class="ha-saved-controls">
-            <input id="haSavedSearch" type="search" name="q" value="{{ $q }}" maxlength="100" placeholder="{{ __('account.name_game_or_player_id') }}">
+            <div class="ha-saved-search-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="haSavedSearch" type="search" name="q" value="{{ $q }}" maxlength="100" placeholder="{{ __('account.name_game_or_player_id') }}">
+            </div>
             <select name="filter" aria-label="{{ __('account.filter_accounts') }}">
                 <option value="all" @selected($filter === 'all')>{{ __('account.all_accounts') }}</option>
                 <option value="favorite" @selected($filter === 'favorite')>{{ __('account.favorite') }}</option>
@@ -100,7 +103,7 @@
                     <h2 id="haPlayer-{{ $account->id }}">
                         <bdi>{{ $account->label ?: $identity }}</bdi>
                         @if($account->is_favorite)
-                            <span class="ha-saved-favorite" data-ha-en="Favorite">{{ __('account.favorite') }}</span>
+                            <span class="ha-saved-favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span data-ha-en="Favorite">{{ __('account.favorite') }}</span></span>
                         @endif
                     </h2>
                     <p><bdi>{{ $account->game?->name }}</bdi>
