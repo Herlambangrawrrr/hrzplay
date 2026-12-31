@@ -4,7 +4,7 @@
 @prepend('styles')
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet"
-        href="{{ asset('assets/account/account.css') }}?v=3.7.4.2-rc1">
+        href="{{ asset('assets/account/account.css') }}?v=3.7.4.3-rc1">
 @endprepend
 
 @section('content')

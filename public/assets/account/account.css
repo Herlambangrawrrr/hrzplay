@@ -57,7 +57,7 @@
 }
 
 /* Navigasi, profil dan tindakan bersama */
-#hrzAccount :is(.ha-bar, .ha-contact, .ha-email, .ha-verified, .ha-profile-side, .ha-due, .ha-reference, .ha-player) {
+#hrzAccount :is(.ha-bar, .ha-name, .ha-email, .ha-verified, .ha-profile-side, .ha-section-head, .ha-due, .ha-player) {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -139,13 +139,13 @@
 #hrzAccount .ha-muted { color: var(--ha-muted); }
 #hrzAccount .ha-alert { color: var(--ha-alert); }
 
-/* Identitas pelanggan */
+/* Identitas Ringkasan. Kelas .ha-initials juga dipakai di Profil. */
 #hrzAccount .ha-profile {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px clamp(16px, 2cqi, 24px);
-    padding-bottom: var(--space-6);
+    gap: var(--space-3) clamp(16px, 2cqi, 24px);
+    padding-bottom: var(--space-4);
     border-bottom: 1px solid var(--ha-line);
 }
 #hrzAccount .ha-initials {
@@ -173,44 +173,60 @@
     background: var(--ha-accent);
     box-shadow: -7px 0 0 -1px var(--graphite), -12px 0 0 -1px var(--ha-accent);
 }
-#hrzAccount .ha-identity { overflow-wrap: anywhere; }
-#hrzAccount .ha-contact { margin-top: 2px; gap: 0 15px; flex-wrap: wrap; }
-#hrzAccount .ha-email { color: var(--ha-muted); gap: 0; font-size: var(--type-body); max-width: 100%; }
-#hrzAccount [data-ha-reveal] { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+#hrzAccount .ha-profile .ha-initials {
+    width: clamp(52px, 7cqi, 72px);
+    border: 1px solid var(--border-hover);
+}
+#hrzAccount .ha-name, #hrzAccount .ha-email { gap: 0; }
+#hrzAccount .ha-name h1 { font-size: clamp(1.25rem, 3cqi, 1.875rem); letter-spacing: -.035em; }
+#hrzAccount .ha-email, #hrzAccount .ha-edit { color: var(--ha-muted); }
+#hrzAccount :is(.ha-edit, [data-ha-reveal]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--control-min);
+    height: var(--control-min);
+    border-radius: var(--ha-radius);
+}
 #hrzAccount [data-ha-reveal][aria-pressed="false"] .ha-slash { display: none; }
-#hrzAccount .ha-verified { color: var(--ha-muted); font-size: var(--type-small); gap: 5px; }
-#hrzAccount .ha-verified svg { color: var(--ha-accent); }
-#hrzAccount .ha-profile-side { flex-wrap: wrap; justify-content: end; gap: 10px 22px; }
-#hrzAccount .ha-profile-side time { color: var(--ha-muted); font-size: var(--type-small); }
-#hrzAccount .ha-profile-side:empty { display: none; }
+#hrzAccount .ha-profile-side { gap: clamp(16px, 3cqi, 36px); }
+#hrzAccount .ha-profile-side .ha-primary { flex: none; }
+#hrzAccount .ha-membership {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--type-small);
+    color: var(--ha-muted);
+}
+#hrzAccount .ha-verified { gap: 6px; color: var(--ha-ink); font-weight: var(--weight-label); }
+#hrzAccount .ha-verified svg { color: var(--ha-ok); }
 
 /* Konten dibagi mengikuti ruang di samping sidebar toko. */
 #hrzAccount .ha-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ha-gap);
-    margin-block-start: var(--ha-gap);
+    margin-block-start: clamp(16px, 2cqi, 24px);
 }
 #hrzAccount .ha-stream { container: ha-stream / inline-size; }
 #hrzAccount .ha-rail { container: ha-rail / inline-size; }
-#hrzAccount .ha-orders, #hrzAccount .ha-players {
-    margin-top: 17px;
-    border-top: 1px solid var(--ha-line);
+#hrzAccount .ha-section-head {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--ha-line);
 }
-#hrzAccount .ha-orders > li, #hrzAccount .ha-player { border-bottom: 1px solid var(--ha-line); }
+#hrzAccount .ha-section-head .ha-link { font-size: var(--type-small); font-weight: var(--weight-label); }
+#hrzAccount .ha-history-link { margin-top: var(--space-2); }
+#hrzAccount .ha-orders { margin-top: 17px; border-top: 1px solid var(--ha-line); }
+#hrzAccount .ha-orders > li, #hrzAccount .ha-recent > li, #hrzAccount .ha-player { border-bottom: 1px solid var(--ha-line); }
 #hrzAccount .ha-welcome, #hrzAccount .ha-guest {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-md);
     background: var(--ha-paper);
 }
-#hrzAccount .ha-welcome { padding: 26px; padding: clamp(24px, 5.4cqi, 48px); }
-#hrzAccount .ha-welcome h2 {
-    font-size: 1.375rem;
-    font-size: clamp(1.35rem, 4.1cqi, 2rem);
-    letter-spacing: -.039em;
-    text-wrap: balance;
-}
+#hrzAccount .ha-welcome { padding: var(--space-6); }
 #hrzAccount :is(.ha-welcome, .ha-guest) p {
     color: var(--ha-muted);
     font-size: var(--type-body);
@@ -218,21 +234,18 @@
     margin-top: 9px;
     max-width: 38ch;
 }
-#hrzAccount .ha-welcome .ha-primary { margin-top: 24px; }
 #hrzAccount .ha-art img { display: none; position: absolute; height: auto; object-fit: contain; pointer-events: none; }
 
-/* Format transaksi */
+/* Ringkasan pesanan. Tautan invoice menjangkau baris kecuali area salin. */
 #hrzAccount .ha-order {
     position: relative;
     isolation: isolate;
-    padding: 18px 0 12px;
-}
-#hrzAccount .ha-purchase {
     display: grid;
-    grid-template-columns: 46px minmax(0, 1fr) auto;
-    grid-template-areas: "cover product amount" "cover product state";
+    grid-template-columns: 48px minmax(0, 1fr) fit-content(38%);
+    grid-template-areas: "cover product amount" "cover product state" ". code date";
     align-items: center;
-    gap: 4px 14px;
+    gap: 2px var(--space-3);
+    padding: var(--space-4) 0 var(--space-2);
 }
 #hrzAccount .ha-cover {
     flex: none;
@@ -249,9 +262,9 @@
     font-size: 1.1rem;
     font-weight: 800;
 }
-#hrzAccount .ha-purchase .ha-cover { grid-area: cover; }
+#hrzAccount .ha-order > .ha-cover { grid-area: cover; width: 48px; }
 #hrzAccount .ha-product { grid-area: product; }
-#hrzAccount .ha-product h3 { font-size: 1rem; line-height: 1.45; font-weight: 750; }
+#hrzAccount .ha-product h3 { font-size: 1rem; line-height: 1.4; font-weight: var(--weight-heading); }
 #hrzAccount .ha-invoice { position: static; }
 #hrzAccount .ha-invoice[href]::after {
     content: '';
@@ -269,8 +282,10 @@
     font-size: 1rem;
     font-weight: var(--weight-heading);
     letter-spacing: -.02em;
-    max-width: 16rem;
+    max-width: 100%;
 }
+#hrzAccount .ha-order-meta { display: contents; color: var(--ha-muted); font-size: var(--type-small); }
+#hrzAccount .ha-order-meta > :is(time, span) { grid-area: date; justify-self: end; }
 #hrzAccount .ha-state {
     grid-area: state;
     display: flex;
@@ -282,13 +297,13 @@
     font-weight: 600;
     color: var(--ha-muted);
 }
-#hrzAccount .ha-reference {
-    flex-wrap: wrap;
-    gap: 2px 16px;
-    margin: 4px 0 0 60px;
-    font-size: var(--type-small);
+#hrzAccount .ha-order > .ha-code {
+    grid-area: code;
+    justify-self: start;
     color: var(--ha-muted);
 }
+#hrzAccount .ha-order .ha-code bdi { font-size: var(--type-small); }
+#hrzAccount .ha-order .ha-copy { min-width: var(--control-min); min-height: var(--control-min); }
 #hrzAccount .ha-code {
     display: inline-grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -314,39 +329,38 @@
 #hrzAccount .ha-copy[data-copied] { color: var(--ha-ok); }
 #hrzAccount .ha-copy-help { grid-column: 1 / -1; color: var(--ha-wait); }
 
-/* Satu invoice prioritas. Informasi tenggat diambil dari server. */
+/* Tagihan prioritas, dengan tenggat dari server bila tersedia. */
 #hrzAccount .ha-featured {
-    padding: 18px 22px 20px;
+    grid-template-areas: "due due due" "cover product amount" "code code action";
+    gap: var(--space-4) var(--space-3);
+    padding: var(--space-4) var(--space-6);
     border: 1px solid var(--ha-line);
     border-radius: var(--radius-md);
     background: var(--ha-paper);
 }
-#hrzAccount .ha-featured + section { margin-top: 32px; }
-#hrzAccount .ha-due { justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+#hrzAccount .ha-featured + section { margin-top: var(--space-6); }
+#hrzAccount .ha-due {
+    grid-area: due;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--ha-line);
+}
 #hrzAccount .ha-due h2 {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     font-size: var(--type-body);
-    font-weight: 700;
+    font-weight: var(--weight-action);
     letter-spacing: 0;
     color: var(--ha-wait);
 }
 #hrzAccount .ha-due > span { font-size: var(--type-small); color: var(--ha-muted); }
-#hrzAccount .ha-due time { color: var(--ha-ink); font-weight: 600; }
-#hrzAccount .ha-featured .ha-purchase {
-    margin-block: 22px;
-    grid-template-areas: "cover product amount";
-}
+#hrzAccount .ha-due time { color: var(--ha-ink); font-weight: var(--weight-label); }
 #hrzAccount .ha-featured .ha-cover { background: var(--surface-light); }
-#hrzAccount .ha-featured .ha-amount { font-size: 1.25rem; letter-spacing: -.035em; }
-#hrzAccount .ha-featured .ha-reference {
-    margin: 0;
-    padding-top: 16px;
-    border-top: 1px dashed rgb(167 196 214 / 28%);
-    justify-content: space-between;
-    gap: 10px;
-}
+#hrzAccount .ha-featured .ha-amount { font-size: 1.25rem; letter-spacing: -.025em; }
+#hrzAccount .ha-featured .ha-primary { grid-area: action; justify-self: end; }
 
 /* Ringkasan yang bisa dibuka dengan keyboard, tanpa JavaScript. */
 #hrzAccount .ha-summary { margin-top: 6px; }
@@ -379,13 +393,13 @@
 #hrzAccount .ha-ledger .ha-total { border-top: 1px solid var(--ha-line); margin-top: 8px; padding-top: 10px; }
 
 /* Akun game dan pencarian pesanan tamu */
-#hrzAccount .ha-player { padding: 15px 0; }
-#hrzAccount .ha-player .ha-cover { width: 42px; }
-#hrzAccount .ha-player strong { font-size: .925rem; font-weight: 700; }
+#hrzAccount .ha-player { padding: var(--space-4) 0; }
+#hrzAccount .ha-player .ha-cover { width: 44px; }
+#hrzAccount .ha-player strong { font-size: var(--type-control); font-weight: var(--weight-action); }
 #hrzAccount .ha-player p { font-size: var(--type-small); }
 #hrzAccount .ha-star { margin-left: auto; fill: var(--ha-accent); stroke: none; }
-#hrzAccount .ha-none { margin: 17px 0 0; border-top: 1px solid var(--ha-line); padding-top: 18px; font-size: var(--type-body); color: var(--ha-muted); }
-#hrzAccount .ha-guest { margin-top: 28px; padding: 22px 22px 14px; }
+#hrzAccount .ha-none { padding-top: var(--space-4); color: var(--ha-muted); }
+#hrzAccount .ha-guest { margin-top: var(--space-6); padding: var(--space-4) var(--space-4) var(--space-2); }
 #hrzAccount .ha-guest h2 { font-size: 1rem; }
 #hrzAccount .ha-guest p { font-size: var(--type-small); margin-top: 6px; }
 #hrzAccount .ha-guest .ha-link { margin-top: 4px; }
@@ -393,22 +407,21 @@
 /* Tata letak mengikuti lebar kolom, bukan lebar perangkat. */
 @container hrz-account (min-width: 861px) {
     #hrzAccount .ha-grid {
-        grid-template-columns: minmax(0, 2.14fr) minmax(265px, 1fr);
-        gap: clamp(32px, 4.5cqi, 56px);
+        grid-template-columns: minmax(0, 2fr) minmax(292px, 1fr);
+        gap: clamp(24px, 3cqi, 36px);
     }
     #hrzAccount .ha-rail { padding-left: clamp(22px, 2.5cqi, 32px); border-left: 1px solid var(--ha-line); }
 }
-@container hrz-account (max-width: 800px) {
-    #hrzAccount .ha-profile { grid-template-columns: auto minmax(0, 1fr); }
-    #hrzAccount .ha-profile-side { grid-column: 1 / -1; justify-content: space-between; }
+@container hrz-account (max-width: 670px) {
+    #hrzAccount .ha-profile { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-3); }
+    #hrzAccount .ha-profile-side { grid-column: 1 / -1; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+    #hrzAccount .ha-profile .ha-initials { align-self: start; margin-top: var(--space-2); font-size: 1.125rem; }
+    #hrzAccount .ha-email, #hrzAccount .ha-profile-side .ha-primary { font-size: var(--type-small); }
+    #hrzAccount .ha-profile-side .ha-primary { padding-inline: var(--space-3); }
+    #hrzAccount .ha-membership { gap: 2px; }
 }
 @container hrz-account (max-width: 530px) {
     #hrzAccount .ha-initials { width: 52px; font-size: 1.125rem; align-self: start; }
-    #hrzAccount .ha-identity h1 { font-size: 1.375rem; line-height: 1.35; }
-    #hrzAccount .ha-profile { gap: var(--space-3); padding-bottom: var(--space-4); }
-    #hrzAccount .ha-contact { display: grid; gap: 0; }
-    #hrzAccount .ha-email { font-size: var(--type-small); }
-    #hrzAccount .ha-profile-side .ha-primary { font-size: var(--type-small); padding-inline: 14px; }
 }
 @container ha-stream (min-width: 348px) {
     #hrzAccount .ha-welcome.ha-art { padding-right: 35%; }
@@ -433,47 +446,60 @@
         object-position: right bottom;
     }
 }
-@container ha-stream (max-width: 580px) {
-    #hrzAccount .ha-purchase {
-        grid-template-columns: 40px minmax(0, 1fr) auto;
-        grid-template-areas: "cover product amount" "state state state";
-        gap: 10px 11px;
+@container ha-stream (max-width: 560px) {
+    #hrzAccount .ha-order {
+        grid-template-columns: 40px minmax(0, 1fr) fit-content(36%);
+        grid-template-areas: "cover product amount" "meta meta meta" "code code code";
+        column-gap: var(--space-3);
     }
-    #hrzAccount .ha-purchase .ha-cover { width: 40px; }
-    #hrzAccount .ha-amount { max-width: min(9rem, 36cqi); font-size: .925rem; }
-    #hrzAccount .ha-product h3 { font-size: .925rem; }
+    #hrzAccount .ha-order > .ha-cover { width: 40px; }
+    #hrzAccount .ha-amount, #hrzAccount .ha-product h3 { font-size: .9375rem; }
     #hrzAccount .ha-product p { font-size: var(--type-small); }
-    #hrzAccount .ha-state { justify-content: start; }
-    #hrzAccount .ha-reference { margin: 5px 0 0; justify-content: space-between; gap: 0 8px; }
-    #hrzAccount .ha-featured { padding: 18px 16px; }
-    #hrzAccount .ha-featured .ha-purchase { margin-block: 18px; }
-    #hrzAccount .ha-featured .ha-amount { font-size: 1.05rem; }
-    #hrzAccount .ha-featured .ha-primary { width: 100%; }
-    #hrzAccount .ha-featured .ha-reference { padding-top: 6px; gap: 4px; }
-}
-@container ha-stream (max-width: 330px) {
-    #hrzAccount .ha-purchase, #hrzAccount .ha-featured .ha-purchase {
-        grid-template-columns: 40px minmax(0, 1fr);
-        grid-template-areas: "cover product" "amount amount" "state state";
-        row-gap: 7px;
+    #hrzAccount .ha-order-meta {
+        grid-area: meta;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-1) var(--space-2);
+        margin-top: var(--space-2);
     }
-    #hrzAccount .ha-featured .ha-purchase { grid-template-areas: "cover product" "amount amount"; }
-    #hrzAccount .ha-amount { text-align: left; max-width: none; }
-    #hrzAccount .ha-featured .ha-amount { margin-top: 4px; font-size: 1.25rem; }
+    #hrzAccount .ha-state { justify-content: start; }
+    #hrzAccount .ha-featured {
+        grid-template-areas: "due due due" "cover product amount" "code code code" "action action action";
+        row-gap: var(--space-2);
+        padding: var(--space-4);
+    }
+    #hrzAccount .ha-featured .ha-amount { font-size: var(--type-control); }
+    #hrzAccount .ha-featured .ha-primary { width: 100%; }
+    #hrzAccount .ha-featured + section { margin-top: var(--space-4); }
+}
+/* Nominal besar tetap utuh saat kolom produk menyempit. */
+@container ha-stream (max-width: 460px) {
+    #hrzAccount .ha-wide-amount {
+        grid-template-columns: 40px minmax(0, 1fr);
+        grid-template-areas: "cover product" "amount amount" "meta meta" "code code";
+    }
+    #hrzAccount .ha-featured.ha-wide-amount {
+        grid-template-areas: "due due" "cover product" "amount amount" "code code" "action action";
+    }
+    #hrzAccount .ha-wide-amount .ha-amount { margin-top: var(--space-1); text-align: start; }
+}
+@container ha-stream (max-width: 360px) {
+    #hrzAccount .ha-featured { padding-inline: var(--space-3); column-gap: var(--space-2); }
 }
 @media (pointer: coarse) {
     #hrzAccount .ha-copy { min-height: var(--control-min); }
 }
 @media (hover: hover) and (pointer: fine) {
     #hrzAccount .ha-bar :is(a, button):hover, #hrzAccount summary:hover,
-    #hrzAccount .ha-invoice[href]:hover, #hrzAccount [data-ha-reveal]:hover { color: var(--ha-accent); }
+    #hrzAccount .ha-invoice[href]:hover, #hrzAccount :is(.ha-edit, [data-ha-reveal]):hover { color: var(--ha-accent); }
     #hrzAccount .ha-link:hover { text-decoration: underline; text-underline-offset: 4px; }
     #hrzAccount :is(.ha-primary, .ha-empty-primary):where(:not(:disabled)):hover { background: var(--ice-blue-hover); }
     #hrzAccount .ha-primary.ha-secondary:where(:not(:disabled)):hover { color: var(--ha-accent); background: var(--ha-paper); }
     #hrzAccount .ha-copy:hover { background: var(--accent-subtle); }
 }
 @media (prefers-reduced-motion: no-preference) {
-    #hrzAccount :is(.ha-invoice, summary, .ha-copy, .ha-bar a, .ha-bar button, .ha-primary, .ha-empty-action, .ha-tx-action, .ha-saved-button, [data-ha-reveal]) {
+    #hrzAccount :is(.ha-invoice, .ha-edit, summary, .ha-copy, .ha-bar a, .ha-bar button, .ha-primary, .ha-empty-action, .ha-tx-action, .ha-saved-button, [data-ha-reveal]) {
         transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease;
     }
 }
@@ -495,6 +521,7 @@
 .ha-account-nav::-webkit-scrollbar {
     display: none;
 }
+
 #hrzAccount .ha-account-nav-link {
     display: inline-flex;
     flex: 0 0 auto;
