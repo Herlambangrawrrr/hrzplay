@@ -4,13 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Account\CustomerPassword;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
@@ -104,19 +103,12 @@ class PasswordResetController extends Controller
         // Serialisasi proses untuk pemilik email yang sama pada database dengan row lock.
         $updated = null;
         $status = (new User)->getConnection()->transaction(function () use ($email, $token, $data, &$updated) {
-            User::where('email', $email)->lockForUpdate()->first();
+            if (!User::where('email', $email)->lockForUpdate()->first()) {
+                return Password::INVALID_USER;
+            }
 
             return Password::reset($data + ['token' => $token], function (User $user, string $password) use (&$updated) {
-                $user->forceFill([
-                    'password' => Hash::make($password),
-                    'remember_token' => Str::random(60),
-                ])->saveOrFail();
-
-                if (config('session.driver') === 'database') {
-                    DB::connection(config('session.connection'))->table(config('session.table', 'sessions'))
-                        ->where('user_id', $user->getAuthIdentifier())->delete();
-                }
-
+                CustomerPassword::write($user, $password);
                 $updated = $user;
             });
         }, 2);

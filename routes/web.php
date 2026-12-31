@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Account\SecurityController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\OrderController;
@@ -149,6 +150,12 @@ Route::prefix('account')
     ->group(function () {
         Route::get('/', \App\Http\Controllers\Account\OverviewController::class)
             ->name('index');
+        Route::controller(SecurityController::class)->prefix('security')->group(function () {
+            Route::get('/', 'show')->name('security');
+            Route::put('/password', 'password')->middleware('throttle:hrz-security-write')->name('security.password');
+            Route::post('/setup', 'setup')->middleware('throttle:hrz-security-mail')->name('security.setup');
+            Route::delete('/sessions', 'revoke')->middleware('throttle:hrz-security-write')->name('security.revoke');
+        });
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::patch('/profile', [ProfileController::class, 'update'])
             ->middleware('throttle:hrz-profile-name')->name('profile.update');

@@ -12,7 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->encryptCookies(except: ['hrz_locale']);
+        $middleware->web(append: [\App\Http\Middleware\CheckCustomerSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

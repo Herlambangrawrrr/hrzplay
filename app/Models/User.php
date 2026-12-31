@@ -34,6 +34,7 @@ class User extends Authenticatable
         'password',
         'remember_token',
         'google_id',
+        'local_password_set',
     ];
 
     /**
@@ -46,6 +47,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'local_password_set' => 'boolean',
         ];
     }
 

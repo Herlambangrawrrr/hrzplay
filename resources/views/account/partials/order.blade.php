@@ -35,16 +35,16 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.5 2"/>
                 </svg>
-                <span data-ha-en="{{ $payment[1] }}">{{ $payment[0] }}</span>
+                <span data-ha-en="{{ $payment[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($payment[1])) : (($payment[0])) }}</span>
             </h2>
             @if ($deadline)
                 <span>
-                    <span data-ha-en="Due">Batas bayar</span>
+                    <span data-ha-en="Due">{{ request()->cookie('hrz_locale') === 'en' ? ('Due') : ('Batas bayar') }}</span>
                     <time datetime="{{ $deadline->toIso8601String() }}" data-ha-en="{{ $deadline->format('d M Y, H:i') }} WIB">{{ $deadline->copy()->locale('id')->translatedFormat('d M Y, H:i') }} WIB</time>
                 </span>
             @elseif ($created)
                 <span>
-                    <span data-ha-en="Ordered">Dipesan</span>
+                    <span data-ha-en="Ordered">{{ request()->cookie('hrz_locale') === 'en' ? ('Ordered') : ('Dipesan') }}</span>
                     <time datetime="{{ $created->toIso8601String() }}" data-ha-en="{{ $created->format('d M Y, H:i') }} WIB">{{ $created->copy()->locale('id')->translatedFormat('d M Y, H:i') }} WIB</time>
                 </span>
             @endif
@@ -61,7 +61,7 @@
             <h3 id="haGame-{{ $rowKey }}">
                 @if (! $featured && $order['invoice_url'])
                     <a class="ha-invoice" href="{{ $order['invoice_url'] }}" aria-describedby="haAmount-{{ $rowKey }} haState-{{ $rowKey }} haCode-{{ $rowKey }}">
-                        <span class="ha-sr" data-ha-en="View invoice for">Lihat invoice</span>
+                        <span class="ha-sr" data-ha-en="View invoice for">{{ request()->cookie('hrz_locale') === 'en' ? ('View invoice for') : ('Lihat invoice') }}</span>
                         <bdi>{{ $order['game'] ?: 'Game' }}</bdi>
                     </a>
                 @else
@@ -78,7 +78,7 @@
                         × {{ $first['quantity'] }}
                     @endif
                     @if ($more > 0)
-                        <span data-ha-en="+{{ $more }} more">+{{ $more }} lainnya</span>
+                        <span data-ha-en="+{{ $more }} more">{{ request()->cookie('hrz_locale') === 'en' ? ('+' . ($more) . ' more') : ('+' . ($more) . ' lainnya') }}</span>
                     @endif
                 </p>
             @endif
@@ -86,10 +86,10 @@
         <strong class="ha-amount" id="haAmount-{{ $rowKey }}">{{ $amount }}</strong>
         @if (! $featured)
             <p class="ha-state" id="haState-{{ $rowKey }}">
-                <span class="ha-{{ $payment[2] }}" data-ha-en="{{ $payment[1] }}">{{ $payment[0] }}</span>
+                <span class="ha-{{ $payment[2] }}" data-ha-en="{{ $payment[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($payment[1])) : (($payment[0])) }}</span>
                 @if ($fulfilment)
                     <span aria-hidden="true">·</span>
-                    <span class="ha-{{ $fulfilment[2] }}" data-ha-en="{{ $fulfilment[1] }}">{{ $fulfilment[0] }}</span>
+                    <span class="ha-{{ $fulfilment[2] }}" data-ha-en="{{ $fulfilment[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($fulfilment[1])) : (($fulfilment[0])) }}</span>
                 @endif
             </p>
         @endif
@@ -105,7 +105,7 @@
             <span class="ha-copy-help" role="status" aria-atomic="true"></span>
         </span>
         @if (($featured || ($showInvoice ?? false)) && $order['invoice_url'])
-            <a class="ha-primary" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">Lihat invoice</a>
+            <a class="ha-primary" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">{{ request()->cookie('hrz_locale') === 'en' ? ('View invoice') : ('Lihat invoice') }}</a>
         @endif
     </div>
 </article>

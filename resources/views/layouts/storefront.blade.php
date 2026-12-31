@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ request()->cookie('hrz_locale') === 'en' ? 'en' : 'id' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -143,44 +143,44 @@ body:has(.ht-box[open]) { overflow: hidden; }
     <div class="storefront-main">
         <header class="ht" id="hrzBar">
             <div class="ht-inner">
-                <button type="button" class="ht-icon" data-hm-toggle id="storefrontDesktopSidebarToggle" aria-controls="hrzMenu" aria-label="Buka menu" aria-expanded="false">
+                <button type="button" class="ht-icon" data-hm-toggle id="storefrontDesktopSidebarToggle" aria-controls="hrzMenu" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Open menu' : 'Buka menu' }}" aria-expanded="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h12"/></svg>
                 </button>
-                <a href="{{ route('home') }}" class="ht-logo" aria-label="HRZPLAY, beranda">
+                <a href="{{ route('home') }}" class="ht-logo" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'HRZPLAY home' : 'HRZPLAY, beranda' }}">
                     <img src="{{ asset('assets/images/HRZPLAY LOGO.webp') }}" alt="HRZPLAY" width="82" height="42">
                 </a>
 
                 <div class="ht-lookup">
-                    <button type="button" class="ht-icon" id="htFind" aria-label="Cari game" aria-expanded="false" aria-controls="htForm">
+                    <button type="button" class="ht-icon" id="htFind" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games' : 'Cari game' }}" aria-expanded="false" aria-controls="htForm">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
                     </button>
                     <form id="htForm" action="{{ route('games.index') }}" method="get" role="search">
                         <div class="ht-field">
-                            <button class="ht-icon" type="submit" aria-label="Cari di katalog">
+                            <button class="ht-icon" type="submit" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search catalog' : 'Cari di katalog' }}">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
                             </button>
-                            <input id="htQuery" type="search" name="search" maxlength="90" autocomplete="off" placeholder="Cari game atau item..." aria-label="Cari game atau item" enterkeyhint="search" aria-controls="htResults">
+                            <input id="htQuery" type="search" name="search" maxlength="90" autocomplete="off" placeholder="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games or items...' : 'Cari game atau item...' }}" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games or items' : 'Cari game atau item' }}" enterkeyhint="search" aria-controls="htResults">
                             <kbd aria-hidden="true">/</kbd>
-                            <button type="button" class="ht-icon" id="htDismiss" aria-label="Tutup pencarian">
+                            <button type="button" class="ht-icon" id="htDismiss" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Close search' : 'Tutup pencarian' }}">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                             </button>
                         </div>
                         <div id="htResults" hidden>
-                            <p id="htHint" role="status">Pilihan game</p>
+                            <p id="htHint" role="status">{{ request()->cookie('hrz_locale') === 'en' ? 'Featured games' : 'Pilihan game' }}</p>
                             <div id="htChoices"></div>
-                            <button type="submit" class="ht-all">Lihat katalog lengkap</button>
+                            <button type="submit" class="ht-all">{{ request()->cookie('hrz_locale') === 'en' ? 'View full catalog' : 'Lihat katalog lengkap' }}</button>
                         </div>
                     </form>
                 </div>
 
                 <div class="ht-actions">
-                    <button type="button" class="ht-action" id="htTrack" aria-haspopup="dialog" aria-controls="htOrder" aria-label="Cek pesanan" title="Cek pesanan">
+                    <button type="button" class="ht-action" id="htTrack" aria-haspopup="dialog" aria-controls="htOrder" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Track order' : 'Cek pesanan' }}" title="{{ request()->cookie('hrz_locale') === 'en' ? 'Track order' : 'Cek pesanan' }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h4"/></svg>
-                        <span>Cek pesanan</span>
+                        <span>{{ request()->cookie('hrz_locale') === 'en' ? 'Track order' : 'Cek pesanan' }}</span>
                     </button>
-                    <button type="button" class="ht-action" id="htLocale" aria-controls="htSettings" aria-haspopup="dialog" aria-label="Wilayah dan bahasa" title="Wilayah dan bahasa">
+                    <button type="button" class="ht-action" id="htLocale" aria-controls="htSettings" aria-haspopup="dialog" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Region & Language' : 'Wilayah dan bahasa' }}" title="{{ request()->cookie('hrz_locale') === 'en' ? 'Region & Language' : 'Wilayah dan bahasa' }}">
                         <i class="ht-flag" aria-hidden="true"></i>
-                        <span id="htLang">ID</span>
+                        <span id="htLang">{{ request()->cookie('hrz_locale') === 'en' ? 'EN' : 'ID' }}</span>
                     </button>
                     <a class="ht-account" href="{{ $htAccount }}" aria-label="{{ $htLabel }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -193,34 +193,34 @@ body:has(.ht-box[open]) { overflow: hidden; }
         <dialog class="ht-box" id="htSettings" aria-labelledby="htTitle">
             <form method="dialog" id="htPreferences">
                 <div class="ht-heading">
-                    <h2 id="htTitle">Wilayah dan bahasa</h2>
-                    <button type="button" class="ht-icon" data-dismiss aria-label="Tutup">
+                    <h2 id="htTitle">{{ request()->cookie('hrz_locale') === 'en' ? 'Region & Language' : 'Wilayah dan bahasa' }}</h2>
+                    <button type="button" class="ht-icon" data-dismiss aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Close' : 'Tutup' }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                     </button>
                 </div>
-                <p class="ht-label">Wilayah toko</p>
+                <p class="ht-label">{{ request()->cookie('hrz_locale') === 'en' ? 'Store region' : 'Wilayah toko' }}</p>
                 <div class="ht-region"><i class="ht-flag" aria-hidden="true"></i>Indonesia <b>IDR</b></div>
                 <fieldset>
-                    <legend class="ht-label">Bahasa tampilan</legend>
+                    <legend class="ht-label">{{ request()->cookie('hrz_locale') === 'en' ? 'Display language' : 'Bahasa tampilan' }}</legend>
                     <label><input type="radio" name="locale" value="id" checked><span lang="id">Bahasa Indonesia</span></label>
                     <label><input type="radio" name="locale" value="en"><span lang="en">English</span></label>
                 </fieldset>
-                <p class="ht-note">Harga dan pembayaran tetap dalam rupiah.</p>
-                <button class="ht-primary" type="submit">Simpan pilihan</button>
+                <p class="ht-note">{{ request()->cookie('hrz_locale') === 'en' ? 'Prices and payments remain in Indonesian rupiah.' : 'Harga dan pembayaran tetap dalam rupiah.' }}</p>
+                <button class="ht-primary" type="submit">{{ request()->cookie('hrz_locale') === 'en' ? 'Save preferences' : 'Simpan pilihan' }}</button>
             </form>
         </dialog>
         <dialog class="ht-box" id="htOrder" aria-labelledby="htOrderTitle">
             <form id="htCheck" data-url="{{ url('/orders') }}" autocomplete="off">
                 <div class="ht-heading">
-                    <h2 id="htOrderTitle">Cek pesanan</h2>
-                    <button type="button" class="ht-icon" data-dismiss aria-label="Tutup">
+                    <h2 id="htOrderTitle">{{ request()->cookie('hrz_locale') === 'en' ? 'Track order' : 'Cek pesanan' }}</h2>
+                    <button type="button" class="ht-icon" data-dismiss aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Close' : 'Tutup' }}">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                     </button>
                 </div>
-                <label for="htCode" class="ht-label">Kode pesanan</label>
-                <input id="htCode" required maxlength="64" placeholder="Masukkan kode HRZPLAY" spellcheck="false" autocapitalize="off" aria-describedby="htInfo" autofocus>
-                <p id="htInfo" class="ht-note">Kode ada di halaman detail pesanan.</p>
-                <button class="ht-primary" type="submit">Lihat pesanan</button>
+                <label for="htCode" class="ht-label">{{ request()->cookie('hrz_locale') === 'en' ? 'Order code' : 'Kode pesanan' }}</label>
+                <input id="htCode" required maxlength="64" placeholder="{{ request()->cookie('hrz_locale') === 'en' ? 'Enter your HRZPLAY code' : 'Masukkan kode HRZPLAY' }}" spellcheck="false" autocapitalize="off" aria-describedby="htInfo" autofocus>
+                <p id="htInfo" class="ht-note">{{ request()->cookie('hrz_locale') === 'en' ? 'Find your code on the order details page.' : 'Kode ada di halaman detail pesanan.' }}</p>
+                <button class="ht-primary" type="submit">{{ request()->cookie('hrz_locale') === 'en' ? 'View order' : 'Lihat pesanan' }}</button>
             </form>
         </dialog>
         <div id="htToast" role="status" hidden></div>
@@ -238,8 +238,17 @@ body:has(.ht-box[open]) { overflow: hidden; }
     if (!bar || bar.dataset.ready) return;
     bar.dataset.ready = 'true';
     const prefKey = 'hrzplay.storefront.language';
-    let language = 'id';
-    try { if (localStorage.getItem(prefKey) === 'en') language = 'en'; } catch {}
+    let language = document.documentElement.lang === 'en' ? 'en' : 'id';
+    function persistLocale(value) {
+        document.cookie = 'hrz_locale=' + value + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    }
+    if (!/(?:^|;\s*)hrz_locale=(?:id|en)(?:;|$)/.test(document.cookie)) {
+        try { if (localStorage.getItem(prefKey) === 'en') {
+            persistLocale('en');
+            if (/(?:^|;\s*)hrz_locale=en(?:;|$)/.test(document.cookie)) location.reload();
+            language = 'en';
+        } } catch {}
+    }
     const copy = {
     "Masuk": "Sign in",
     "Akun Saya": "My account",
@@ -427,11 +436,12 @@ body:has(.ht-box[open]) { overflow: hidden; }
         });
     }
     applyLocale(language);
-    window.addEventListener('storage',e => { if (e.key === prefKey) applyLocale(e.newValue); });
+    window.addEventListener('storage',e => { if (e.key === prefKey && e.newValue !== document.documentElement.lang) location.reload(); });
 
     window.addEventListener('pageshow', e => {
         if (!e.persisted) return;
-        try { applyLocale(localStorage.getItem(prefKey)); } catch {}
+        const match = document.cookie.match(/(?:^|;\s*)hrz_locale=(id|en)(?:;|$)/);
+        if (match && match[1] !== document.documentElement.lang) location.reload();
     });
 
     const lookup = bar.querySelector('.ht-lookup');
@@ -532,7 +542,11 @@ body:has(.ht-box[open]) { overflow: hidden; }
     };
     get('htPreferences').onsubmit = event => {
         event.preventDefault();
-        applyLocale(event.currentTarget.elements.locale.value);
+        const selected = event.currentTarget.elements.locale.value === 'en' ? 'en' : 'id';
+        persistLocale(selected);
+        try { localStorage.setItem(prefKey, selected); } catch {}
+        if (selected !== language && document.cookie.split(';').some(part => part.trim() === 'hrz_locale=' + selected)) { location.reload(); return; }
+        applyLocale(selected);
         preferences.close();
         let note = en('Pilihan bahasa disimpan.','Language preference saved.');
         try { localStorage.setItem(prefKey,language); }

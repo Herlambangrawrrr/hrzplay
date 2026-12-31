@@ -23,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         foreach ([
+            'hrz-security-write' => [5, 20],
+            'hrz-security-mail' => [3, 10],
             'hrz-profile-google' => [6, 24],
             'hrz-profile-email' => [3, 10],
             'hrz-profile-code' => [10, 35],

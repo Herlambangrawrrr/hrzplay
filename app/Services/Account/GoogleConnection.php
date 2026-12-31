@@ -39,6 +39,36 @@ final class GoogleConnection
         return ['action' => $item['action'], 'ref' => $item['ref']];
     }
 
+    // Called only after an explicit opt-in and a successful local login.
+    public static function linkAtLogin(Request $request, array $pending): bool
+    {
+        try {
+            $saved = DB::transaction(function () use ($request, $pending) {
+                $owner = IdentityGuard::lock($request);
+                if ((string) $owner->getKey() !== $pending['user'] || $owner->google_id !== null
+                    || $pending['until'] <= now()->timestamp || Str::lower(trim($owner->email)) !== $pending['email']
+                    || User::where('google_id', $pending['google'])->exists()) {
+                    return false;
+                }
+                $owner->google_id = $pending['google'];
+                $owner->local_password_set = true;
+                if ($pending['authoritative'] && !$owner->email_verified_at) {
+                    $owner->email_verified_at = now();
+                }
+                IdentityGuard::persist($owner, SecurityEvent::GoogleLinked, $request);
+
+                return true;
+            }, 3);
+        } catch (UniqueConstraintViolationException) {
+            return false;
+        }
+        if ($saved) {
+            IdentityGuard::rotate($request);
+        }
+
+        return $saved;
+    }
+
     public static function complete(Request $request): bool
     {
         $pending = self::pending($request);
@@ -75,7 +105,9 @@ final class GoogleConnection
                         $user->email_verified_at = now();
                     }
                 }
-                IdentityGuard::persist($user);
+                $user->local_password_set = true;
+                IdentityGuard::persist($user, $user->google_id === null
+                    ? SecurityEvent::GoogleUnlinked : SecurityEvent::GoogleLinked, $request);
 
                 return true;
             }, 3);

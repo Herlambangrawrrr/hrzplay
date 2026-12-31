@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Account\GoogleConnectionController;
 use App\Services\Account\GoogleConnection;
 use App\Models\User;
+use App\Services\Account\IdentityGuard;
+use App\Services\Account\SecurityEvent;
+use App\Services\Account\SessionRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
@@ -90,6 +93,15 @@ class GoogleAuthController extends Controller
             return $this->problem('Konfirmasi tidak berlaku. Pilih Google lagi atau masuk dengan kata sandi.')->withInput($old);
         }
 
+        if ($link) {
+            $candidate = User::find($pending['user']);
+            if (!$candidate || !hash_equals(IdentityGuard::binding($request, $candidate), $pending['binding'] ?? '')) {
+                $request->session()->forget(self::PENDING);
+
+                return $this->problem(self::CONFLICT);
+            }
+        }
+
         if (! Auth::attempt($validation->validated(), $remember)) {
             RateLimiter::hit($key, 60);
 
@@ -100,9 +112,16 @@ class GoogleAuthController extends Controller
         $request->session()->forget(self::PENDING);
         $request->session()->regenerate();
         $user = Auth::user();
+        SessionRegistry::admit($request, $user, SecurityEvent::Login);
         $response = $this->redirectByRole($user);
 
         if ($link) {
+            if ($user->role === 'customer') {
+                return GoogleConnection::linkAtLogin($request, $pending)
+                    ? $response->with('status', 'Akun Google berhasil dihubungkan.')
+                    : $response->with('error', 'Kamu berhasil masuk, tetapi Google belum tertaut.');
+            }
+
             $changed = 0;
             try {
                 if ((string) $user->getKey() === $pending['user'] &&
@@ -165,6 +184,7 @@ class GoogleAuthController extends Controller
         $user = new User;
         $user->name = $data['name'];
         $user->email = $data['email'];
+        $user->local_password_set = true;
         $user->password = Hash::make($data['password']);
         $user->role = 'customer';
         $user->email_verified_at = null;
@@ -248,6 +268,7 @@ class GoogleAuthController extends Controller
 
             $request->session()->put(self::PENDING, [
                 'user' => (string) $user->getKey(),
+                'binding' => IdentityGuard::binding($request, $user),
                 'google' => $google,
                 'email' => $email,
                 'authoritative' => $authoritative,
@@ -261,6 +282,7 @@ class GoogleAuthController extends Controller
         $user = new User;
         $user->name = Str::substr(trim((string) $profile->getName()) ?: 'Pengguna HRZPLAY', 0, 120);
         $user->email = $email;
+        $user->local_password_set = false;
         $user->password = Hash::make(Str::random(64));
         $user->role = 'customer';
         $user->email_verified_at = $authoritative ? now() : null;
@@ -280,6 +302,7 @@ class GoogleAuthController extends Controller
         $request->session()->forget(self::PENDING);
         Auth::login($user);
         $request->session()->regenerate();
+        SessionRegistry::admit($request, $user, SecurityEvent::Login);
 
         return $this->redirectByRole($user);
     }
@@ -297,6 +320,7 @@ class GoogleAuthController extends Controller
     public function logout(Request $request): RedirectResponse
     {
         abort_unless($request->isMethod('post'), 405);
+        SessionRegistry::leave($request);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

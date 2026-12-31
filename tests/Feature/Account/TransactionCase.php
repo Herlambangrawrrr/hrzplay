@@ -64,7 +64,7 @@ abstract class TransactionCase extends TestCase
             'create_order_payments_table', 'create_hrz_roblox_checkouts_table',
             'add_options_to_hrz_roblox_checkouts', 'add_user_id_to_orders_table',
             'add_checkout_metadata_to_orders_table', 'create_saved_game_accounts_table',
-            'create_guest_invoice_recoveries_table',
+            'create_guest_invoice_recoveries_table', 'create_account_security_tables',
         ];
         $this->migrateSelected($wanted);
 

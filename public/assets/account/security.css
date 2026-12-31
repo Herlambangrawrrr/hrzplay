@@ -1,0 +1,25 @@
+#hrzAccount .hs header { margin-block: 24px 30px; }
+#hrzAccount .hs .hs-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    justify-content: space-between;
+    align-items: center;
+}
+#hrzAccount .hs :is(.hs-events, .hs-devices) li + li {
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid var(--ha-line);
+}
+#hrzAccount .hs .hs-events time { font-size: .8125rem; margin: 0; font-variant-numeric: tabular-nums; }
+#hrzAccount .hs .hs-devices .hp-confirmed { font-weight: 700; font-size: .8125rem; }
+#hrzAccount .hs .hs-field { position: relative; margin-top: 14px; }
+#hrzAccount .hs .hs-field input:not([type="hidden"]) { padding-inline-end: 74px; }
+#hrzAccount .hs .hs-field button { position: absolute; inset: auto 3px 1px auto; min-width: 64px; }
+#hrzAccount .hs [aria-pressed="true"] span:first-child,
+#hrzAccount .hs [aria-pressed="false"] span:last-child { display: none; }
+#hrzAccount .hs .hs-revoke summary { color: var(--ha-alert); }
+#hrzAccount .hs details[open] { padding-bottom: 14px; }
+#hrzAccount .hs details[open] summary { text-decoration: underline; text-underline-offset: 5px; }
+#hrzAccount .hs #activity { scroll-margin-top: 96px; }
+#hrzAccount .hs :is(summary, input, button, a) { scroll-margin-bottom: 112px; }

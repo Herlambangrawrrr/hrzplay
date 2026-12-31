@@ -116,7 +116,7 @@ final class ProfileEmail
                     $owner->email = $target;
                 }
                 $owner->email_verified_at = now();
-                IdentityGuard::persist($owner);
+                IdentityGuard::persist($owner, $changed ? SecurityEvent::EmailChanged : SecurityEvent::EmailVerified, $request);
 
                 return $changed ? 'changed' : 'verified';
             }, 3);

@@ -25,13 +25,9 @@
 <section class="ha-history">
     <header class="ha-history-head">
     <div>
-        <h1 id="haTitle" data-ha-en="Transaction history">
-            Riwayat transaksi
-        </h1>
+        <h1 id="haTitle" data-ha-en="Transaction history">{{ request()->cookie('hrz_locale') === 'en' ? ('Transaction history') : ('Riwayat transaksi') }}</h1>
 
-        <p data-ha-en="Track and manage your orders.">
-            Pantau seluruh pesananmu.
-        </p>
+        <p data-ha-en="Track and manage your orders.">{{ request()->cookie('hrz_locale') === 'en' ? ('Track and manage your orders.') : ('Pantau seluruh pesananmu.') }}</p>
     </div>
 </header>
     @php
@@ -128,9 +124,7 @@
                 @foreach($periodLabels as $key => $labels)
                     <option value="{{ $key }}"
                         data-ha-en="{{ $labels[1] }}"
-                        @selected((string) $period === (string) $key)>
-                        {{ $labels[0] }}
-                    </option>
+                        @selected((string) $period === (string) $key)>{{ request()->cookie('hrz_locale') === 'en' ? (($labels[1])) : (($labels[0])) }}</option>
                 @endforeach
 
             </select>
@@ -138,9 +132,7 @@
 
         <button class="ha-primary ha-filter-apply"
             type="submit"
-            data-ha-en="Apply">
-            Terapkan
-        </button>
+            data-ha-en="Apply">{{ request()->cookie('hrz_locale') === 'en' ? ('Apply') : ('Terapkan') }}</button>
 
     </div>
 
@@ -168,9 +160,7 @@
 <fieldset class="ha-status-tabs">
 
     <legend class="ha-filter-sr-only"
-        data-ha-en="Transaction status">
-        Status transaksi
-    </legend>
+        data-ha-en="Transaction status">{{ request()->cookie('hrz_locale') === 'en' ? ('Transaction status') : ('Status transaksi') }}</legend>
 
     <div class="ha-status-primary">
 
@@ -189,9 +179,7 @@
                     value="{{ $key }}"
                     @checked($status === $key)>
 
-                <span data-ha-en="{{ $labels[1] }}">
-                    {{ $labels[0] }}
-                </span>
+                <span data-ha-en="{{ $labels[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($labels[1])) : (($labels[0])) }}</span>
             </label>
         @endforeach
 
@@ -220,13 +208,9 @@
                 </svg>
 
                 @if($secondaryActive)
-                    <span data-ha-en="{{ $statusLabels[$status][1] ?? $states[$status] }}">
-                        {{ $statusLabels[$status][0] ?? $states[$status] }}
-                    </span>
+                    <span data-ha-en="{{ $statusLabels[$status][1] ?? $states[$status] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($statusLabels[$status][1] ?? $states[$status])) : (($statusLabels[$status][0] ?? $states[$status])) }}</span>
                 @else
-                    <span data-ha-en="More statuses">
-                        Status lainnya
-                    </span>
+                    <span data-ha-en="More statuses">{{ request()->cookie('hrz_locale') === 'en' ? ('More statuses') : ('Status lainnya') }}</span>
                 @endif
 
             </summary>
@@ -248,9 +232,7 @@
                             value="{{ $key }}"
                             @checked($status === $key)>
 
-                        <span data-ha-en="{{ $labels[1] }}">
-                            {{ $labels[0] }}
-                        </span>
+                        <span data-ha-en="{{ $labels[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($labels[1])) : (($labels[0])) }}</span>
 
                         <svg class="ha-status-check"
                             width="16" height="16"
@@ -278,17 +260,13 @@
     <div class="ha-filter-meta">
         <p class="ha-history-count">
             {{ $transactions->total() }}
-            <span data-ha-en="transactions found">
-                transaksi ditemukan
-            </span>
+            <span data-ha-en="transactions found">{{ request()->cookie('hrz_locale') === 'en' ? ('transactions found') : ('transaksi ditemukan') }}</span>
         </p>
 
         @if($filterActive)
             <a class="ha-filter-reset"
                 href="{{ route('account.transactions') }}"
-                data-ha-en="Reset filters">
-                Reset filter
-            </a>
+                data-ha-en="Reset filters">{{ request()->cookie('hrz_locale') === 'en' ? ('Reset filters') : ('Reset filter') }}</a>
         @endif
     </div>
 
@@ -307,14 +285,14 @@
         <div class="ha-history-empty">
             @if($filterActive || $transactions->total() > 0)
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 8l5 5m0-5-5 5"/></svg>
-                <h2 data-ha-en="No transactions found">Transaksi tidak ditemukan</h2>
-                <p data-ha-en="Try another search or filter.">Coba kata kunci atau filter yang berbeda.</p>
-                <a class="ha-empty-action" href="{{ route('account.transactions') }}" data-ha-en="Reset filters">Reset filter</a>
+                <h2 data-ha-en="No transactions found">{{ request()->cookie('hrz_locale') === 'en' ? ('No transactions found') : ('Transaksi tidak ditemukan') }}</h2>
+                <p data-ha-en="Try another search or filter.">{{ request()->cookie('hrz_locale') === 'en' ? ('Try another search or filter.') : ('Coba kata kunci atau filter yang berbeda.') }}</p>
+                <a class="ha-empty-action" href="{{ route('account.transactions') }}" data-ha-en="Reset filters">{{ request()->cookie('hrz_locale') === 'en' ? ('Reset filters') : ('Reset filter') }}</a>
             @else
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6M9 13h6"/></svg>
-                <h2 data-ha-en="No transactions yet">Belum ada transaksi</h2>
-                <p data-ha-en="Your orders will appear here.">Pesanan yang kamu buat akan muncul di sini.</p>
-                <a class="ha-empty-action ha-empty-primary" href="{{ route('games.index') }}" data-ha-en="Explore games">Jelajahi game</a>
+                <h2 data-ha-en="No transactions yet">{{ request()->cookie('hrz_locale') === 'en' ? ('No transactions yet') : ('Belum ada transaksi') }}</h2>
+                <p data-ha-en="Your orders will appear here.">{{ request()->cookie('hrz_locale') === 'en' ? ('Your orders will appear here.') : ('Pesanan yang kamu buat akan muncul di sini.') }}</p>
+                <a class="ha-empty-action ha-empty-primary" href="{{ route('games.index') }}" data-ha-en="Explore games">{{ request()->cookie('hrz_locale') === 'en' ? ('Explore games') : ('Jelajahi game') }}</a>
             @endif
         </div>
     @endforelse
@@ -327,7 +305,7 @@
     @endif
     </div>
     <div class="ha-history-loading" data-ha-history-loading hidden>
-        <p role="status" data-ha-en="Loading transactions…">Memuat transaksi…</p>
+        <p role="status" data-ha-en="Loading transactions…">{{ request()->cookie('hrz_locale') === 'en' ? ('Loading transactions…') : ('Memuat transaksi…') }}</p>
         <div aria-hidden="true">
             @for($i = 0; $i < 3; $i++)
                 <div class="ha-skeleton-row">

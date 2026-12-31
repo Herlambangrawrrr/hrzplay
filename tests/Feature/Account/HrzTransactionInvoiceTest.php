@@ -216,6 +216,26 @@ final class HrzTransactionInvoiceTest extends TransactionCase
         }
     }
 
+    public function test_signed_in_customer_keeps_only_the_rotated_session_after_guest_invoice_recovery(): void
+    {
+        $guest = $this->regular(['user_id' => null]);
+        $payload = $this->identity($guest) + ['code' => $this->issue($guest)];
+        config(['session.driver' => 'database', 'session.connection' => 'hrz_history']);
+        $old = Str::random(40);
+        $cookie = config('session.cookie');
+        $fingerprint = fn ($sid) => \App\Services\Account\SessionRegistry::fingerprint($sid);
+        DB::table('customer_session_grants')->insert(['user_id' => $this->owner->id,
+            'fingerprint' => $fingerprint($old), 'last_seen' => now()->timestamp]);
+        $response = $this->actingAs($this->owner)->withCookie($cookie, $old)
+            ->postJson(route('orders.recovery.verify'), $payload)->assertOk()->assertJsonPath('success', true);
+        $new = $response->getCookie($cookie)->getValue();
+        $this->assertNotSame($old, $new);
+        $this->assertDatabaseMissing('customer_session_grants', ['fingerprint' => $fingerprint($old)]);
+        $this->assertDatabaseHas('customer_session_grants', ['fingerprint' => $fingerprint($new), 'user_id' => $this->owner->id]);
+        $this->withCookie($cookie, $new)->get('/account/security')->assertOk();
+        $this->assertAuthenticatedAs($this->owner);
+    }
+
     public function test_expired_guest_recovery_code_grants_no_session(): void
     {
         $guest = $this->regular(['user_id' => null]);

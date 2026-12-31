@@ -252,47 +252,46 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
 <dialog class="hm hm-panel" id="hrzMenu" aria-label="Menu HRZPLAY" lang="id"
     data-current="{{ $hmActive }}" data-orders="{{ url('/orders') }}">
     <div class="hm-head">
-        <a href="{{ $hmHome }}" class="hm-brand" aria-label="HRZPLAY, beranda">
+        <a href="{{ $hmHome }}" class="hm-brand" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'HRZPLAY home' : 'HRZPLAY, beranda' }}">
             @if (is_file(public_path($hmLogo)))
             @endif
             <span>HRZ<b>PLAY</b></span>
         </a>
-        <button class="hm-square" id="hmPin" type="button" aria-label="Sematkan sidebar" title="Sematkan sidebar" aria-pressed="false">
+        <button class="hm-square" id="hmPin" type="button" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Pin sidebar' : 'Sematkan sidebar' }}" title="{{ request()->cookie('hrz_locale') === 'en' ? 'Pin sidebar' : 'Sematkan sidebar' }}" aria-pressed="false">
             <svg aria-hidden="true"><use href="#hm-pin"/></svg>
         </button>
-        <button class="hm-square" id="hmClose" type="button" aria-label="Tutup menu" title="Tutup menu" autofocus>
+        <button class="hm-square" id="hmClose" type="button" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Close menu' : 'Tutup menu' }}" title="{{ request()->cookie('hrz_locale') === 'en' ? 'Close menu' : 'Tutup menu' }}" autofocus>
             <svg aria-hidden="true"><use href="#hm-close"/></svg>
         </button>
     </div>
     <div class="hm-scroll" data-lenis-prevent>
         <form class="hm-search" action="{{ $hmCatalog }}" method="get" role="search">
-            <button type="submit" aria-label="Cari di katalog"><svg aria-hidden="true"><use href="#hm-find"/></svg></button>
-            <input type="search" name="search" id="hmQuery" placeholder="Cari game atau item" aria-label="Cari game atau item" autocomplete="off" maxlength="90" enterkeyhint="search">
+            <button type="submit" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search catalog' : 'Cari di katalog' }}"><svg aria-hidden="true"><use href="#hm-find"/></svg></button>
+            <input type="search" name="search" id="hmQuery" placeholder="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games or items' : 'Cari game atau item' }}" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Search games or items' : 'Cari game atau item' }}" autocomplete="off" maxlength="90" enterkeyhint="search">
             <kbd aria-hidden="true">Ctrl K</kbd>
         </form>
 
         <nav class="hm-primary" aria-label="Menu utama">
-            <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>Beranda</a>
-            <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>Top up game</a>
-            <a data-page="kategori" href="{{ $hmHome }}#kategori"><svg aria-hidden="true"><use href="#hm-category"/></svg>Kategori</a>
+            <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Home' : 'Beranda' }}</a>
+            <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Game top-ups' : 'Top up game' }}</a>
+            <a data-page="kategori" href="{{ $hmHome }}#kategori"><svg aria-hidden="true"><use href="#hm-category"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Categories' : 'Kategori' }}</a>
             <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>Berita &amp; info</a>
             <a data-page="api-docs" href="{{ route('developer.docs.index') }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg>API Documentation</a>
             <button type="button" id="hmCheck" data-page="order" aria-expanded="false" aria-controls="hmOrder">
-                <svg aria-hidden="true"><use href="#hm-list"/></svg>Cek pesanan
-                <span aria-hidden="true"></span>
+                <svg aria-hidden="true"><use href="#hm-list"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Track order' : 'Cek pesanan' }}<span aria-hidden="true"></span>
             </button>
             <form id="hmOrder" autocomplete="off" hidden>
-                <label for="hmCode">Kode pesanan</label>
-                <div><input id="hmCode" placeholder="Kode HRZPLAY" autocomplete="off" spellcheck="false" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,63}" title="Gunakan 3–64 huruf, angka, tanda hubung, atau garis bawah."><button type="submit">Cek</button></div>
-                <p>Kode ada di halaman detail pesanan.</p>
+                <label for="hmCode">{{ request()->cookie('hrz_locale') === 'en' ? 'Order code' : 'Kode pesanan' }}</label>
+                <div><input id="hmCode" placeholder="Kode HRZPLAY" autocomplete="off" spellcheck="false" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,63}" title="Gunakan 3–64 huruf, angka, tanda hubung, atau garis bawah."><button type="submit">{{ request()->cookie('hrz_locale') === 'en' ? 'Check' : 'Cek' }}</button></div>
+                <p>{{ request()->cookie('hrz_locale') === 'en' ? 'Find your code on the order details page.' : 'Kode ada di halaman detail pesanan.' }}</p>
             </form>
         </nav>
 
-        <section class="hm-library" aria-label="Koleksi game">
+        <section class="hm-library" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Game collection' : 'Koleksi game' }}">
             <div class="hm-tabs" role="group" aria-label="Tampilkan game">
-                <button type="button" data-view="all" aria-pressed="true">Game</button>
-                <button type="button" data-view="saved" aria-pressed="false">Favorit <span id="hmCount">0</span></button>
-                <button type="button" data-view="recent" aria-pressed="false">Terakhir dilihat</button>
+                <button type="button" data-view="all" aria-pressed="true">{{ request()->cookie('hrz_locale') === 'en' ? 'Games' : 'Game' }}</button>
+                <button type="button" data-view="saved" aria-pressed="false">{{ request()->cookie('hrz_locale') === 'en' ? 'Saved' : 'Favorit' }}<span id="hmCount">0</span></button>
+                <button type="button" data-view="recent" aria-pressed="false">{{ request()->cookie('hrz_locale') === 'en' ? 'Recent' : 'Terakhir dilihat' }}</button>
             </div>
             <p id="hmMessage" role="status" hidden></p>
             <div id="hmRows">
@@ -318,12 +317,12 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
                 @endforeach
             </div>
             <button type="button" class="hm-more" id="hmMore" hidden>Tampilkan semua</button>
-            <p id="hmLocal" hidden>Penyimpanan browser tidak tersedia. Perubahan hanya berlaku selama halaman ini terbuka.</p>
+            <p id="hmLocal" hidden>{{ request()->cookie('hrz_locale') === 'en' ? 'Browser storage is unavailable. Changes only last while this page is open.' : 'Penyimpanan browser tidak tersedia. Perubahan hanya berlaku selama halaman ini terbuka.' }}</p>
         </section>
 
-        <nav class="hm-help" aria-label="Bantuan">
-            <a data-page="cara-topup" href="{{ $hmHome }}#cara-topup"><svg aria-hidden="true"><use href="#hm-guide"/></svg>Cara pesan</a>
-            <a data-page="faq" href="{{ $hmHome }}#faq"><svg aria-hidden="true"><use href="#hm-help"/></svg>Bantuan</a>
+        <nav class="hm-help" aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Help' : 'Bantuan' }}">
+            <a data-page="cara-topup" href="{{ $hmHome }}#cara-topup"><svg aria-hidden="true"><use href="#hm-guide"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'How to order' : 'Cara pesan' }}</a>
+            <a data-page="faq" href="{{ $hmHome }}#faq"><svg aria-hidden="true"><use href="#hm-help"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Help' : 'Bantuan' }}</a>
         </nav>
         @if (is_file(public_path($hmAssets . 'waru-night.webp')))
             <img class="hm-night" src="{{ asset($hmAssets . 'waru-night.webp') }}" alt="" loading="lazy">
@@ -332,13 +331,13 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
 </dialog>
 
 <nav class="hm hm-dock" id="hrzDock" aria-label="Navigasi cepat" lang="id">
-    <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>Beranda</a>
-    <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>Top up</a>
-    <button type="button" id="hmSaved" aria-controls="hrzMenu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#hm-save"/></svg>Favorit</button>
-    <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>Berita</a>
+    <a data-page="home" href="{{ $hmHome }}"><svg aria-hidden="true"><use href="#hm-home"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Home' : 'Beranda' }}</a>
+    <a data-page="games" href="{{ $hmCatalog }}"><svg aria-hidden="true"><use href="#hm-games"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Top up' : 'Top up' }}</a>
+    <button type="button" id="hmSaved" aria-controls="hrzMenu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#hm-save"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'Saved' : 'Favorit' }}</button>
+    <a data-page="news" href="{{ $hmNews }}"><svg aria-hidden="true"><use href="#hm-news"/></svg>{{ request()->cookie('hrz_locale') === 'en' ? 'News' : 'Berita' }}</a>
     <button type="button" data-hm-toggle aria-controls="hrzMenu" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true"><use href="#hm-menu"/></svg>Menu</button>
 </nav>
-<button id="hmFallback" class="hm" type="button" data-hm-toggle hidden aria-label="Buka menu" aria-controls="hrzMenu" aria-expanded="false">
+<button id="hmFallback" class="hm" type="button" data-hm-toggle hidden aria-label="{{ request()->cookie('hrz_locale') === 'en' ? 'Open menu' : 'Buka menu' }}" aria-controls="hrzMenu" aria-expanded="false">
     <svg aria-hidden="true"><use href="#hm-menu"/></svg>
 </button>
 <script>

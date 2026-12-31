@@ -22,9 +22,9 @@
         @if ($created)
             <time datetime="{{ $created->toIso8601String() }}" data-ha-en="{{ $created->format('d M Y, H:i') }} WIB">{{ $created->copy()->locale('id')->translatedFormat('d M Y, H:i') }} WIB</time>
         @else
-            <span data-ha-en="Date unavailable">Tanggal tidak tersedia</span>
+            <span data-ha-en="Date unavailable">{{ request()->cookie('hrz_locale') === 'en' ? ('Date unavailable') : ('Tanggal tidak tersedia') }}</span>
         @endif
-        <span class="ha-tx-status ha-{{ $state[2] }}"><span data-ha-en="{{ $state[1] }}">{{ $state[0] }}</span></span>
+        <span class="ha-tx-status ha-{{ $state[2] }}"><span data-ha-en="{{ $state[1] }}">{{ request()->cookie('hrz_locale') === 'en' ? (($state[1])) : (($state[0])) }}</span></span>
     </div>
     <div class="ha-tx-main">
         @if ($art)
@@ -37,7 +37,7 @@
             <div class="ha-tx-detail">
                 @if ($first)
                     <p><bdi>{{ $first['name'] }}</bdi>@if ($first['quantity'] > 1) × {{ $first['quantity'] }} @endif
-                    @if ($more > 0)<span data-ha-en="+{{ $more }} more">+{{ $more }} lainnya</span>@endif</p>
+                    @if ($more > 0)<span data-ha-en="+{{ $more }} more">{{ request()->cookie('hrz_locale') === 'en' ? ('+' . ($more) . ' more') : ('+' . ($more) . ' lainnya') }}</span>@endif</p>
                 @endif
                 @if ($order['payment_mode'] === 'sandbox')<span class="ha-sandbox">Sandbox</span>@endif
             </div>
@@ -51,7 +51,7 @@
             <span class="ha-copy-help" role="status" aria-atomic="true"></span>
         </span>
         @if ($order['invoice_url'])
-            <a class="ha-tx-action" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">Lihat invoice</a>
+            <a class="ha-tx-action" href="{{ $order['invoice_url'] }}" aria-describedby="haGame-{{ $rowKey }} haAmount-{{ $rowKey }}" data-ha-en="View invoice">{{ request()->cookie('hrz_locale') === 'en' ? ('View invoice') : ('Lihat invoice') }}</a>
         @endif
     </div>
 </article>

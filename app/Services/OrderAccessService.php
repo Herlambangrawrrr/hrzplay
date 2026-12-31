@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Order;
+use App\Services\Account\SessionRegistry;
 use Illuminate\Http\Request;
 use LogicException;
 
@@ -114,7 +115,7 @@ public function grantRecoveredGuestAccess(
         ->firstOrFail();
 
     // Rotate the session ID when granting recovered access.
-    if (!$request->session()->regenerate(true)) {
+    if (!SessionRegistry::rotateForRecovery($request)) {
         throw new LogicException(
             'Invoice recovery session could not be regenerated.'
         );

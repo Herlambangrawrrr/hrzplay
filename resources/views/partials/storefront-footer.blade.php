@@ -287,9 +287,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
                         <circle cx="12" cy="10" r="2.4"/>
-                    </svg>
-                    Lihat di Google Maps
-                </a>
+                    </svg>{{ request()->cookie('hrz_locale') === 'en' ? 'View on Google Maps' : 'Lihat di Google Maps' }}</a>
 
             </div>
 
@@ -311,18 +309,18 @@
             <section class="hfp-column hfp-help" aria-labelledby="hfpHelp">
                 <h2 id="hfpHelp">Pusat Bantuan</h2>
                 <ul>
-                    <li><a href="{{ $hfHome }}#cara-topup">Cara top up</a></li>
-                    <li><a href="{{ $hfHome }}#faq">Pertanyaan umum</a></li>
+                    <li><a href="{{ $hfHome }}#cara-topup">{{ request()->cookie('hrz_locale') === 'en' ? 'How to top up' : 'Cara top up' }}</a></li>
+                    <li><a href="{{ $hfHome }}#faq">{{ request()->cookie('hrz_locale') === 'en' ? 'FAQ' : 'Pertanyaan umum' }}</a></li>
                     <li>
                         <details>
-                            <summary>Cara cek pesanan</summary>
-                            <p>Buka kembali tautan detail yang muncul setelah kamu membuat pesanan. Kode dan status pesanan ada di halaman tersebut.</p>
+                            <summary>{{ request()->cookie('hrz_locale') === 'en' ? 'Order tracking' : 'Cara cek pesanan' }}</summary>
+                            <p>{{ request()->cookie('hrz_locale') === 'en' ? 'Reopen the details link shown after placing your order. It contains your order code and status.' : 'Buka kembali tautan detail yang muncul setelah kamu membuat pesanan. Kode dan status pesanan ada di halaman tersebut.' }}</p>
                         </details>
                     </li>
                     <li>
                         <details>
-                            <summary>Keamanan akun</summary>
-                            <p>Cek ID pemain dan server sebelum memesan. Jangan berikan kata sandi atau kode OTP kepada siapa pun.</p>
+                            <summary>{{ request()->cookie('hrz_locale') === 'en' ? 'Account safety' : 'Keamanan akun' }}</summary>
+                            <p>{{ request()->cookie('hrz_locale') === 'en' ? 'Check your player ID and server before ordering. Never share your password or one-time code.' : 'Cek ID pemain dan server sebelum memesan. Jangan berikan kata sandi atau kode OTP kepada siapa pun.' }}</p>
                         </details>
                     </li>
                 </ul>
@@ -364,7 +362,7 @@
     <div class="hfp-base">
         <div class="hfp-wrap hfp-legal">
             <p>© {{ date('Y') }} HRZPLAY. Hak cipta dilindungi.</p>
-            <a href="#top">Kembali ke atas</a>
+            <a href="#top">{{ request()->cookie('hrz_locale') === 'en' ? 'Back to top' : 'Kembali ke atas' }}</a>
         </div>
     </div>
 </footer>

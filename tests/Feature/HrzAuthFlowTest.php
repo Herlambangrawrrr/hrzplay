@@ -28,6 +28,9 @@ class HrzAuthFlowTest extends TestCase
             $this->markTestSkipped('Aktifkan pdo_sqlite untuk pengujian terisolasi.');
         }
 
+        // Keep the same browser session across OAuth callback, login page and local confirmation.
+        $this->withCookie(config('session.cookie'), \Illuminate\Support\Str::random(40));
+
         // Buat tabel hanya di database memori khusus tes ini.
         config([
             'database.default' => 'hrz_auth_test',
@@ -37,7 +40,8 @@ class HrzAuthFlowTest extends TestCase
             'auth.passwords.users.driver' => 'database', 'auth.passwords.users.connection' => 'hrz_auth_test',
             'auth.passwords.users.table' => 'password_reset_tokens', 'auth.defaults.passwords' => 'users',
         ]);
-        $this->migrateSelected(['create_users_table', 'add_role_to_users_table', 'add_google_id_to_users_table']);
+        $this->migrateSelected(['create_users_table', 'add_role_to_users_table', 'add_google_id_to_users_table',
+            'create_profile_email_changes_table', 'create_account_security_tables']);
     }
 
     private function user(string $role = 'customer', ?string $google = null): User
@@ -144,6 +148,7 @@ class HrzAuthFlowTest extends TestCase
         $this->google();
         $this->get(route('google.callback'))->assertRedirect(route('account.index'));
         $this->assertSame('123', User::sole()->google_id);
+        $this->assertFalse(User::sole()->local_password_set);
         $this->assertNotNull(User::sole()->email_verified_at);
         $this->assertAuthenticatedAs(User::sole());
     }
@@ -189,6 +194,36 @@ class HrzAuthFlowTest extends TestCase
             ->assertRedirect(route('admin.dashboard'))->assertSessionMissing('hrz.google_link');
         $this->assertSame('123', $user->fresh()->google_id);
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_customer_login_link_invalidates_old_proofs_and_records_once(): void
+    {
+        $user = $this->user();
+        $token = Password::broker()->createToken($user);
+        $this->google();
+        $this->get(route('google.callback'))->assertSessionHas('hrz.google_link');
+        $this->post(route('login.store'), $this->credentials() + [
+            'link_google' => 1, 'link_ref' => session('hrz.google_link.ref'),
+        ])->assertRedirect(route('account.index'))->assertSessionHas('status');
+        $this->assertAuthenticatedAs($user);
+        $this->assertSame('123', $user->fresh()->google_id);
+        $this->assertTrue($user->fresh()->local_password_set);
+        $this->assertNotSame('before-reset', $user->fresh()->remember_token);
+        $this->assertFalse(Password::broker()->tokenExists($user, $token));
+        $this->assertSame(1, DB::table('account_security_events')->where('kind', 'google_linked')->count());
+    }
+
+    public function test_pending_login_link_fails_when_identity_has_changed(): void
+    {
+        $user = $this->user();
+        $this->google();
+        $this->get(route('google.callback'))->assertSessionHas('hrz.google_link');
+        $user->forceFill(['remember_token' => 'new-state'])->save();
+        $this->post(route('login.store'), $this->credentials() + [
+            'link_google' => 1, 'link_ref' => session('hrz.google_link.ref'),
+        ])->assertSessionHas('error')->assertSessionMissing('hrz.google_link');
+        $this->assertNull($user->fresh()->google_id);
+        $this->assertGuest();
     }
 
     public function test_no_link_without_opt_in(): void
