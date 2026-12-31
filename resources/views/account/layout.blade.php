@@ -1,15 +1,11 @@
 @extends('layouts.storefront')
 
 {{-- HRZPLAY — Shared Account Layout --}}
-@php
-    $haAssetVersion = '3.6.0';
-@endphp
-
-@push('styles')
+@prepend('styles')
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet"
-        href="{{ asset('assets/account/account.css') }}?v={{ $haAssetVersion }}">
-@endpush
+        href="{{ asset('assets/account/account.css') }}?v=3.7.3-rc1">
+@endprepend
 
 @section('content')
     <main id="hrzAccount"
@@ -89,7 +85,7 @@
 
 @push('scripts')
     <script
-        src="{{ asset('assets/account/account.js') }}?v={{ $haAssetVersion }}"
+        src="{{ asset('assets/account/account.js') }}?v=3.6.0"
         defer>
     </script>
 @endpush

@@ -18,7 +18,7 @@
                     <button class="ha-primary" type="submit" data-ha-en="Confirm connection">{{ __('account.confirm_connection') }}</button>
                 @else
                     <p data-ha-en="After disconnection, sign in with your email and password. Confirm within five minutes.">{{ __('account.after_disconnection_sign_in_with_your_email_and_password_confirm_within_five_minutes') }}</p>
-                    <button class="ha-primary ha-secondary" type="submit" data-ha-en="Disconnect Google">{{ __('account.disconnect_google') }}</button>
+                    <button class="ha-primary ha-secondary ha-danger" type="submit" data-ha-en="Disconnect Google">{{ __('account.disconnect_google') }}</button>
                 @endif
             </form>
         @else

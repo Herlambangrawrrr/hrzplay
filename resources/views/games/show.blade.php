@@ -75,14 +75,14 @@
 
 
 <style>
-.od{--ink:#f1f5f8;--mute:#a7b5c3;--rule:#2b3742;--blue:#52d9e8;--base:#131b24;box-sizing:border-box;min-width:0;width:100%;max-width:1170px;margin:auto;padding:0 clamp(16px,3vw,36px) 64px;color:var(--ink);color-scheme:dark;font:500 14px/1.5 'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.od{--ink:var(--off-white);--mute:var(--steel-grey);--rule:var(--border-strong);--blue:var(--ice-blue);--base:var(--surface);box-sizing:border-box;min-width:0;width:100%;max-width:1170px;margin:auto;padding:0 clamp(16px,3vw,36px) 64px;color:var(--ink);color-scheme:dark;font:500 var(--type-body)/1.5 var(--font-sans);font-variant-numeric:tabular-nums}
 .od *{box-sizing:border-box;min-width:0}
 .od [hidden],.od p:empty,.od dialog:not([open]){display:none!important}
 .od :is(p,h1,h2,dl,dd,form){margin:0}
 .od p,.od dt,.od #odCount,.od-crumb{font-size:13px;color:var(--mute)}
 .od :is(button,input,select){font:inherit;color:inherit;background:none;border:none;padding:0}
 .od :is(button,a,select){cursor:pointer;text-decoration:none}
-.od :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.od :focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 .od-crumb,.od-head,.od h2,.od-status,.od-tabs,.od-filter,.od-fields,.od-total,.od dl div,.od-profile,.od-confirm,.od-key,.od-title{display:flex;align-items:center;gap:12px}
 .od-crumb{padding:25px 0;flex-wrap:wrap}
 .od-crumb a{color:inherit}
@@ -93,7 +93,7 @@
 .od-art{width:100%;height:auto;aspect-ratio:2.18;object-fit:cover;object-position:60% 35%;border-radius:12px;display:block}
 .od-title{margin:18px 0 10px}
 .od-title img,.od-profile img{border-radius:10px;object-fit:cover}
-.od h1,.od h2{font:800 21px/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:-.035em}
+.od h1,.od h2{font:var(--weight-heading) 1.25rem/1.3 var(--font-sans);letter-spacing:-.035em}
 .od h1{font-size:26px}
 .od-banner p{line-height:1.65}
 .od-head,.od-total,.od dl div{justify-content:space-between}
@@ -104,14 +104,15 @@
 .od-fields{gap:16px}
 .od label{display:grid;gap:7px;font-size:13px;font-weight:700;flex:1}
 .od-fields label:first-child{flex:1.8}
-.od :is(input,select){display:block;width:100%;background:var(--base);border:1px solid #344351;border-radius:8px;padding:12px 14px;font-size:15px;font-weight:500}
-.od input::placeholder{color:#91a2b2}
-.od input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 2px #52d9e81f}
+.od :is(input,select){display:block;width:100%;background:var(--base);border:1px solid var(--border-control);border-radius:var(--radius-control);min-height:var(--field-height);padding:10px 14px;font-size:var(--type-control);font-weight:500}
+.od input::placeholder{color:var(--mute)}
+.od input:focus{border-color:var(--blue)}
 .od-status,.od label+p,.od #odEmpty,.od #odNeeded,.od #odTerms{margin-top:10px}
 .od-status{flex-wrap:wrap;gap:6px 12px;overflow-wrap:anywhere}
 .od-status p[data-kind=ok],.od-key b,.od-profile b{color:var(--blue)}
 .od-status p[data-kind=error],.od-error p{color:#ffaf9e}
 .od-tabs{gap:22px;overflow:auto;margin-bottom:14px}
+.od-tabs button:focus-visible{outline-offset:-3px}
 .od-tabs button{white-space:nowrap;padding:3px 0 6px;color:var(--mute);font-weight:700;border-bottom:2px solid transparent}
 .od-tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--ink)}
 .od-filter{margin-bottom:14px}
@@ -120,11 +121,11 @@
 .od #odTerms,.od-key em,.od-profile em{color:#ffd584;font-style:normal}
 .od #odTerms{margin-bottom:12px}
 .od #odPacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.od .od-pack{display:grid;grid-template-columns:30px 1fr;column-gap:11px;align-items:center;padding:15px 12px;background:var(--base);border:1px solid var(--rule);border-radius:9px;text-align:left;overflow-wrap:anywhere;font-weight:700;position:relative}
+.od .od-pack{display:grid;grid-template-columns:30px 1fr;column-gap:11px;align-items:center;padding:15px 12px;background:var(--base);border:1px solid var(--rule);border-radius:var(--radius-control);text-align:left;overflow-wrap:anywhere;font-weight:700;position:relative}
 .od-pack svg{grid-column:1;grid-row:1/3;width:100%;height:32px}
 .od-pack :is(span,small){grid-column:2}
 .od-pack small{color:#b4c3ce;font-size:13px;font-weight:500}
-.od .od-pack:hover{border-color:#708594}
+.od .od-pack:enabled:hover{border-color:var(--border-control)}
 .od .od-pack[aria-pressed=true]{background:#0d303b;border-color:var(--blue)}
 .od-pack[aria-pressed=true] small{color:var(--blue)}
 .od-pack[aria-pressed=true] i{position:absolute;right:6px;top:6px;border-radius:100%;background:var(--blue);width:6px;height:6px}
@@ -136,20 +137,20 @@
 .od dt{flex:none}
 .od #odChosen{color:var(--blue)}
 .od-total strong{font-size:23px;letter-spacing:-.035em}
-.od .od-primary,.od #odChange{width:100%;font-weight:800;padding:13px 10px;border-radius:8px;margin-top:15px;background:var(--blue);color:#05232a}
-.od .od-primary:hover{background:#90f0fb}
+.od .od-primary,.od #odChange{width:100%;font-weight:var(--weight-action);min-height:var(--field-height);padding:12px 10px;border-radius:var(--radius-control);margin-top:15px;background:var(--blue);color:var(--text-on-accent)}
+.od .od-primary:enabled:hover{background:var(--ice-blue-hover)}
 .od .od-primary:disabled{background:#30414e;color:#b1c3ce;cursor:not-allowed}
 .od #odNeeded,.od .od-small{text-align:center;font-size:12px}
 .od .od-small{margin-top:9px}
-.od dialog{width:min(450px,92vw);background:#151e28;color:var(--ink);border:1px solid #364552;margin:auto;padding:24px;max-height:88dvh;border-radius:15px;overflow:auto}
-.od dialog::backdrop{background:#050a10cc;backdrop-filter:blur(5px)}
-.od dialog .od-head button{font-size:24px;color:var(--mute);width:34px}
+.od dialog{width:min(450px,92vw);background:var(--base);color:var(--ink);border:1px solid var(--rule);margin:auto;padding:var(--dialog-pad);max-height:90dvh;border-radius:var(--radius-md);overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain;box-shadow:var(--shadow-card)}
+.od dialog::backdrop{background:var(--dialog-backdrop, #05090ec2)}
+.od dialog .od-head button{font-size:24px;color:var(--mute);flex:none;width:var(--control-min);min-height:var(--control-min)}
 .od #odVerify h2{font-size:18px}
 .od-identity{display:flex;align-items:center;gap:14px;padding:18px 0;border-block:1px solid var(--rule);margin-bottom:16px}
 .od-identity img{width:54px;height:54px;border-radius:12px;object-fit:cover}
 .od #odFound{font-size:24px;line-height:1.3;display:block;overflow-wrap:anywhere;letter-spacing:-.025em}
 .od #odFoundId{margin-top:4px}
-.od #odChange{background:#273643;color:var(--ink);flex:2}
+.od #odChange{background:var(--surface-light);color:var(--ink);flex:2}
 .od-confirm .od-primary{flex:3}
 .od-example,.od-error{background:#0d141d;padding:16px;border-radius:8px;margin-bottom:14px}
 .od-profile img{width:50px;height:50px}
@@ -170,11 +171,10 @@
 .od-summary{position:static;margin-top:24px}
 .od-crumb{padding:16px 0;gap:8px;font-size:12px}
 .od .od-fields{gap:10px}
-.od input,.od .od-filter input{font-size:16px;padding:10px}
-.od input::placeholder{font-size:12px}
+.od .od-filter :is(input,select){font-size:var(--type-control);padding:10px}
+.od input::placeholder{font-size:var(--type-small)}
 .od .od-pack{grid-template-columns:22px 1fr;column-gap:8px;font-size:13px;padding:12px 8px}
 .od .od-pack small{font-size:12px}
-.od dialog{padding:18px}
 }
 @media(max-width:370px){.od-fields{display:grid}.od .od-pack{grid-template-columns:1fr}.od-pack svg{display:none}.od-pack :is(span,small){grid-column:1}}
 .od .od-notice{font-size:12px;margin-top:9px}.od .od-notice+.od-status{margin-top:3px}

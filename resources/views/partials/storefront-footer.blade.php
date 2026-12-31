@@ -35,11 +35,10 @@
 <style>
 /* Terpisah dari aturan .hrz-footer lama. */
 .hfp {
-    --hf-bg: #0b121c;
-    --hf-ink: var(--off-white, #e8edf2);
-    --hf-ice: var(--ice-blue, #35b9d6);
-    --hf-secondary: #b0bfce;
-    --hf-line: rgba(167, 187, 204, .16);
+    --hf-ink: var(--off-white);
+    --hf-ice: var(--ice-blue);
+    --hf-secondary: var(--steel-grey);
+    --hf-line: var(--border-strong);
     flex: none;
     width: 100%;
     min-width: 0;
@@ -52,7 +51,7 @@
         #090e15 100%
     );
     color: var(--hf-ink);
-    font: 500 14px/1.6 var(--font-sans, 'Plus Jakarta Sans', Arial, sans-serif);
+    font: 500 var(--type-body)/1.6 var(--font-sans);
     -webkit-font-smoothing: antialiased;
 }
 .hfp *, .hfp *::after { box-sizing: border-box; }
@@ -63,9 +62,9 @@
     overflow-wrap: anywhere;
     text-underline-offset: 4px;
 }
-.hfp :is(a,summary):focus-visible { outline: 2px solid var(--hf-ice); outline-offset: 3px; border-radius: 3px; }
+.hfp :is(a,summary):focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
 .hfp .hfp-wrap {
-    width: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+    width: var(--hrz-content);
     margin-inline: auto;
 }
 .hfp .hfp-grid {

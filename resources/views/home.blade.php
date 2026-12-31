@@ -55,16 +55,16 @@
 <style>
 /* Identitas lokal. Seluruh aturan terbatas pada halaman beranda. */
 #homepage.hp {
-    --hp-ink: var(--off-white, #e8edf2);
-    --hp-brand: var(--ice-blue, #35b9d6);
-    --hp-muted: #a7b7c5;
-    --hp-line: rgba(162, 186, 206, .18);
-    --hp-gap: clamp(12px, 1.5vw, 20px);
-    width: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+    --hp-ink: var(--off-white);
+    --hp-brand: var(--ice-blue);
+    --hp-muted: var(--steel-grey);
+    --hp-line: var(--border-strong);
+    --hp-gap: var(--hrz-grid-gap);
+    width: var(--hrz-content);
     min-width: 0;
-    margin: clamp(18px, 2vw, 30px) auto 64px;
+    margin: var(--hrz-page-top) auto 64px;
     color: var(--hp-ink);
-    font: 500 14px/1.55 var(--font-sans, Arial, sans-serif);
+    font: var(--font-body);
 }
 .hp *, .hp *::before, .hp *::after { box-sizing: border-box; }
 .hp [hidden] { display: none !important; }
@@ -73,7 +73,7 @@
 .hp :is(button,input,select) { font: inherit; color: inherit; margin: 0; padding: 0; border: 0; background: none; }
 .hp :is(button,select,summary) { cursor: pointer; }
 .hp a { text-decoration: none; color: inherit; }
-.hp :focus-visible { outline: 3px solid var(--hp-brand); outline-offset: 3px; }
+.hp :focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 .hp svg { display: block; width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .hp h2 { font-size: clamp(24px, 2.35vw, 32px); letter-spacing: -.045em; font-weight: 800; line-height: 1.2; }
 .hp h3 { font-size: 17px; font-weight: 750; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -125,7 +125,7 @@
 /* Temukan game */
 .hp #game { margin-top: clamp(24px, 3vw, 40px); }
 .hp .hp-search { display: flex; align-items: center; min-width: 0; width: min(36%, 380px); margin-left: auto; border-radius: 10px; border: 1px solid var(--hp-line); background: #0b121bab; color: var(--hp-muted); }
-.hp .hp-search:focus-within { border-color: var(--hp-brand); }
+.hp .hp-search:focus-within { border-color: var(--hp-brand); outline: var(--focus-ring); outline-offset: 2px; }
 .hp .hp-search button { display: grid; place-items: center; width: 46px; height: 44px; flex: none; }
 .hp .hp-search input { width: 100%; min-width: 0; outline: none; color: var(--hp-ink); height: 44px; }
 .hp .hp-search input::placeholder { color: var(--hp-muted); }
@@ -152,7 +152,7 @@
     height: 100%;
     border-radius: 14px;
     overflow: hidden;
-    background: var(--surface, #1d242c);
+    background: var(--surface);
     border: 1px solid var(--hp-line);
     transition: border-color 220ms ease;
 }
@@ -163,12 +163,11 @@
 .hp .hp-caption { padding: 15px 16px 16px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 5px 6px; }
 .hp .hp-caption h3 { grid-column: 1 / -1; }
 .hp small, .hp time, .hp .hp-state { color: var(--hp-muted); font-size: 12px; line-height: 1.4; }
-.hp .hp-state { display: inline-flex; gap: 6px; align-items: center; }
+.hp .hp-state { grid-area: 1/2; display: inline-flex; gap: 6px; align-items: center; }
 .hp .hp-state::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; flex: none; }
 .hp [data-ready="1"] .hp-state { color: #8fe1c2; }
 .hp [data-ready="0"] .hp-art img { filter: saturate(.55) brightness(.8); }
 .hp .hp-caption small { grid-row: 1; }
-.hp .hp-state { grid-area: 1/2; }
 .hp .hp-save { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #06121dcc; color: white; }
 .hp .hp-save[aria-pressed=true] svg { fill: var(--hp-brand); stroke: var(--hp-brand); }
 .hp .hp-empty { padding: 36px 12px; text-align: center; }
@@ -467,7 +466,7 @@
 .hp .hp-questions { display: grid; gap: 6px; }
 .hp .hp-questions details {
     border: 1px solid var(--hp-line); border-radius: 13px;
-    background: var(--surface, #1d242c);
+    background: var(--surface);
 }
 .hp .hp-questions summary {
     display: flex; align-items: center; gap: 12px; min-height: 46px;

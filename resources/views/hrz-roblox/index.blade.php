@@ -19,12 +19,12 @@
         flex-wrap: wrap;
         gap: 12px;
         padding: 25px 0;
-        color: #a7b5c3;
-        font: 500 13px/1.5 'DM Sans', HrzJakarta, system-ui, sans-serif;
+        color: var(--steel-grey);
+        font: 500 var(--type-small)/1.5 var(--font-sans);
     }
     #hrzRx .od-crumb a { color: inherit; }
-    #hrzRx .od-crumb a:is(:hover, :focus-visible) { color: #52d9e8; }
-    #hrzRx .od-crumb [aria-current] { color: white; }
+    #hrzRx .od-crumb a:is(:hover, :focus-visible) { color: var(--ice-blue); }
+    #hrzRx .od-crumb [aria-current] { color: var(--off-white); }
     @media (max-width: 830px) {
         #hrzRx .od-crumb { padding: 16px 0; gap: 8px; font-size: 12px; }
     }

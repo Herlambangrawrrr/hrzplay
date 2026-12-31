@@ -1,23 +1,23 @@
 /* HRZPLAY · Customer Account Center
    Semua aturan dibatasi pada isi halaman akun. Font dan palet berasal dari storefront. */
 #hrzAccount {
-    --ha-ink: var(--off-white, #e8edf2);
-    --ha-muted: #adbdcc;
-    --ha-line: rgb(161 188 213 / 18%);
-    --ha-accent: var(--ice-blue, #35b9d6);
-    --ha-paper: var(--surface, #1d242c);
-    --ha-ok: #89dfbd;
-    --ha-wait: #f2c686;
-    --ha-alert: #ffa799;
-    --ha-radius: 10px;
+    --ha-ink: var(--off-white);
+    --ha-muted: var(--steel-grey);
+    --ha-line: var(--border-strong);
+    --ha-accent: var(--ice-blue);
+    --ha-paper: var(--surface);
+    --ha-ok: var(--success);
+    --ha-wait: var(--warning);
+    --ha-alert: var(--danger);
+    --ha-radius: var(--radius-control);
     --ha-gap: clamp(24px, 3vw, 40px);
 
     container: hrz-account / inline-size;
-    width: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+    width: var(--hrz-content);
     margin: 0 auto;
     padding-block: clamp(14px, 2vw, 24px) clamp(48px, 7vw, 96px);
     color: var(--ha-ink);
-    font: 500 14px/1.55 var(--font-sans, 'Plus Jakarta Sans', Arial, sans-serif);
+    font: var(--font-body);
     overflow-wrap: anywhere;
     color-scheme: dark;
 }
@@ -33,14 +33,14 @@
     color: inherit;
     line-height: 1.3;
     font-family: inherit;
-    font-weight: 750;
+    font-weight: var(--weight-heading);
     text-transform: none;
 }
 #hrzAccount h1 { font-size: 1.6rem; font-size: clamp(1.5rem, 3cqi, 2.125rem); letter-spacing: -.045em; }
 #hrzAccount h2 { font-size: 1.125rem; font-size: clamp(1.06rem, 1.8cqi, 1.25rem); letter-spacing: -.032em; }
 #hrzAccount h3 { font-size: 1rem; letter-spacing: -.02em; }
 #hrzAccount ul { list-style: none; }
-#hrzAccount :is(a, button) {
+#hrzAccount :where(a, button) {
     padding: 0;
     border: 0;
     background: none;
@@ -52,9 +52,8 @@
 #hrzAccount :is(a[href], button:enabled, summary) { cursor: pointer; }
 #hrzAccount :is(a, button, summary, [tabindex]) { scroll-margin-block: 96px; }
 #hrzAccount :focus-visible {
-    outline: 2px solid var(--ha-accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
 }
 
 /* Navigasi, profil dan tindakan bersama */
@@ -63,30 +62,57 @@
     align-items: center;
     gap: 12px;
 }
-#hrzAccount .ha-bar { justify-content: space-between; color: var(--ha-muted); font-size: .8125rem; font-weight: 600; }
+#hrzAccount .ha-bar { justify-content: space-between; color: var(--ha-muted); font-size: var(--type-small); font-weight: 600; }
 #hrzAccount .ha-bar nav { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
 #hrzAccount .ha-bar [aria-current] { color: var(--ha-ink); }
 #hrzAccount .ha-bar form { flex: none; }
-#hrzAccount :is(.ha-bar a, .ha-bar button, .ha-link, .ha-primary) {
+#hrzAccount :is(.ha-bar a, .ha-bar button, .ha-link) {
     display: inline-flex;
-    min-height: 44px;
+    min-height: var(--control-min);
     align-items: center;
     justify-content: center;
 }
-#hrzAccount .ha-link { color: var(--ha-accent); font-size: .875rem; font-weight: 700; }
-#hrzAccount .ha-primary {
-    padding: 10px 19px;
-    background: var(--ha-accent);
+#hrzAccount .ha-link { color: var(--ha-accent); font-size: var(--type-body); font-weight: 700; }
+#hrzAccount :is(.ha-primary, .ha-empty-action, .ha-saved-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-min);
+    max-width: 100%;
+    padding: 10px var(--space-4);
     border-radius: var(--ha-radius);
-    color: var(--text-on-accent, #10232a);
-    font-size: .875rem;
-    font-weight: 800;
+    font-size: var(--type-body);
+    font-weight: var(--weight-action);
+    text-align: center;
+    color: var(--ha-accent);
+}
+#hrzAccount :is(.ha-primary, .ha-empty-primary) {
+    background: var(--ha-accent);
+    color: var(--text-on-accent);
 }
 #hrzAccount .ha-primary.ha-secondary {
     color: var(--ha-ink);
     background: transparent;
-    border: 1px solid rgb(161 188 213 / 35%);
+    border: 1px solid var(--border-control);
 }
+#hrzAccount :is(.ha-settings, .ha-saved) :where(input:not([type=checkbox],[type=hidden]), select) {
+    width: 100%;
+    max-width: 100%;
+    min-height: var(--field-height);
+    padding: 9px var(--space-3);
+    border: 1px solid var(--border-control);
+    border-radius: var(--ha-radius);
+    background: var(--ha-paper);
+    color: var(--ha-ink);
+    font: inherit;
+    font-size: var(--type-control);
+    scroll-margin-block: 100px;
+}
+#hrzAccount :is(.ha-settings, .ha-saved) input::placeholder { color: var(--ha-muted); opacity: 1; }
+#hrzAccount :is(.ha-settings, .ha-saved) input[aria-invalid="true"] { border-color: var(--ha-alert); }
+#hrzAccount button:disabled { opacity: .58; cursor: not-allowed; }
+#hrzAccount [aria-busy="true"] button:disabled { cursor: wait; opacity: .75; }
+#hrzAccount :is(.ha-primary, .ha-empty-action, .ha-saved-button):where(:not(:disabled)):active { box-shadow: inset 0 0 0 2px currentColor; }
 #hrzAccount .ha-sr,
 #hrzAccount .ha-copy-help:empty,
 #hrzAccount .ha-copy[data-copied] + .ha-copy-help {
@@ -119,7 +145,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px clamp(16px, 2cqi, 24px);
-    padding-block: 18px clamp(24px, 3cqi, 36px);
+    padding-bottom: var(--space-6);
     border-bottom: 1px solid var(--ha-line);
 }
 #hrzAccount .ha-initials {
@@ -129,9 +155,9 @@
     width: 68px;
     width: clamp(60px, 7cqi, 78px);
     aspect-ratio: 1;
-    background: #15313b;
-    color: #8ae7f3;
-    border-radius: 18px;
+    background: var(--accent-subtle);
+    color: var(--ice-blue-bright);
+    border-radius: var(--radius-md);
     font-weight: 800;
     font-size: 1.4rem;
     letter-spacing: -.055em;
@@ -145,17 +171,17 @@
     height: 5px;
     transform: skewX(-32deg);
     background: var(--ha-accent);
-    box-shadow: -7px 0 0 -1px #15313b, -12px 0 0 -1px var(--ha-accent);
+    box-shadow: -7px 0 0 -1px var(--graphite), -12px 0 0 -1px var(--ha-accent);
 }
 #hrzAccount .ha-identity { overflow-wrap: anywhere; }
 #hrzAccount .ha-contact { margin-top: 2px; gap: 0 15px; flex-wrap: wrap; }
-#hrzAccount .ha-email { color: var(--ha-muted); gap: 0; font-size: .875rem; max-width: 100%; }
+#hrzAccount .ha-email { color: var(--ha-muted); gap: 0; font-size: var(--type-body); max-width: 100%; }
 #hrzAccount [data-ha-reveal] { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
 #hrzAccount [data-ha-reveal][aria-pressed="false"] .ha-slash { display: none; }
-#hrzAccount .ha-verified { color: var(--ha-muted); font-size: .8rem; gap: 5px; }
+#hrzAccount .ha-verified { color: var(--ha-muted); font-size: var(--type-small); gap: 5px; }
 #hrzAccount .ha-verified svg { color: var(--ha-accent); }
 #hrzAccount .ha-profile-side { flex-wrap: wrap; justify-content: end; gap: 10px 22px; }
-#hrzAccount .ha-profile-side time { color: var(--ha-muted); font-size: .81rem; }
+#hrzAccount .ha-profile-side time { color: var(--ha-muted); font-size: var(--type-small); }
 #hrzAccount .ha-profile-side:empty { display: none; }
 
 /* Konten dibagi mengikuti ruang di samping sidebar toko. */
@@ -175,7 +201,7 @@
 #hrzAccount .ha-welcome, #hrzAccount .ha-guest {
     position: relative;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: var(--radius-md);
     background: var(--ha-paper);
 }
 #hrzAccount .ha-welcome { padding: 26px; padding: clamp(24px, 5.4cqi, 48px); }
@@ -187,7 +213,7 @@
 }
 #hrzAccount :is(.ha-welcome, .ha-guest) p {
     color: var(--ha-muted);
-    font-size: .875rem;
+    font-size: var(--type-body);
     line-height: 1.65;
     margin-top: 9px;
     max-width: 38ch;
@@ -217,7 +243,7 @@
     aspect-ratio: 1;
     object-fit: cover;
     object-position: 50% 30%;
-    border-radius: 11px;
+    border-radius: var(--radius-control);
     background: var(--ha-paper);
     color: var(--ha-accent);
     font-size: 1.1rem;
@@ -225,7 +251,7 @@
 }
 #hrzAccount .ha-purchase .ha-cover { grid-area: cover; }
 #hrzAccount .ha-product { grid-area: product; }
-#hrzAccount .ha-product h3 { font-size: .975rem; line-height: 1.45; font-weight: 750; }
+#hrzAccount .ha-product h3 { font-size: 1rem; line-height: 1.45; font-weight: 750; }
 #hrzAccount .ha-invoice { position: static; }
 #hrzAccount .ha-invoice[href]::after {
     content: '';
@@ -234,14 +260,14 @@
     border-radius: 7px;
 }
 #hrzAccount .ha-invoice:focus-visible { outline: 0; color: var(--ha-accent); }
-#hrzAccount .ha-invoice:focus-visible::after { outline: 2px solid var(--ha-accent); outline-offset: 3px; }
-#hrzAccount .ha-product p, #hrzAccount .ha-player p { color: var(--ha-muted); margin-top: 3px; font-size: .84375rem; }
+#hrzAccount .ha-invoice:focus-visible::after { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+#hrzAccount .ha-product p, #hrzAccount .ha-player p { color: var(--ha-muted); margin-top: 3px; font-size: var(--type-body); }
 #hrzAccount .ha-sandbox { font-size: .75rem; letter-spacing: 0; margin-inline-start: 4px; font-weight: 600; }
 #hrzAccount .ha-amount {
     grid-area: amount;
     text-align: end;
-    font-size: .975rem;
-    font-weight: 750;
+    font-size: 1rem;
+    font-weight: var(--weight-heading);
     letter-spacing: -.02em;
     max-width: 16rem;
 }
@@ -252,7 +278,7 @@
     flex-wrap: wrap;
     justify-content: end;
     gap: 1px 6px;
-    font-size: .8125rem;
+    font-size: var(--type-small);
     font-weight: 600;
     color: var(--ha-muted);
 }
@@ -260,7 +286,7 @@
     flex-wrap: wrap;
     gap: 2px 16px;
     margin: 4px 0 0 60px;
-    font-size: .78125rem;
+    font-size: var(--type-small);
     color: var(--ha-muted);
 }
 #hrzAccount .ha-code {
@@ -280,7 +306,7 @@
 #hrzAccount .ha-copy {
     min-height: 34px;
     min-width: 58px;
-    font-size: .78rem;
+    font-size: var(--type-small);
     font-weight: 700;
     color: var(--ha-accent);
     border-radius: 6px;
@@ -292,7 +318,7 @@
 #hrzAccount .ha-featured {
     padding: 18px 22px 20px;
     border: 1px solid var(--ha-line);
-    border-radius: 16px;
+    border-radius: var(--radius-md);
     background: var(--ha-paper);
 }
 #hrzAccount .ha-featured + section { margin-top: 32px; }
@@ -301,18 +327,18 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: .875rem;
+    font-size: var(--type-body);
     font-weight: 700;
     letter-spacing: 0;
     color: var(--ha-wait);
 }
-#hrzAccount .ha-due > span { font-size: .8rem; color: var(--ha-muted); }
+#hrzAccount .ha-due > span { font-size: var(--type-small); color: var(--ha-muted); }
 #hrzAccount .ha-due time { color: var(--ha-ink); font-weight: 600; }
 #hrzAccount .ha-featured .ha-purchase {
     margin-block: 22px;
     grid-template-areas: "cover product amount";
 }
-#hrzAccount .ha-featured .ha-cover { background: var(--surface-light, #232b37); }
+#hrzAccount .ha-featured .ha-cover { background: var(--surface-light); }
 #hrzAccount .ha-featured .ha-amount { font-size: 1.25rem; letter-spacing: -.035em; }
 #hrzAccount .ha-featured .ha-reference {
     margin: 0;
@@ -321,7 +347,6 @@
     justify-content: space-between;
     gap: 10px;
 }
-#hrzAccount .ha-featured .ha-primary { font-size: .84rem; }
 
 /* Ringkasan yang bisa dibuka dengan keyboard, tanpa JavaScript. */
 #hrzAccount .ha-summary { margin-top: 6px; }
@@ -331,7 +356,7 @@
     justify-content: space-between;
     min-height: 52px;
     gap: 12px;
-    font-size: .84375rem;
+    font-size: var(--type-body);
     font-weight: 650;
     list-style: none;
     color: var(--ha-muted);
@@ -347,8 +372,8 @@
     background: var(--ha-paper);
     border-radius: var(--ha-radius);
 }
-#hrzAccount .ha-ledger h3 { font-size: .875rem; margin-bottom: 12px; }
-#hrzAccount .ha-ledger dl > div { display: flex; justify-content: space-between; gap: 15px; font-size: .8125rem; padding-block: 4px; }
+#hrzAccount .ha-ledger h3 { font-size: var(--type-body); margin-bottom: 12px; }
+#hrzAccount .ha-ledger dl > div { display: flex; justify-content: space-between; gap: 15px; font-size: var(--type-small); padding-block: 4px; }
 #hrzAccount .ha-ledger dt { color: var(--ha-muted); }
 #hrzAccount .ha-ledger dd { font-weight: 700; }
 #hrzAccount .ha-ledger .ha-total { border-top: 1px solid var(--ha-line); margin-top: 8px; padding-top: 10px; }
@@ -357,12 +382,12 @@
 #hrzAccount .ha-player { padding: 15px 0; }
 #hrzAccount .ha-player .ha-cover { width: 42px; }
 #hrzAccount .ha-player strong { font-size: .925rem; font-weight: 700; }
-#hrzAccount .ha-player p { font-size: .8rem; }
+#hrzAccount .ha-player p { font-size: var(--type-small); }
 #hrzAccount .ha-star { margin-left: auto; fill: var(--ha-accent); stroke: none; }
-#hrzAccount .ha-none { margin: 17px 0 0; border-top: 1px solid var(--ha-line); padding-top: 18px; font-size: .875rem; color: var(--ha-muted); }
+#hrzAccount .ha-none { margin: 17px 0 0; border-top: 1px solid var(--ha-line); padding-top: 18px; font-size: var(--type-body); color: var(--ha-muted); }
 #hrzAccount .ha-guest { margin-top: 28px; padding: 22px 22px 14px; }
 #hrzAccount .ha-guest h2 { font-size: 1rem; }
-#hrzAccount .ha-guest p { font-size: .825rem; margin-top: 6px; }
+#hrzAccount .ha-guest p { font-size: var(--type-small); margin-top: 6px; }
 #hrzAccount .ha-guest .ha-link { margin-top: 4px; }
 
 /* Tata letak mengikuti lebar kolom, bukan lebar perangkat. */
@@ -378,13 +403,12 @@
     #hrzAccount .ha-profile-side { grid-column: 1 / -1; justify-content: space-between; }
 }
 @container hrz-account (max-width: 530px) {
-    #hrzAccount .ha-initials { width: 52px; border-radius: 14px; font-size: 1.125rem; align-self: start; }
-    #hrzAccount .ha-identity h1 { font-size: 1.325rem; line-height: 1.35; }
-    #hrzAccount .ha-profile { gap: 12px; padding-block: 12px 20px; }
+    #hrzAccount .ha-initials { width: 52px; font-size: 1.125rem; align-self: start; }
+    #hrzAccount .ha-identity h1 { font-size: 1.375rem; line-height: 1.35; }
+    #hrzAccount .ha-profile { gap: var(--space-3); padding-bottom: var(--space-4); }
     #hrzAccount .ha-contact { display: grid; gap: 0; }
-    #hrzAccount .ha-email { font-size: .8125rem; }
-    #hrzAccount .ha-profile-side time { font-size: .755rem; }
-    #hrzAccount .ha-profile-side .ha-primary { font-size: .8125rem; padding-inline: 14px; }
+    #hrzAccount .ha-email { font-size: var(--type-small); }
+    #hrzAccount .ha-profile-side .ha-primary { font-size: var(--type-small); padding-inline: 14px; }
 }
 @container ha-stream (min-width: 348px) {
     #hrzAccount .ha-welcome.ha-art { padding-right: 35%; }
@@ -418,7 +442,7 @@
     #hrzAccount .ha-purchase .ha-cover { width: 40px; }
     #hrzAccount .ha-amount { max-width: min(9rem, 36cqi); font-size: .925rem; }
     #hrzAccount .ha-product h3 { font-size: .925rem; }
-    #hrzAccount .ha-product p { font-size: .8rem; }
+    #hrzAccount .ha-product p { font-size: var(--type-small); }
     #hrzAccount .ha-state { justify-content: start; }
     #hrzAccount .ha-reference { margin: 5px 0 0; justify-content: space-between; gap: 0 8px; }
     #hrzAccount .ha-featured { padding: 18px 16px; }
@@ -438,19 +462,19 @@
     #hrzAccount .ha-featured .ha-amount { margin-top: 4px; font-size: 1.25rem; }
 }
 @media (pointer: coarse) {
-    #hrzAccount .ha-copy { min-height: 44px; }
+    #hrzAccount .ha-copy { min-height: var(--control-min); }
 }
 @media (hover: hover) and (pointer: fine) {
     #hrzAccount .ha-bar :is(a, button):hover, #hrzAccount summary:hover,
     #hrzAccount .ha-invoice[href]:hover, #hrzAccount [data-ha-reveal]:hover { color: var(--ha-accent); }
     #hrzAccount .ha-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-    #hrzAccount .ha-primary:hover { background: var(--ice-blue-hover, #66eef4); }
-    #hrzAccount .ha-primary.ha-secondary:hover { color: var(--ha-accent); background: var(--ha-paper); }
-    #hrzAccount .ha-copy:hover { background: rgb(60 198 218 / 9%); }
+    #hrzAccount :is(.ha-primary, .ha-empty-primary):where(:not(:disabled)):hover { background: var(--ice-blue-hover); }
+    #hrzAccount .ha-primary.ha-secondary:where(:not(:disabled)):hover { color: var(--ha-accent); background: var(--ha-paper); }
+    #hrzAccount .ha-copy:hover { background: var(--accent-subtle); }
 }
 @media (prefers-reduced-motion: no-preference) {
-    #hrzAccount :is(.ha-invoice, summary, .ha-copy, .ha-bar a, .ha-bar button, .ha-primary, [data-ha-reveal]) {
-        transition: color 140ms ease, background-color 140ms ease;
+    #hrzAccount :is(.ha-invoice, summary, .ha-copy, .ha-bar a, .ha-bar button, .ha-primary, .ha-empty-action, .ha-tx-action, .ha-saved-button, [data-ha-reveal]) {
+        transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease;
     }
 }
 
@@ -464,7 +488,7 @@
     align-items: stretch;
     flex-wrap: wrap;
     gap: 0 clamp(24px, 3cqi, 36px);
-    margin-block: 8px 24px;
+    margin-block: var(--space-2) var(--space-6);
     border-bottom: 1px solid var(--ha-line);
 }
 
@@ -476,12 +500,12 @@
     min-height: 48px;
     padding: 0 2px;
     color: var(--ha-muted);
-    font-size: .875rem;
+    font-size: var(--type-body);
     font-weight: 650;
     line-height: 1.4;
     white-space: nowrap;
     text-decoration: none;
-    transition: color 160ms ease;
+    transition: color var(--motion-fast) ease;
 }
 
 #hrzAccount .ha-account-nav-link::after {
@@ -492,7 +516,7 @@
     height: 2px;
     background: var(--ha-accent);
     opacity: 0;
-    transition: opacity 160ms ease;
+    transition: opacity var(--motion-fast) ease;
 }
 
 #hrzAccount .ha-account-nav-link:hover {
@@ -501,7 +525,7 @@
 
 #hrzAccount .ha-account-nav-link.is-active {
     color: var(--ha-accent);
-    font-weight: 750;
+    font-weight: var(--weight-heading);
 }
 
 #hrzAccount .ha-account-nav-link.is-active::after {
@@ -509,21 +533,18 @@
 }
 
 #hrzAccount .ha-account-nav-link:focus-visible {
-    outline: 2px solid var(--ha-accent);
     outline-offset: -4px;
 }
 
 /* Compact account navigation */
 @container hrz-account (max-width: 560px) {
     #hrzAccount .ha-account-nav {
-        gap: clamp(8px, 3cqi, 24px);
-        margin-block: 4px 18px;
-        row-gap: 0;
+        gap: 0 clamp(8px, 3cqi, 24px);
+        margin-block: var(--space-1) var(--space-4);
     }
 
     #hrzAccount .ha-account-nav-link {
-        min-height: 48px;
-        font-size: .8125rem;
+        font-size: var(--type-small);
         flex-shrink: 0;
     }
 }

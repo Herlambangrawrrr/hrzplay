@@ -27,12 +27,12 @@
 <style>
 /* Navigasi HRZPLAY. Tidak menggunakan kelas drawer lama. */
 .hm {
-    --hm-ink: var(--off-white,#e8edf2);
-    --hm-ice: var(--ice-blue,#35b9d6);
-    --hm-muted: #a7b8c8;
-    --hm-edge: rgba(167,187,204,.16);
-    --hm-bg: #0d151f;
-    font: 500 14px/1.45 var(--font-sans,Arial,sans-serif);
+    --hm-ink: var(--off-white);
+    --hm-ice: var(--ice-blue);
+    --hm-muted: var(--steel-grey);
+    --hm-edge: var(--border-strong);
+    --hm-bg: var(--surface-alt);
+    font: 500 var(--type-body)/1.45 var(--font-sans);
     color: var(--hm-ink);
     background: var(--hm-bg);
     color-scheme: dark;
@@ -43,7 +43,7 @@
 .hm [hidden], #hmFallback[hidden], .hm-panel:not([open]) { display: none !important; }
 .hm :is(button,input,a,p,form) { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; }
 .hm :is(a,button), #hmFallback { -webkit-tap-highlight-color: transparent; cursor: pointer; }
-.hm :focus-visible, #hmFallback:focus-visible { outline: 2px solid var(--hm-ice); outline-offset: -2px; }
+.hm :focus-visible, #hmFallback:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
 .hm svg { width: 21px; height: 21px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .hm-panel[open] {
     display: flex; flex-direction: column; position: fixed;
@@ -52,7 +52,7 @@
     margin: 0; padding: 0; border: 0; border-right: 1px solid var(--hm-edge);
     overflow: hidden; box-shadow: 10px 0 32px #0003;
 }
-.hm-panel::backdrop { background: rgba(2,7,13,.72); backdrop-filter: blur(3px); }
+.hm-panel::backdrop { background: var(--dialog-backdrop, #05090ec2); }
 html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
 .hm .hm-head {
     display: flex; align-items: center; flex: none; gap: 2px;
@@ -68,6 +68,7 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
     flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
     scrollbar-width: thin; scrollbar-color: #364859 transparent;
     overscroll-behavior: contain; display: flex; flex-direction: column;
+    -webkit-overflow-scrolling: touch;
     padding: 18px 16px 0;
 }
 .hm .hm-scroll > * { flex: none; }
@@ -75,7 +76,7 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
     display: flex; align-items: center; border-radius: 10px;
     border: 1px solid var(--hm-edge); background: #080f17; min-height: 46px;
 }
-.hm .hm-search:focus-within, .hm #hmOrder input:focus { border-color: var(--hm-ice); }
+.hm .hm-search:focus-within, .hm #hmOrder input:focus { border-color: var(--hm-ice); outline: var(--focus-ring); outline-offset: 2px; }
 .hm .hm-search input { flex: 1; min-width: 0; outline: 0; height: 42px; }
 .hm input::placeholder { color: var(--hm-muted); opacity: 1; }
 .hm kbd { font: 11px/1.4 Arial,sans-serif; border: 1px solid var(--hm-edge); border-radius: 5px; padding: 2px 6px; margin-inline: 6px 10px; color: var(--hm-muted); }
@@ -124,7 +125,7 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
 @media (min-width: 1200px) {
     .hm #hmPin { display: grid; }
     body.hm-pinned .hm-panel[open] { width: 320px; box-shadow: none; }
-    body.hm-pinned .storefront-main { width: calc(100% - 320px) !important; margin-left: 320px !important; min-width: 0; }
+    body.hm-pinned .storefront-main { width: calc(100% - 320px); margin-left: 320px; }
 }
 @media (max-width: 960px) {
     .hm-panel[open] { width: min(352px,100vw - 20px); }
@@ -138,9 +139,8 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
         border: 1px solid var(--hm-edge); border-radius: 17px; box-shadow: 0 10px 28px #0006;
     }
     .hm-dock :is(a,button) { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 55px; color: var(--hm-muted); font-size: 11px; font-weight: 700; gap: 4px; border-radius: 12px; }
-    .hm-dock [aria-current] { color: var(--hm-ice); background: rgba(53,185,214,.12); }
+    .hm-dock [aria-current] { color: var(--hm-ice); background: var(--accent-subtle); }
     body.hm-locked .hm-dock, body:has(input:focus,textarea:focus,select:focus,dialog[open]) .hm-dock { visibility: hidden; }
-    .storefront-main:has(.hm-panel), body:has(.hm-panel) .storefront-main { padding-bottom: calc(92px + env(safe-area-inset-bottom,0px)); }
 }
 @media (max-width: 360px) {
     .hm .hm-tabs button, .hm .hm-help a { font-size: 12px; }
@@ -213,14 +213,9 @@ html.hm-locked, body.hm-locked { overflow: hidden; overscroll-behavior: none; }
 
 .hm :is(a, button) {
     transition:
-        background-color 180ms ease,
-        color 180ms ease,
-        border-color 180ms ease;
-}
-
-.hm .hm-scroll {
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
+        background-color var(--motion-fast) ease,
+        color var(--motion-fast) ease,
+        border-color var(--motion-fast) ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

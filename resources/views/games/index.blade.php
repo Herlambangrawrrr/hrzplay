@@ -63,16 +63,16 @@
 <style>
 /* Berbagi tipografi, warna, lebar konten, dan radius dengan beranda. */
 #hrzCatalog {
-    --cg-accent: var(--ice-blue, #35b9d6);
-    --cg-line: rgba(162,186,206,.18);
-    --cg-dim: #acbccb;
-    --cg-panel: var(--surface, #1d242c);
-    --cg-gap: clamp(12px,1.5vw,20px);
-    width: min(1200px, 100% - 2 * clamp(16px,4vw,48px));
+    --cg-accent: var(--ice-blue);
+    --cg-line: var(--border-strong);
+    --cg-dim: var(--steel-grey);
+    --cg-panel: var(--surface);
+    --cg-gap: var(--hrz-grid-gap);
+    width: var(--hrz-content);
     min-width: 0;
-    margin: clamp(18px,2vw,30px) auto 64px;
-    color: var(--off-white, #e8edf2);
-    font: 500 14px/1.55 var(--font-sans, Arial, sans-serif);
+    margin: var(--hrz-page-top) auto 64px;
+    color: var(--off-white);
+    font: var(--font-body);
     color-scheme: dark;
 }
 .cg *, .cg *::before, .cg *::after { box-sizing: border-box; }
@@ -81,7 +81,7 @@
 .cg :is(button,input,select) { font: inherit; color: inherit; background: none; border: 0; }
 .cg :is(button,summary,select,label) { cursor: pointer; }
 .cg a { color: inherit; text-decoration: none; }
-.cg :focus-visible { outline: 3px solid var(--cg-accent); outline-offset: 3px; }
+.cg :focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 .cg svg { width: 19px; height: 19px; display: block; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 .cg .cg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cg :is(.cg-kicker,.cg-search,.cg-actions,.cg-switch,.cg-tabs,.cg-filter,.cg-tools,.cg-categories,.cg-options,.cg-options label,.cg-meta,.cg-state) {
@@ -113,7 +113,7 @@
     width: min(45%,440px); height: 54px; background: #f4f7fa; color: #112230;
     border-radius: 10px; box-shadow: 0 6px 20px #0002;
 }
-.cg .cg-search:focus-within { outline: 3px solid var(--cg-accent); outline-offset: 3px; }
+.cg .cg-search:focus-within { outline: var(--focus-ring); outline-offset: 3px; }
 .cg .cg-search button { height: 100%; width: 50px; }
 .cg .cg-search input { width: 100%; min-width: 0; height: 100%; font-size: 15px; outline: none; color-scheme: light; }
 .cg .cg-search input::placeholder { color: #536373; opacity: 1; }
@@ -238,11 +238,10 @@
     .cg .cg-tabs { gap: 5px; border-bottom: 1px solid var(--cg-line); }
     .cg .cg-tabs button { min-height: 52px; font-size: 13px; }
     .cg .cg-grid { margin-top: 14px; }
-    .cg .cg-icon b { letter-spacing: -.08em; }
     .cg .cg-open { min-height: 183px; padding: 12px; }
     .cg .cg-poster { width: 76%; }
     .cg .cg-icon { width: 48px; height: 48px; border-radius: 11px; }
-    .cg .cg-icon b { font-size: 16px; }
+    .cg .cg-icon b { font-size: 16px; letter-spacing: -.08em; }
     .cg .cg-info { padding-top: 32px; }
     .cg .cg-info h2 { font-size: 15px; }
     .cg .cg-type,.cg .cg-state { font-size: 11px; }

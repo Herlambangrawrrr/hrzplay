@@ -25,19 +25,19 @@
 <style>
     /* Berita HRZPLAY. Ukuran kolom mengikuti ruang yang tersisa di samping sidebar. */
     #hrzNewsroom.hn {
-        --hn-ink: var(--off-white, #e8edf2);
-        --hn-title: #f5f8fb;
-        --hn-muted: #afbecd;
-        --hn-surface: var(--surface, #1d242c);
-        --hn-accent: var(--ice-blue, #35b9d6);
-        --hn-tint: #55deed;
-        --hn-line: rgb(153 186 210 / 19%);
+        --hn-ink: var(--off-white);
+        --hn-title: var(--off-white);
+        --hn-muted: var(--steel-grey);
+        --hn-surface: var(--surface);
+        --hn-accent: var(--ice-blue);
+        --hn-tint: var(--ice-blue);
+        --hn-line: var(--border-strong);
         --hn-gap: clamp(16px, 2cqi, 24px);
-        width: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+        width: var(--hrz-content);
         min-width: 0;
-        margin: clamp(18px, 2vw, 30px) auto 64px;
+        margin: var(--hrz-page-top) auto 64px;
         color: var(--hn-ink);
-        font: 500 14px/1.55 var(--font-sans, 'Plus Jakarta Sans', Arial, sans-serif);
+        font: var(--font-body);
         container: hn-page / inline-size;
     }
     .hn *, .hn *::before, .hn *::after { box-sizing: border-box; }
@@ -45,7 +45,7 @@
     .hn :is(h1,h2,h3) { color: var(--hn-title); text-transform: none; overflow-wrap: anywhere; }
     .hn :is(a,button,input) { color: inherit; font: inherit; }
     .hn a { text-decoration: none; }
-    .hn :focus-visible { outline: 2px solid var(--hn-tint); outline-offset: 4px; }
+    .hn :focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
     .hn .hn-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
     .hn svg { display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .hn :is(.hn-edition,.hn-lead,.hn-story,.hn-list,.hn-toolbar) > * { min-width: 0; }
@@ -75,9 +75,8 @@
     }
     .hn :is(.hn-categories,.hn-pages) [aria-current] {
         background: var(--hn-accent);
-        background: color-mix(in srgb, var(--hn-accent) 45%, #35eff7);
         border-color: transparent;
-        color: #071a21;
+        color: var(--text-on-accent);
         font-weight: 800;
     }
     .hn .hn-search {

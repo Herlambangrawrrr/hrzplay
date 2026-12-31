@@ -1,7 +1,7 @@
 @push('styles')
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <link rel="stylesheet" href="{{ asset('assets/invoice/receipt.css') }}?v=3.3.7.9">
+    <link rel="stylesheet" href="{{ asset('assets/invoice/receipt.css') }}?v=3.7.3-rc1">
 @endpush
 @push('scripts')
     <script src="{{ asset('assets/invoice/receipt.js') }}?v=3.3.7.9" defer></script>

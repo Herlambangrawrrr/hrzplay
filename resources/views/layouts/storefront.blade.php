@@ -5,21 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'HRZPLAY — Gaming Store')</title>
     <meta name="description" content="@yield('description', 'HRZPLAY — Gaming & Digital Store. Power Up Your Play.')">
-    <meta name="theme-color" content="#151A20">
+    <meta name="theme-color" content="#0B0E13">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/hrz-tokens.css') }}?v=3.7.3-rc1">
     @vite(['resources/css/storefront.css', 'resources/js/app.js'])
     <style>
 /* HRZPLAY – topbar dan dialog. */
 .ht, .ht-box, #htToast {
-    --ht-accent: var(--ice-blue, #35b9d6);
-    --ht-line: rgba(169,193,211,.18);
-    --ht-mute: #aabac9;
-    --ht-bg: #101923;
+    --ht-accent: var(--ice-blue);
+    --ht-line: var(--border-strong);
+    --ht-mute: var(--steel-grey);
+    --ht-bg: var(--surface);
     color-scheme: dark;
-    color: var(--off-white,#e8edf2);
-    font: 600 14px/1.5 var(--font-sans,'DM Sans',Arial,sans-serif);
+    color: var(--off-white);
+    font: var(--weight-label) var(--type-body)/1.5 var(--font-sans);
     box-sizing: border-box;
 }
 :is(.ht,.ht-box) * { box-sizing: border-box; }
@@ -27,72 +28,72 @@
     margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: none;
 }
 :is(.ht,.ht-box) :is(button,label) { cursor: pointer; }
-:is(.ht,.ht-box) :focus-visible { outline: 2px solid var(--ht-accent); outline-offset: 2px; }
+:is(.ht,.ht-box) :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 :is(.ht,.ht-box) svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round; }
 .ht [hidden], #htToast[hidden], .ht-box:not([open]) { display: none !important; }
 .ht {
     position: sticky; top: 0; z-index: 1000; width: 100%; flex: none;
-    background: #0c131cf7; border-bottom: 1px solid var(--ht-line);
+    background: rgba(var(--graphite-rgb), .97); border-bottom: 1px solid var(--ht-line);
 }
 .ht .ht-inner {
-    width: min(1200px, 100% - 2 * clamp(16px,4vw,48px)); margin-inline: auto;
+    width: var(--hrz-content); margin-inline: auto;
     min-height: 76px; display: flex; align-items: center; gap: clamp(12px,1.55vw,24px);
 }
 :is(.ht,.ht-box) .ht-icon {
     width: 42px; height: 42px; flex: none; display: grid;
-    place-items: center; color: #c4d2df; border-radius: 10px;
+    place-items: center; color: #c4d2df; border-radius: var(--radius-control);
 }
 .ht #storefrontDesktopSidebarToggle { margin-left: -10px; }
 .ht #storefrontDesktopSidebarToggle svg { width: 23px; height: 23px; }
 .ht .ht-logo { width: 78px; height: 46px; flex: none; display: grid; place-items: center; }
 .ht .ht-logo img { width: 100%; height: 42px; object-fit: contain; }
 .ht .ht-lookup { position: relative; min-width: 0; flex: 1; max-width: 500px; margin-inline: clamp(0px,1vw,18px) auto; }
-.ht .ht-field { display: flex; align-items: center; height: 44px; border: 1px solid var(--ht-line); background: #17212d; border-radius: 11px; }
-.ht .ht-field:focus-within { border-color: var(--ht-accent); }
+.ht .ht-field { display: flex; align-items: center; height: var(--field-height); border: 1px solid var(--ht-line); background: var(--surface); border-radius: var(--radius-control); }
+.ht .ht-field:focus-within { border-color: var(--ht-accent); outline: var(--focus-ring); outline-offset: 2px; }
 .ht #htQuery { width: 100%; height: 42px; min-width: 0; font-weight: 500; outline: none; }
 .ht input::placeholder, .ht-box input::placeholder { color: var(--ht-mute); opacity: 1; }
 .ht .ht-field kbd { border: 1px solid #ffffff29; padding: 1px 7px; font: 13px/1.45 monospace; border-radius: 5px; margin: 0 12px; color: var(--ht-mute); }
 .ht #htDismiss, .ht #htFind { display: none; }
 .ht .ht-actions, .ht .ht-action, .ht .ht-account { display: flex; align-items: center; }
 .ht .ht-actions { flex: none; gap: clamp(6px,1vw,16px); }
-.ht .ht-action, .ht .ht-account { min-height: 42px; justify-content: center; white-space: nowrap; gap: 9px; border-radius: 10px; font-weight: 700; font-size: 14px; padding: 0 10px; }
+.ht .ht-action, .ht .ht-account { min-height: var(--control-min); justify-content: center; white-space: nowrap; gap: 9px; border-radius: var(--radius-control); font-weight: 700; font-size: 14px; padding: 0 10px; }
 .ht #htLocale { border: 1px solid var(--ht-line); font-size: 13px; padding: 0 12px; }
 :is(.ht,.ht-box) .ht-flag { display: block; width: 22px; height: 15px; border-radius: 3px; background: linear-gradient(#ed3647 50%,white 50%); box-shadow: 0 0 0 1px #ffffff21; }
-.ht .ht-account, .ht-box .ht-primary { color: #061820; background: var(--ht-accent); font-weight: 800; padding-inline: 18px; }
+.ht .ht-account, .ht-box .ht-primary { color: var(--text-on-accent); background: var(--ht-accent); font-weight: 800; padding-inline: 18px; }
 .ht #htResults {
     position: absolute; top: calc(100% + 10px); left: 0; right: 0; padding: 10px;
-    background: var(--ht-bg); border: 1px solid var(--ht-line); border-radius: 14px;
-    box-shadow: 0 16px 46px #01040975; max-height: min(420px,60dvh); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--ht-bg); border: 1px solid var(--ht-line); border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card); max-height: min(420px,60dvh); overflow-y: auto; overscroll-behavior: contain;
 }
 .ht #htHint { padding: 7px 10px; color: var(--ht-mute); font-size: 13px; }
 .ht #htChoices a { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 7px 10px; border-radius: 9px; }
 .ht #htChoices img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; object-position: 50% 35%; }
 .ht #htChoices small { font-size: 11px; margin-left: auto; font-weight: 500; color: var(--ht-mute); }
 .ht #htChoices [data-ready="1"] small { color: #91debf; }
-.ht .ht-all { display: block; width: 100%; margin-top: 5px; min-height: 46px; color: var(--ht-accent); border-top: 1px solid var(--ht-line); font-weight: 700; }
+.ht .ht-all { display: block; width: 100%; margin-top: 5px; min-height: var(--field-height); color: var(--ht-accent); border-top: 1px solid var(--ht-line); font-weight: 700; }
 .ht-box {
     position: fixed; inset: 0; margin: auto; background: var(--ht-bg); width: min(420px, 100% - 28px);
-    max-width: none; max-height: 90dvh; padding: clamp(18px, 4vw, 28px); border: 1px solid var(--ht-line);
-    border-radius: 18px; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 30px 80px #0006;
+    max-width: none; max-height: 90dvh; padding: var(--dialog-pad); border: 1px solid var(--ht-line);
+    border-radius: var(--radius-md); overflow-y: auto; overscroll-behavior: contain; box-shadow: var(--shadow-card); overflow-wrap: anywhere;
 }
-.ht-box::backdrop { background: rgba(1,7,14,.75); backdrop-filter: blur(3px); }
+.ht-box::backdrop { background: var(--dialog-backdrop, #05090ec2); }
 body:has(.ht-box[open]) { overflow: hidden; }
 .ht-box .ht-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 18px 0; }
-.ht-box h2 { font: 800 22px/1.2 Manrope,Arial,sans-serif; letter-spacing: -.04em; }
+.ht-box h2 { font: var(--weight-heading) 1.25rem/1.3 var(--font-sans); letter-spacing: -.04em; }
 .ht-box .ht-label { display: block; color: #bdcbd8; font-size: 13px; margin: 0 0 8px; }
 .ht-box .ht-region, .ht-box fieldset label { display: flex; gap: 12px; align-items: center; min-height: 48px; }
 .ht-box .ht-region { padding: 0 0 16px; margin-bottom: 20px; border-bottom: 1px solid var(--ht-line); }
 .ht-box .ht-region b { margin-left: auto; color: var(--ht-mute); font-size: 13px; }
 .ht-box fieldset { display: grid; gap: 8px; min-width: 0; }
-.ht-box fieldset label, .ht-box #htCode { padding: 0 14px; border: 1px solid var(--ht-line); border-radius: 10px; }
-.ht-box fieldset label:has(:checked) { background: #35b9d614; border-color: var(--ht-accent); }
+.ht-box fieldset label, .ht-box #htCode { padding: 0 14px; border: 1px solid var(--ht-line); border-radius: var(--radius-control); }
+.ht-box fieldset label:has(:checked) { background: var(--accent-subtle); border-color: var(--ht-accent); }
 .ht-box input[type=radio] { width: 17px; height: 17px; appearance: auto; accent-color: var(--ht-accent); }
-.ht-box #htCode { width: 100%; min-height: 48px; font-size: 16px; }
+.ht-box #htCode { width: 100%; min-height: var(--field-height); font-size: var(--type-control); border-color: var(--border-control); }
 .ht-box .ht-note { font-size: 13px; color: var(--ht-mute); margin: 12px 0 20px; font-weight: 500; }
-.ht-box .ht-primary { width: 100%; min-height: 46px; border-radius: 10px; }
-#htToast { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); z-index: 1240; width: max-content; max-width: 90%; color: #081720; background: #dffaff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 6px 24px #0004; }
+.ht-box .ht-primary { width: 100%; min-height: var(--field-height); border-radius: var(--radius-control); }
+#htToast { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); z-index: 1240; width: max-content; max-width: 90%; color: #081720; background: #dffaff; overflow-wrap: anywhere; border-radius: var(--radius-control); padding: 12px 18px; box-shadow: 0 6px 24px #0004; }
 @media (hover:hover) {
-    .ht .ht-account:hover,.ht-box .ht-primary:hover { background: #86ebf5; }
+    .ht .ht-account:hover,.ht-box .ht-primary:hover { background: var(--ice-blue-hover); }
     :is(.ht,.ht-box) .ht-icon:hover,.ht .ht-action:hover,.ht #htChoices a:hover { background: #ffffff0c; color: var(--ht-accent); }
 }
 @media(max-width:1020px) {
@@ -359,7 +360,7 @@ body:has(.ht-box[open]) { overflow: hidden; }
         try { localStorage.setItem(prefKey, selected); } catch {}
         if (selected !== language && document.cookie.split(';').some(part => part.trim() === 'hrz_locale=' + selected)) { location.reload(); return; }
         // Server-rendered labels cannot switch without a persisted preference.
-        preferences.elements.locale.value = language;
+        event.currentTarget.elements.locale.value = language;
         preferences.close();
         let note = selected === language ? @json(__('shared.language_preference_saved')) : @json(__('shared.language_storage_unavailable'));
         try { localStorage.setItem(prefKey,language); }

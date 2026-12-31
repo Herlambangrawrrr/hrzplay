@@ -7,8 +7,8 @@
     <span data-ha-en="Security">{{ __('account.security') }}</span>
 @endsection
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.5.1">
-    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.6.0">
+    <link rel="stylesheet" href="{{ asset('assets/account/profile.css') }}?v=3.7.3-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/account/security.css') }}?v=3.7.3-rc1">
 @endpush
 
 @section('account.content')

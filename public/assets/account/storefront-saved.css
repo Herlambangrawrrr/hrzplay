@@ -1,11 +1,13 @@
 /* HRZPLAY — shared saved account selector */
-.hrz-saved-picker{display:grid;gap:8px;margin:0 0 16px;min-width:0;font-size:13px}
-.hrz-saved-picker select,.hrz-saved-picker .hrz-picker-trigger{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #35434e;border-radius:8px;background:#151a20;color:#e8edf2;font:inherit;text-align:left;overflow-wrap:anywhere}
-.hrz-saved-picker button{justify-self:start;min-height:44px;padding:8px 12px;border:1px solid #35434e;border-radius:8px;color:#35b9d6;font:inherit;cursor:pointer}
-.hrz-saved-picker button:disabled{opacity:.45;cursor:not-allowed}
-.hrz-saved-picker p{color:#a7b5c3;margin:0;overflow-wrap:anywhere}
+.hrz-saved-picker{display:grid;gap:var(--space-2);margin:0 0 var(--space-4);min-width:0;font:var(--font-body)}
+.hrz-saved-picker[data-hrz-saved] :is(select,.hrz-picker-trigger){width:100%;min-width:0;min-height:var(--control-min);padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface);color:var(--off-white);font:inherit;font-size:var(--type-control);text-align:left;overflow-wrap:anywhere}
+.hrz-saved-picker[data-hrz-saved] button{justify-self:start;min-height:var(--control-min);padding:8px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);color:var(--ice-blue);font:inherit;cursor:pointer}
+.hrz-saved-picker button:enabled:hover{background:var(--accent-subtle)}
+.hrz-saved-picker button[data-hrz-save]:disabled{opacity:.58;cursor:not-allowed}
+.hrz-saved-picker[data-hrz-saved] p{color:var(--steel-grey);margin:0;overflow-wrap:anywhere}
 .hrz-saved-picker p:empty,.hrz-saved-picker [hidden]{display:none!important}
-.hrz-saved-picker .hrz-picker-options{display:grid;gap:2px;padding:4px;border:1px solid #35434e;border-radius:8px;background:#151a20;max-height:220px;overflow:auto;overscroll-behavior:contain}
-.hrz-saved-picker .hrz-picker-options button{width:100%;text-align:left;border:0;color:#e8edf2;overflow-wrap:anywhere}
-.hrz-saved-picker .hrz-picker-options button[aria-pressed=true]{background:#20343e;color:#72d5e8}
-.hrz-saved-picker button:focus-visible{outline:2px solid #35b9d6;outline-offset:2px}
+.hrz-saved-picker .hrz-picker-options{display:grid;gap:2px;padding:4px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface);max-height:220px;overflow:auto;overscroll-behavior:contain}
+.hrz-saved-picker .hrz-picker-options button{width:100%;text-align:left;border:0;color:var(--off-white);overflow-wrap:anywhere}
+.hrz-saved-picker .hrz-picker-options button[aria-pressed=true]{background:var(--accent-subtle);color:var(--ice-blue-bright)}
+.hrz-saved-picker :is(button,select):focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.hrz-saved-picker .hrz-picker-options button:focus-visible{outline-offset:-3px}

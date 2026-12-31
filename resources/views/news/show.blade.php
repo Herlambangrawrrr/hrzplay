@@ -14,18 +14,18 @@
 <style>
     /* Detail berita · mengikuti lebar dan warna halaman daftar berita. */
     #hrzNewsDetail.hnd {
-        --hnd-ink: var(--off-white, #e8edf2);
-        --hnd-title: #f5f8fb;
-        --hnd-muted: #afbecd;
-        --hnd-surface: var(--surface, #1d242c);
-        --hnd-accent: var(--ice-blue, #35b9d6);
-        --hnd-tint: #55deed;
-        --hnd-line: rgb(153 186 210 / 19%);
-        width: min(1200px, 100% - 2 * clamp(16px, 4vw, 48px));
+        --hnd-ink: var(--off-white);
+        --hnd-title: var(--off-white);
+        --hnd-muted: var(--steel-grey);
+        --hnd-surface: var(--surface);
+        --hnd-accent: var(--ice-blue);
+        --hnd-tint: var(--ice-blue);
+        --hnd-line: var(--border-strong);
+        width: var(--hrz-content);
         min-width: 0;
-        margin: clamp(18px, 2vw, 30px) auto 64px;
+        margin: var(--hrz-page-top) auto 64px;
         color: var(--hnd-ink);
-        font: 500 14px/1.55 var(--font-sans, 'Plus Jakarta Sans', Arial, sans-serif);
+        font: var(--font-body);
         container: news-detail / inline-size;
     }
     #hrzNewsDetail.hnd-single { max-width: 790px; }
@@ -33,7 +33,7 @@
     .hnd :is(h1,h2,h3,h4,h5,h6,p,figure,blockquote,pre,ul,ol,hr) { margin: 0; padding: 0; }
     .hnd :is(h1,h2,h3,h4,h5,h6) { color: var(--hnd-title); text-transform: none; overflow-wrap: anywhere; }
     .hnd a { color: inherit; text-decoration: none; }
-    .hnd :focus-visible { outline: 2px solid var(--hnd-tint); outline-offset: 3px; }
+    .hnd :focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
     .hnd svg { display: block; width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .hnd .hnd-crumb {
         display: flex;

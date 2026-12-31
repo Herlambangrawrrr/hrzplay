@@ -3,7 +3,7 @@
 @section('account.titleEn', 'Game accounts — HRZPLAY')
 @section('account.breadcrumb', __('account.game_accounts'))
 @push('styles')
-<link rel="stylesheet" href="{{ asset('assets/account/game-accounts.css') }}?v=3.4.6.1">
+<link rel="stylesheet" href="{{ asset('assets/account/game-accounts.css') }}?v=3.7.3-rc1">
 @endpush
 @push('scripts')
 <script src="{{ asset('assets/account/game-account-lookup.js') }}?v=3.7.2.6" defer></script>
@@ -17,7 +17,7 @@
     </header>
     @if($total < $limit && $availableGames->isNotEmpty())
         <details class="ha-saved-add" id="haSavedAdd" @if($errors->has('proof') || $errors->has('game')) open @endif>
-            <summary class="ha-saved-button" data-ha-en="Add account">{{ __('account.add_account') }}</summary>
+            <summary class="ha-saved-button ha-primary" data-ha-en="Add account">{{ __('account.add_account') }}</summary>
             <form method="POST" action="{{ route('account.game-accounts.store') }}" id="haSavedCreate"
                 data-roblox-url="{{ route('hrz.rbx.profile') }}" data-mlbb-url="{{ route('hrz.mlbb.lookup') }}">
                 @csrf
@@ -34,7 +34,7 @@
                 <input type="hidden" name="proof" id="haLookupProof" value="">
                 <label for="haNewLabel">{{ __('account.label_optional') }}</label><input name="label" id="haNewLabel" maxlength="60">
                 <label class="ha-saved-check"><input type="checkbox" name="is_favorite" value="1"> {{ __('account.favorite') }}</label>
-                <button class="ha-saved-button" id="haSaveVerified" type="submit" disabled>{{ __('account.save_account') }}</button>
+                <button class="ha-saved-button ha-primary" id="haSaveVerified" type="submit" disabled>{{ __('account.save_account') }}</button>
                 <noscript>{{ __('account.enable_javascript_to_verify_players') }}</noscript>
             </form>
         </details>
@@ -81,7 +81,7 @@
                         <input id="label-{{ $account->id }}" name="label" maxlength="60" value="{{ $account->label }}">
                         <input type="hidden" name="is_favorite" value="0">
                         <label class="ha-saved-check"><input type="checkbox" name="is_favorite" value="1" @checked($account->is_favorite)> {{ __('account.favorite') }}</label>
-                        <button class="ha-saved-button" type="submit" data-ha-en="Save">{{ __('account.save') }}</button>
+                        <button class="ha-saved-button ha-primary" type="submit" data-ha-en="Save">{{ __('account.save') }}</button>
                     </form>
                 </details>
                 <details><summary class="ha-saved-danger" data-ha-en="Remove">{{ __('account.remove') }}</summary>

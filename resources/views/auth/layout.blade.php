@@ -3,12 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#070f1c">
+    <meta name="theme-color" content="#0B0E13">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Akun') — HRZPLAY</title>
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('assets/hrz-auth/jakarta.woff2') }}">
-    <link rel="stylesheet" href="{{ asset('assets/hrz-auth/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/hrz-tokens.css') }}?v=3.7.3-rc1">
+    <link rel="stylesheet" href="{{ asset('assets/hrz-auth/auth.css') }}?v=3.7.3-rc1">
     <script defer src="{{ asset('assets/hrz-auth/auth.js') }}"></script>
     @stack('head')
 </head>

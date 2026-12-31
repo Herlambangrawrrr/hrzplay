@@ -13,6 +13,8 @@
     <button type="button" data-hrz-save disabled>Simpan akun terverifikasi</button>
     <p data-hrz-save-status role="status" aria-live="polite"></p>
 </div>
-<link rel="stylesheet" href="{{ asset('assets/account/storefront-saved.css') }}?v=346">
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/account/storefront-saved.css') }}?v=3.7.3-rc1">
+@endpush
 <script defer src="{{ asset('assets/account/storefront-saved.js') }}?v=346"></script>
 @endif
