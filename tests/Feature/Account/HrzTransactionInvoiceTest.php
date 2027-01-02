@@ -114,6 +114,7 @@ final class HrzTransactionInvoiceTest extends TransactionCase
         Http::fake(['https://use.ggapi.co.id/api/game-check/validate*'=>Http::response(['found'=>true,'nickname'=>'Fixture'])]);
         $proof = $this->postJson(route('hrz.mlbb.lookup'), ['user_id'=>'12345678','zone_id'=>'1234'])->assertOk()->json('proof');
         $response = $this->post(route('orders.store', ['game' => $this->game->slug]), [
+            'checkout_intent' => $this->regularIntent($this->game), 'expected_price' => $product->price,
             'user_id' => '12345678', 'zone_id' => '1234', 'mlbb_proof'=>$proof,
             'customer_email' => 'checkout@example.test', 'product_id' => $product->id,
         ]);

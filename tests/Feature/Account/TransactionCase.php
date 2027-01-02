@@ -81,6 +81,17 @@ abstract class TransactionCase extends TestCase
         ]);
     }
 
+    protected function regularIntent(Game $game): string
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('regular_checkout_intents')) {
+            $this->migrateSelected(['create_regular_checkout_intents_table']);
+        }
+        $html = $this->get(route('games.show', $game->slug))->assertOk()->getContent();
+        $this->assertSame(1, preg_match('/name="checkout_intent" value="([^"]+)"/', $html, $matches));
+
+        return $matches[1];
+    }
+
     protected function regular(array $values = [], string $product = 'Paket Diamond'): Order
     {
         $order = Order::forceCreate($values + [

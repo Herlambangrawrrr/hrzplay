@@ -1,16 +1,22 @@
 @extends('layouts.storefront')
-@section('title', 'Top Up Robux via Username — HRZPLAY')
-@section('description', 'Tentukan sendiri jumlah Robux dan lihat harga langsung sebelum membuat pesanan di HRZPLAY.')
+@section('title', __('robux.title'))
+@section('description', __('robux.desc'))
 @section('content')
 @php
+    $qtyFmt = static fn($n) => number_format($n, 0, app()->getLocale() === 'en' ? '.' : ',', app()->getLocale() === 'en' ? ',' : '.');
     $fmt = static fn($n) => number_format($n, 0, ',', '.');
-    $min = $fmt($settings['min']);
-    $max = $fmt($settings['max']);
+    $min = $qtyFmt($settings['min']);
+    $max = $qtyFmt($settings['max']);
     $promo = $settings['rate'] < $settings['normal'];
-    $range = $settings['allowed'] === null ? "{$min}–{$max} Robux" : implode(', ', array_map($fmt, $settings['allowed'])).' Robux';
+    $range = $settings['allowed'] === null ? "{$min}–{$max} Robux" : implode(', ', array_map($qtyFmt, $settings['allowed'])).' Robux';
     $preview = $preview ?? false;
+    $feedback = array_merge(
+        \Illuminate\Support\Arr::only(__('checkout'), ['network', 'expired', 'invalid_details', 'throttled', 'sending', 'create']),
+        __('robux_feedback'),
+        \Illuminate\Support\Arr::only(__('robux'), ['unchecked', 'price', 'unit', 'empty', 'discount', 'apply', 'complete']),
+    );
 @endphp
-<link rel="stylesheet" href="{{ asset('hrz-roblox/form.css') }}?v=custom3">
+<link rel="stylesheet" href="{{ asset('hrz-roblox/form.css') }}?v=4.2.1.6-rc1">
 <style>
     #hrzRx { margin-top: 0; }
     #hrzRx .od-crumb {
@@ -29,11 +35,11 @@
         #hrzRx .od-crumb { padding: 16px 0; gap: 8px; font-size: 12px; }
     }
 </style>
-<div id="hrzRx" lang="id">
-    <nav class="od-crumb" aria-label="Lokasi halaman">
-        <a href="{{ route('home') }}">Beranda</a>
+<div id="hrzRx" lang="{{ app()->getLocale() }}" data-copy="{{ json_encode($feedback) }}">
+    <nav class="od-crumb" aria-label="{{ __('checkout_form.location') }}">
+        <a href="{{ route('home') }}">{{ __('checkout_form.home') }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('games.index') }}">Top up game</a>
+        <a href="{{ route('games.index') }}">{{ __('checkout_form.catalogue') }}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{{ $game->name ?? 'Roblox' }}</span>
     </nav>
@@ -46,29 +52,16 @@
                     <svg class="rx-logo" aria-hidden="true"><use href="#rx-game"/></svg>
                 </div>
                 <div class="rx-copy">
-                    <h1>Roblox Robux <span>by Username</span></h1>
+                    <h1>Roblox Robux <span>{{ __('checkout_form.rb_title') }}</span></h1>
                     <p class="rx-company">Roblox Corporation</p>
-                    <div class="rx-tags">
-                        <span><svg class="ri" aria-hidden="true"><use href="#rx-user"/></svg>Top up langsung</span>
-                        <span><svg class="ri" aria-hidden="true"><use href="#rx-shield"/></svg>Tanpa password</span>
-                    </div>
-                    <h3>Tentang produk</h3>
-                    <p>Isi Robux ke akun tujuan dengan username Roblox. Kamu bisa menentukan sendiri jumlahnya dan langsung melihat harga sebelum bayar.</p>
-                    <button type="button" data-info="rxAbout" class="rx-text" aria-haspopup="dialog"><svg class="ri" aria-hidden="true"><use href="#rx-info"/></svg>Baca selengkapnya</button>
+                    <h3>{{ __('robux.about') }}</h3>
+                    <p>{{ __('robux.text') }}</p>
+                    @include('hrz-roblox.product-information')
                 </div>
             </article>
-            <nav class="rx-box rx-related" aria-label="Pilihan lain">
-                <h3>Kamu mungkin juga suka</h3>
-                <div>
-                    @if(config('games.availability.mobile-legends',true))
-                        <a href="{{ route('games.show','mobile-legends') }}">Mobile Legends</a>
-                    @endif
-                    <a href="{{ url('/games') }}">Katalog game</a>
-                </div>
-            </nav>
         </div>
         @if (!$available)
-            <div class="rx-box" role="status">Top up Robux sedang tidak tersedia. Coba lagi nanti.</div>
+            <div class="rx-box" role="status">{{ __('robux.off') }}</div>
         @else
         <form id="rxForm" method="post" action="{{ route('hrz.rbx.store',[],false) }}" novalidate
               data-profile="{{ route('hrz.rbx.profile',[],false) }}" data-quote="{{ route('hrz.rbx.quote',[],false) }}"
@@ -76,11 +69,11 @@
             @if(!$preview)
                 @csrf
             @endif
-            <noscript>Aktifkan JavaScript untuk menghitung harga dan memeriksa akun.</noscript>
+            <noscript>{{ __('robux.scripts') }}</noscript>
             <section class="rx-box" aria-labelledby="rxStep1">
                 <div class="rx-heading">
-                    <h2 id="rxStep1"><i>1</i>Cari akun Roblox</h2>
-                    <button type="button" class="rx-text" data-info="rxFind" aria-haspopup="dialog">Petunjuk</button>
+                    <h2 id="rxStep1"><i>01</i>{{ __('robux.find') }}</h2>
+                    <button type="button" class="rx-text" id="rxGuideOpen" aria-haspopup="dialog" aria-controls="rxGuide">{{ __('robux.help') }}</button>
                 </div>
                 @if(!$preview)
                     @include('games.partials.saved-account-picker')
@@ -88,18 +81,17 @@
                 <div class="rx-row">
                     <label class="rx-field">
                         <svg aria-hidden="true" class="ri"><use href="#rx-user"/></svg>
-                        <input id="rxName" type="text" name="username" aria-label="Username Roblox" placeholder="Username Roblox" required
-                               maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="rxNameHint rxProfile">
+                        <input id="rxName" type="text" name="username" aria-label="{{ __('robux.username') }}" placeholder="{{ __('robux.username') }}" required
+                               maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="rxProfile">
                     </label>
-                    <button type="button" class="rx-secondary" id="rxLook"><svg aria-hidden="true" class="ri"><use href="#rx-search"/></svg>Cek akun</button>
+                    <button type="button" class="rx-secondary" id="rxLook"><svg aria-hidden="true" class="ri"><use href="#rx-search"/></svg><span id="rxLookLabel">{{ __('robux.look') }}</span></button>
                 </div>
-                <p class="rx-hint" id="rxNameHint">Masukkan username tanpa tanda &#64;. Nama tampilan bisa sama dengan akun lain.</p>
                 <p hidden id="rxProfile" role="status"></p>
             </section>
             <section class="rx-box rx-amount" aria-labelledby="rxStep2">
                 <div class="rx-heading">
-                    <h2 id="rxStep2"><i>2</i>Tentukan jumlah Robux</h2>
-                    <span class="rx-idr"><span aria-hidden="true"></span>IDR</span>
+                    <h2 id="rxStep2"><i>02</i>{{ __('robux.amount') }}</h2>
+                    <span class="rx-idr">IDR</span>
                 </div>
                 <div class="rx-amountLine">
                     <label class="rx-coin" for="rxQty">
@@ -107,102 +99,99 @@
                         <span>Roblox Robux<small>{{ $range }}</small></span>
                     </label>
                     <div class="rx-stepper">
-                        <button id="rxLess" type="button" aria-label="Kurangi satu Robux">−</button>
-                        <input id="rxQty" name="robux" type="text" inputmode="numeric" autocomplete="off" aria-label="Jumlah Robux"
-                               aria-describedby="rxHintQty rxErrorQty" placeholder="Ketik jumlah" required>
-                        <button id="rxMore" type="button" aria-label="Tambah satu Robux">+</button>
+                        <button id="rxLess" type="button" aria-label="{{ __('robux.minus') }}">−</button>
+                        <input id="rxQty" name="robux" type="text" inputmode="numeric" autocomplete="off" aria-label="{{ __('robux.qty') }}"
+                               aria-describedby="rxHintQty rxErrorQty" placeholder="{{ __('robux.type') }}" required>
+                        <button id="rxMore" type="button" aria-label="{{ __('robux.plus') }}">+</button>
                     </div>
                 </div>
-                <p class="rx-hint" id="rxHintQty">Ketik angka bulat, misalnya {{ (int) ($settings['allowed'][0] ?? min(max(137,$settings['min']),$settings['max'])) }}. Harga langsung mengikuti jumlahnya.</p>
+                <p class="rx-hint" id="rxHintQty">{{ __('robux.whole', ['example' => (int) ($settings['allowed'][0] ?? min(max(137,$settings['min']),$settings['max']))]) }}</p>
                 <p id="rxErrorQty" class="rx-error" role="status" hidden></p>
                 <div id="rxPrice" class="rx-price">
-                    <div><span id="rxKind">{{ $promo ? 'Harga peluncuran' : 'Harga satuan' }}</span>
+                    <div><span id="rxKind">{{ $promo ? __('robux.price') : __('robux.unit') }}</span>
                         <strong><s id="rxBefore" @if(!$promo) hidden @endif>Rp{{ $fmt($settings['normal']) }}</s> <b id="rxRate">Rp{{ $fmt($settings['rate']) }}</b> / Robux</strong>
                     </div>
-                    <div><label for="rxQty">Total harga</label>
+                    <div><label for="rxQty">{{ __('robux.total') }}</label>
                         <output id="rxTotal" for="rxQty" aria-live="polite" aria-atomic="true">Rp0</output>
                     </div>
+                    <p id="rxPriceSaving" class="rx-price-saving" hidden></p>
                 </div>
             </section>
+            @if($settings['voucherEnabled'])
             <section class="rx-box" aria-labelledby="rxStep3">
                 <div class="rx-heading">
-                    <h2 id="rxStep3"><i>3</i>Kode diskon</h2>
-                    <span class="rx-opt">Opsional</span>
+                    <h2 id="rxStep3"><i>03</i>{{ __('robux.voucher') }}</h2>
+                    <span class="rx-opt">{{ __('robux.optional') }}</span>
                 </div>
-                @if($settings['voucherEnabled'])
-                    <div class="rx-row">
-                        <label class="rx-field"><svg aria-hidden="true" class="ri"><use href="#rx-ticket"/></svg>
-                            <input id="rxCode" aria-label="Kode diskon" type="text" autocomplete="off" placeholder="Masukkan kode" maxlength="40" spellcheck="false">
-                        </label>
-                        <button type="button" class="rx-secondary" id="rxApply">Terapkan</button>
-                    </div>
-                @endif
+                <div class="rx-row">
+                    <label class="rx-field"><svg aria-hidden="true" class="ri"><use href="#rx-ticket"/></svg>
+                        <input id="rxCode" aria-label="{{ __('robux.voucher') }}" type="text" autocomplete="off" placeholder="{{ __('robux.enter') }}" maxlength="40" spellcheck="false">
+                    </label>
+                    <button type="button" class="rx-secondary" id="rxApply">{{ __('robux.apply') }}</button>
+                </div>
                 <p id="rxDiscount" class="rx-note" role="status">
                     <svg class="ri" aria-hidden="true"><use href="#rx-ticket"/></svg>
-                    <span>{{ $promo ? 'Diskon peluncuran otomatis berlaku tanpa kode.' : ($settings['voucherEnabled'] ? 'Masukkan kode untuk melihat potongan harga.' : 'Belum ada kode diskon yang aktif.') }}</span>
+                    <span>{{ $promo ? __('robux.auto') : __('robux.promo') }}</span>
                 </p>
             </section>
+            @endif
             <section class="rx-box" aria-labelledby="rxStep4">
-                <div class="rx-heading"><h2 id="rxStep4"><i>4</i>Pilih cara bayar</h2><span class="rx-opt">Midtrans</span></div>
+                <div class="rx-heading"><h2 id="rxStep4"><i>0{{ $settings['voucherEnabled'] ? 4 : 3 }}</i>{{ __('robux.payment') }}</h2><span class="rx-opt">Midtrans</span></div>
                 <div class="rx-methods" role="radiogroup" aria-labelledby="rxStep4">
                     @foreach ($methods as $key => $option)
                         <label>
                             <input type="radio" name="payment_choice" value="{{ $key }}" @checked($key === 'all')>
                             <svg class="ri" aria-hidden="true"><use href="#rx-{{ $key }}"/></svg>
-                            <span>{{ $option[0] }}</span>
+                            <span>{{ in_array($key, ['all','wallet','card','cash'], true) ? __('robux.'.$key) : $option[0] }}</span>
                         </label>
                     @endforeach
                 </div>
-                <p class="rx-hint">Opsi yang tersedia untuk total pesananmu akan muncul di Midtrans Snap.</p>
+                <p class="rx-hint">{{ __('robux.snap') }}</p>
             </section>
             <section class="rx-box" aria-labelledby="rxStep5">
-                <div class="rx-heading"><h2 id="rxStep5"><i>5</i>Kontak pemesan</h2></div>
+                <div class="rx-heading"><h2 id="rxStep5"><i>0{{ $settings['voucherEnabled'] ? 5 : 4 }}</i>{{ __('robux.contact') }}</h2></div>
                 <div class="rx-pair">
                     <div>
                         <label class="rx-label" for="rxMail">Email</label>
-                        <div class="rx-field"><input type="email" id="rxMail" name="customer_email" placeholder="nama@email.com" autocomplete="{{ $preview ? 'off' : 'email' }}" maxlength="255" required></div>
+                        <div class="rx-field"><input type="email" id="rxMail" aria-describedby="rxContactError" name="customer_email" placeholder="{{ __('checkout_form.mail_placeholder') }}" autocomplete="{{ $preview ? 'off' : 'email' }}" maxlength="255" required></div>
                     </div>
                     <div>
-                        <label class="rx-label" for="rxPhone">Nomor HP <span>(opsional)</span></label>
-                        <div class="rx-field"><span class="rx-prefix">+62</span><input id="rxPhone" name="contact_phone" type="tel" placeholder="812 3456 7890" maxlength="24" autocomplete="{{ $preview ? 'off' : 'tel-national' }}"></div>
+                        <label class="rx-label" for="rxPhone">{{ __('robux.phone') }} <span>{{ __('robux.phone_opt') }}</span></label>
+                        <div class="rx-field"><span class="rx-prefix">+62</span><input id="rxPhone" aria-describedby="rxContactError" name="contact_phone" type="tel" placeholder="812 3456 7890" maxlength="24" autocomplete="{{ $preview ? 'off' : 'tel-national' }}"></div>
                     </div>
                 </div>
-                <p class="rx-error" id="rxContactError" hidden role="status"></p>
-                <p class="rx-hint">Gunakan email aktif agar kamu bisa dihubungi terkait pesanan.</p>
+                <p class="rx-error" id="rxContactError" tabindex="-1" hidden role="status"></p>
+                <p class="rx-hint">{{ __('robux.email_hint') }}</p>
             </section>
-            <section class="rx-box" id="rxSummary" aria-labelledby="rxHeadingSummary">
-                <h2 id="rxHeadingSummary">Ringkasan pesanan</h2>
+            <section class="rx-box" id="rxSummary" tabindex="-1" aria-labelledby="rxHeadingSummary">
+                <h2 id="rxHeadingSummary">{{ __('checkout.summary') }}</h2>
                 <div class="rx-recipient">
                     <svg aria-hidden="true"><use href="#rx-game"/></svg>
-                    <div><strong data-sum="user">Akun belum dicek</strong><span>Roblox Robux by Username</span></div>
+                    <div><strong data-sum="user">{{ __('robux.unchecked') }}</strong><span>Roblox Robux</span></div>
                 </div>
                 <dl class="rx-lines">
-                    <div><dt>Jumlah Robux</dt><dd data-sum="qty">Belum diisi</dd></div>
-                    <div><dt>Harga reguler</dt><dd data-sum="regular">Rp0</dd></div>
-                    <div class="rx-savings" hidden><dt data-sum="source">Diskon peluncuran</dt><dd data-sum="discount"></dd></div>
-                    <div><dt>Pembayaran</dt><dd data-sum="method">Semua metode</dd></div>
-                    <div class="rx-grand"><dt>Total bayar</dt><dd data-sum="total">Rp0</dd></div>
+                    <div><dt>{{ __('robux.qty') }}</dt><dd data-sum="qty">{{ __('robux.empty') }}</dd></div>
+                    <div><dt>{{ __('robux.rate') }}</dt><dd data-sum="rate">Rp{{ $fmt($settings['rate']) }}</dd></div>
+                    <div><dt>{{ __('robux.normal') }}</dt><dd data-sum="regular">Rp0</dd></div>
+                    <div class="rx-savings" hidden><dt data-sum="source">{{ __('robux.discount') }}</dt><dd data-sum="discount"></dd></div>
+                    <div><dt>{{ __('robux.method') }}</dt><dd data-sum="method">{{ __('robux.all') }}</dd></div>
+                    <div class="rx-grand"><dt>{{ __('robux.due') }}</dt><dd data-sum="total">Rp0</dd></div>
                 </dl>
                 @if($sandbox)
-                    <p class="rx-notice">Midtrans Sandbox · Simulasi pembayaran tanpa tagihan atau pengiriman Robux asli.</p>
+                    <p class="rx-notice">{{ __('robux.sandbox') }}</p>
                 @endif
-                <button type="submit" class="rx-primary" id="rxNext" disabled>Lengkapi formulir</button>
-                <p class="rx-hint" id="rxMissing">Cek akun, isi jumlah Robux dan lengkapi email.</p>
-                <button class="rx-text" type="button" data-info="rxRules">Ketentuan pesanan</button>
+                <button type="submit" class="rx-primary" id="rxNext" aria-describedby="rxMissing" disabled>{{ __('robux.complete') }}</button>
+                <p class="rx-hint" id="rxMissing" role="status">{{ __('robux.todo') }}</p>
+                <button class="rx-text" type="button" data-info="rxRules" aria-controls="rxAbout">{{ __('robux.rules') }}</button>
             </section>
-            <div class="rx-trust">
-                <span><svg class="ri" aria-hidden="true"><use href="#rx-shield"/></svg>Cek akun</span>
-                <span><svg class="ri" aria-hidden="true"><use href="#rx-ticket"/></svg>Harga transparan</span>
-                <span><svg class="ri" aria-hidden="true"><use href="#rx-lock"/></svg>Midtrans Snap</span>
-            </div>
             <div class="rx-dock" id="rxDock" hidden>
-                <div><span data-sum="qty">Jumlah Robux</span><strong data-sum="total">Rp0</strong></div>
-                <button class="rx-primary" type="button" id="rxJump">Ringkasan</button>
+                <div><span data-sum="qty">{{ __('robux.qty') }}</span><strong data-sum="total">Rp0</strong></div>
+                <button class="rx-primary" type="button" id="rxJump">{{ __('robux.jump') }}</button>
             </div>
         </form>
         @endif
     </div>
     @include('hrz-roblox.details')
 </div>
-<script defer src="{{ asset('hrz-roblox/form.js') }}?v=3472"></script>
+<script defer src="{{ asset('hrz-roblox/form.js') }}?v=4.2.1.6-rc1"></script>
 @endsection

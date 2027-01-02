@@ -11,15 +11,39 @@ gsap.registerPlugin(ScrollTrigger);
 ========================================================= */
 
 let lenis = null;
+let motionPreference = null;
+
+function tick(time) {
+    lenis?.raf(time * 1000);
+}
+
+function syncMotionPreference() {
+    if (motionPreference.matches) {
+        if (lenis) {
+            gsap.ticker.remove(tick);
+            lenis.destroy();
+            lenis = null;
+            window.hrzLenis = null;
+        }
+        return null;
+    }
+
+    return startSmoothScroll();
+}
 
 export function initSmoothScroll() {
+    if (!motionPreference) {
+        motionPreference = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+        motionPreference.addEventListener('change', syncMotionPreference);
+    }
+
+    return syncMotionPreference();
+}
+
+function startSmoothScroll() {
     if (lenis) return lenis;
-
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    );
-
-    if (reducedMotion.matches) return null;
 
     lenis = new Lenis({
         autoRaf: false,
@@ -48,15 +72,17 @@ export function initSmoothScroll() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-    });
+    gsap.ticker.add(tick);
 
     gsap.ticker.lagSmoothing(0);
 
     /* Expose instance for debugging */
 
     window.hrzLenis = lenis;
+
+    if (document.documentElement.classList.contains('hm-locked')) {
+        lenis.stop();
+    }
 
     console.log('[HRZPLAY] Lenis smooth scroll initialized.');
 

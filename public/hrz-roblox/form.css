@@ -1,41 +1,36 @@
-@font-face {
-  font-family:HrzJakarta;
-  src:url('jakarta.woff2') format('woff2');
-  font-weight:200 800;
-  font-display:swap;
-}
 .storefront-main:has(#hrzRx),.storefront-content:has(#hrzRx){min-width:0;max-width:100%}
 #hrzRx {
-  --fg:#f1f6fa;
-  --text:#bfd0de;
-  --muted:#a6b7c6;
-  --panel:#1c242d;
-  --line:#303c48;
-  --inset:#131b23;
-  --ice:#53d5ea;
-  --good:#71e0b7;
-  --danger:#ffa4ac;
+  --fg:var(--off-white);
+  --text:var(--text-highlight);
+  --muted:var(--steel-grey);
+  --panel:var(--surface);
+  --line:var(--border-strong);
+  --inset:var(--surface-deep);
+  --ice:var(--ice-blue);
+  --good:var(--success);
   --pad:clamp(20px,2vw,28px);
   color-scheme:dark;
   color:var(--fg);
-  font:500 14px/1.57 HrzJakarta,system-ui,sans-serif;
+  font:var(--font-body);
+  font-variant-numeric:tabular-nums;
   text-align:left;
-  width:min(1180px,100% - 44px);
+  width:var(--hrz-content);
   min-width:0;
   margin:28px auto 100px;
   container:hrzrx / inline-size;
 }
 #hrzRx,#hrzRx *,#hrzRx *::before,#hrzRx *::after{box-sizing:border-box}
-#hrzRx [hidden],#hrzRx dialog:not([open]){display:none!important}
-#hrzRx :is(form,h1,h2,h3,p,dl,dt,dd,ol,section,article,nav,summary,label){margin:0;padding:0;letter-spacing:normal;color:inherit;width:auto;min-width:0;text-transform:none}
-#hrzRx :is(button,a,input){appearance:none;text-decoration:none;border:0;background:none;box-shadow:none;padding:0;margin:0;min-width:0;max-width:none;width:auto;height:auto;text-transform:none;font:inherit;letter-spacing:normal;color:inherit;outline:none}
+#hrzRx [hidden]{display:none!important}
+#hrzRx dialog:not([open]){display:none}
+#hrzRx :is(form,h1,h2,h3,p,dl,dt,dd,ol,section,article,nav,summary,label):not(:where(.hrz-saved-picker *)){margin:0;padding:0;letter-spacing:normal;color:inherit;width:auto;min-width:0;text-transform:none}
+#hrzRx :is(button,a,input):not(:where(.hrz-saved-picker *)){appearance:none;text-decoration:none;border:0;background:none;box-shadow:none;padding:0;margin:0;min-width:0;max-width:none;width:auto;height:auto;text-transform:none;font:inherit;letter-spacing:normal;color:inherit;outline:none}
 #hrzRx :is(a,button,summary,.rx-methods label){cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#hrzRx :is(button,a,summary):focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+#hrzRx :is(button,a,summary):focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 #hrzRx button:disabled{cursor:default}
 #hrzRx .ri{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
 #hrzRx .rx-layout{display:grid;grid-template-columns:minmax(325px,35fr) minmax(0,65fr);gap:24px;align-items:start}
 #hrzRx :is(.rx-aside,#rxForm){display:grid;min-width:0;gap:18px;grid-template-columns:minmax(0,1fr)}
-#hrzRx .rx-box{border:1px solid var(--line);border-radius:17px;padding:var(--pad);background:var(--panel);min-width:0;scroll-margin-top:104px}
+#hrzRx .rx-box{border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--pad);background:var(--panel);min-width:0;scroll-margin-top:104px}
 #hrzRx .rx-product{padding:0;overflow:hidden}
 #hrzRx .rx-cover{height:clamp(145px,15.5cqw,186px);position:relative;background:#0d4252}
 #hrzRx .rx-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%;border:0}
@@ -43,33 +38,26 @@
 #hrzRx .rx-copy{padding:42px var(--pad) var(--pad)}
 #hrzRx h1{font-size:clamp(25px,2.25cqw,28px);line-height:1.17;font-weight:800;letter-spacing:-.8px;text-wrap:balance}
 #hrzRx h1 span{display:block}
+#hrzRx .rx-copy h3{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
 #hrzRx .rx-company{font-size:13px;margin-top:8px;color:var(--muted)}
-#hrzRx .rx-tags{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;padding:18px 0 21px;margin-bottom:21px;border-bottom:1px solid var(--line)}
-#hrzRx .rx-tags span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);font-weight:650}
-#hrzRx .rx-tags .ri{width:16px;height:16px;color:var(--ice)}
 #hrzRx h3{font-size:16px;line-height:1.4;font-weight:750;letter-spacing:-.22px}
-#hrzRx .rx-copy h3+p{font-size:14px;line-height:1.76;color:var(--text);margin:10px 0 15px}
-#hrzRx .rx-text,#hrzRx .rx-body a{display:inline-flex;align-items:center;gap:7px;color:var(--ice);font-size:13px;font-weight:700;line-height:1.5;min-height:28px}
+#hrzRx .rx-copy h3+p{font-size:14px;line-height:1.6;color:var(--text);margin:10px 0 15px}
+#hrzRx .rx-text,#hrzRx .rx-body a{display:inline-flex;align-items:center;gap:7px;color:var(--ice);font-size:13px;font-weight:700;line-height:1.5;min-height:var(--control-min)}
 #hrzRx .rx-text .ri{width:17px;height:17px}
-#hrzRx .rx-related{display:block;position:static;height:auto;color:inherit}
-#hrzRx .rx-related>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-#hrzRx .rx-related a{font-size:13px;border-radius:8px;border:1px solid #384956;background:#202c36;padding:8px 12px;font-weight:600;color:var(--text)}
-#hrzRx .rx-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:21px}
+#hrzRx .rx-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:21px}
 #hrzRx h2{display:flex;align-items:center;gap:15px;line-height:1.26;font-size:20px;font-weight:780;letter-spacing:-.46px}
-#hrzRx h2 i{display:grid;place-items:center;flex:none;position:relative;isolation:isolate;width:29px;height:30px;font-size:16px;color:#0d202a;font-weight:800;font-style:italic;padding-right:1px}
-#hrzRx h2 i:before{content:"";position:absolute;inset:1px;z-index:-1;transform:skewX(-9deg);background:var(--ice);border-radius:6px}
+#hrzRx h2 i{flex:none;width:25px;font-variant-numeric:tabular-nums;color:var(--ice);font:var(--weight-action) var(--type-small)/1.4 var(--font-sans);font-style:normal;border-right:1px solid var(--border-control)}
 #hrzRx .rx-opt,#hrzRx .rx-idr{color:var(--muted);font-size:12px;font-weight:600;flex:none}
 #hrzRx .rx-idr{display:inline-flex;align-items:center;gap:7px;font-weight:750}
-#hrzRx .rx-idr span{display:block;width:20px;height:13px;border-radius:2px;background:linear-gradient(#ef4050 50%,#fff 50%)}
 #hrzRx .rx-row{display:flex;gap:12px;align-items:stretch}
-#hrzRx .rx-field,#hrzRx .rx-stepper{display:flex;gap:11px;align-items:center;padding:0 15px;flex:1;min-width:0;background:var(--inset);border:1px solid #3a4b5b;border-radius:10px;transition:border-color .16s}
-#hrzRx .rx-field:focus-within,#hrzRx .rx-stepper:focus-within{border-color:var(--ice);box-shadow:0 0 0 3px #53d5ea10}
+#hrzRx .rx-field,#hrzRx .rx-stepper{display:flex;gap:11px;align-items:center;padding:0 15px;flex:1;min-width:0;background:var(--inset);border:1px solid #3a4b5b;border-radius:var(--radius-control);transition:border-color .16s}
+#hrzRx .rx-field:focus-within,#hrzRx .rx-stepper:focus-within{border-color:var(--ice);outline:var(--focus-ring);outline-offset:2px}
 #hrzRx .rx-field:has(input[aria-invalid="true"]),#hrzRx .rx-stepper:has(input[aria-invalid="true"]){border-color:var(--danger)}
 #hrzRx .rx-field .ri{color:#8b9fb2}
 #hrzRx .rx-field input,#hrzRx .rx-stepper input{width:100%;min-height:48px;border-radius:0;font-size:15px;font-weight:600;line-height:1.4}
 #hrzRx input::placeholder{opacity:1;color:#8b9dae;font-weight:500}
-#hrzRx .rx-primary,#hrzRx .rx-secondary{display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;font-size:14px;font-weight:750;line-height:1.4;border-radius:10px;transition:background .16s,color .16s}
-#hrzRx .rx-primary{background:var(--ice);color:#08202b;min-height:53px;width:100%;font-size:16px}
+#hrzRx .rx-primary,#hrzRx .rx-secondary{display:flex;gap:9px;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;font-size:14px;font-weight:750;line-height:1.4;border-radius:var(--radius-control);transition:background .16s,color .16s}
+#hrzRx .rx-primary{background:var(--ice);color:var(--text-on-accent);min-height:53px;width:100%;font-size:16px}
 #hrzRx .rx-secondary{color:var(--ice);border:1px solid #397382;background:#1a3742;min-width:120px}
 #hrzRx .rx-secondary:disabled{opacity:.65}
 #hrzRx .rx-primary:disabled{background:#33404c;color:#b4c3d1}
@@ -83,24 +71,28 @@
 #hrzRx .rx-stepper{padding:4px;gap:4px}
 #hrzRx .rx-stepper input{text-align:center;font-size:21px;min-height:44px;font-weight:750;letter-spacing:-.35px;font-variant-numeric:tabular-nums}
 #hrzRx .rx-stepper input::placeholder{font-size:15px;letter-spacing:0}
-#hrzRx .rx-stepper button{display:grid;place-items:center;background:#243744;color:var(--ice);font:500 24px/1 HrzJakarta,sans-serif;width:44px;height:44px;flex:none;border-radius:7px;padding-bottom:3px}
+#hrzRx .rx-stepper button{display:grid;place-items:center;background:#243744;color:var(--ice);font:500 24px/1 var(--font-sans);width:44px;height:44px;flex:none;border-radius:7px;padding-bottom:3px}
 #hrzRx .rx-stepper button:disabled{background:transparent;color:#798b99}
-#hrzRx .rx-price{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;margin-top:20px;background:#122f39;border:1px solid #25505e;border-radius:11px}
+#hrzRx .rx-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;margin-top:20px;background:var(--accent-subtle);border:1px solid var(--border-hover);border-radius:11px}
 #hrzRx .rx-price>div{display:grid;gap:3px;color:#b4cbd7;font-size:12px;font-weight:600}
-#hrzRx .rx-price>div+div{text-align:right;flex:none}
+#hrzRx .rx-price>div+div{text-align:right;flex:none;margin-left:auto}
+#hrzRx .rx-price-saving{flex:0 0 100%;margin:0;padding-top:10px;border-top:1px solid var(--border-hover);color:var(--good);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+#hrzRx .rx-price-saving[hidden],#hrzRx .rx-lines>div[hidden]{display:none}
 #hrzRx .rx-price strong{color:var(--text);font-weight:550;font-size:13px}
 #hrzRx .rx-price s{font-size:13px;color:#a1b5c1;margin-right:5px}
 #hrzRx .rx-price b{color:var(--fg);font-size:17px;letter-spacing:-.3px}
+#hrzRx .rx-price>*{min-width:0;overflow-wrap:anywhere}
 #hrzRx .rx-price output{color:var(--ice);font-weight:800;font-size:clamp(23px,2.3cqw,28px);letter-spacing:-.8px;line-height:1.25;font-variant-numeric:tabular-nums}
 #hrzRx .rx-note{color:var(--good);display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.65}
 #hrzRx .rx-row+.rx-note{margin-top:13px}
 #hrzRx .rx-note[data-state="error"]{color:var(--danger)}
 #hrzRx .rx-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#hrzRx .rx-methods label{display:flex;align-items:center;gap:10px;font-weight:650;font-size:13px;line-height:1.4;position:relative;border:1px solid #374654;border-radius:10px;padding:14px 12px;color:var(--text);background:var(--inset)}
+#hrzRx .rx-methods label{display:flex;align-items:center;gap:10px;font-weight:650;font-size:13px;line-height:1.4;position:relative;border:1px solid #374654;border-radius:var(--radius-control);padding:14px 12px;color:var(--text);background:var(--inset)}
+#hrzRx .rx-methods span{min-width:0;overflow-wrap:anywhere}
 #hrzRx .rx-methods input{flex:none;order:3;margin-left:auto;border:1px solid #5c7082;width:15px;height:15px;border-radius:50%}
 #hrzRx .rx-methods .ri{width:21px;height:21px}
-#hrzRx .rx-methods label:has(:checked){color:var(--ice);background:#152f3a;border-color:var(--ice)}
-#hrzRx .rx-methods input:checked{background:var(--ice);box-shadow:inset 0 0 0 3px #152f3a;border-color:var(--ice)}
+#hrzRx .rx-methods label:has(:checked){color:var(--ice);background:var(--surface-light);border-color:var(--ice)}
+#hrzRx .rx-methods input:checked{background:var(--ice);box-shadow:inset 0 0 0 3px var(--surface-light);border-color:var(--ice)}
 #hrzRx .rx-methods label:has(:focus-visible){outline:2px solid var(--ice);outline-offset:3px}
 #hrzRx .rx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #hrzRx .rx-label{display:block;margin-bottom:8px;color:var(--text);font-size:13px;font-weight:650}
@@ -111,27 +103,24 @@
 #hrzRx .rx-recipient strong{display:block;overflow-wrap:anywhere;font-size:14px}
 #hrzRx .rx-recipient span{color:var(--muted);font-size:12px}
 #hrzRx .rx-lines>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px}
-#hrzRx .rx-lines dt{color:var(--muted);flex:none}
-#hrzRx .rx-lines dd{font-weight:680;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#hrzRx .rx-lines dt{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+#hrzRx .rx-lines dd{min-width:0;font-weight:680;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #hrzRx .rx-savings dd,#hrzRx .rx-savings dt{color:var(--good)}
 #hrzRx .rx-lines .rx-grand{border-top:1px solid var(--line);padding-top:16px;margin:20px 0}
 #hrzRx .rx-grand dt{color:var(--fg);font-size:16px;font-weight:700}
 #hrzRx .rx-grand dd{font-size:24px;font-weight:800;letter-spacing:-.65px;color:var(--ice)}
-#hrzRx .rx-notice{color:#edd29c;font-weight:550;background:#302d26;border-radius:9px;padding:11px 14px;margin:12px 0 18px}
+#hrzRx .rx-notice{color:var(--warning);font-weight:550;background:#302d26;border-radius:9px;padding:11px 14px;margin:12px 0 18px}
 #hrzRx #rxSummary .rx-text,#hrzRx #rxReview .rx-text{display:flex;margin:7px auto 0}
 #hrzRx #rxMissing{text-align:center}
-#hrzRx .rx-trust{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;padding:8px;color:var(--muted)}
-#hrzRx .rx-trust span{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:600}
-#hrzRx .rx-trust .ri{color:var(--ice)}
-#hrzRx .rx-dock{position:fixed;z-index:950;bottom:18px;left:0;right:0;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#1e2b36;border:1px solid #415768;box-shadow:0 9px 35px #0006;border-radius:14px;padding:12px 15px 12px 20px;width:min(475px,100vw - 32px)}
+#hrzRx .rx-dock{position:fixed;z-index:950;bottom:18px;left:0;right:0;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--panel);border:1px solid var(--border-control);box-shadow:var(--shadow-card);border-radius:var(--radius-md);padding:12px 15px 12px 20px;width:min(475px,100vw - 32px)}
 #hrzRx .rx-dock span{color:var(--muted);font-size:12px}
 #hrzRx .rx-dock strong{display:block;font-size:20px;color:var(--ice);line-height:1.35;font-weight:800}
 #hrzRx .rx-dock .rx-primary{width:auto;font-size:14px;min-height:43px}
 html:has(#hrzRx dialog[open]){overflow:hidden}
-#hrzRx dialog{position:fixed;inset:0;margin:auto;max-width:none;max-height:85dvh;width:min(615px,100vw - 32px);padding:0;border:1px solid #3a4956;border-radius:18px;background:var(--panel);color:var(--fg);box-shadow:0 28px 65px #0004;overscroll-behavior:contain;scroll-padding-top:94px;overflow-y:auto}
-#hrzRx dialog::backdrop{background:#050a11c9}
+#hrzRx dialog{position:fixed;inset:0;margin:auto;max-width:none;max-height:calc(100dvh - 32px);width:min(615px,100vw - 32px);padding:0;border:1px solid #3a4956;border-radius:var(--radius-md);background:var(--panel);color:var(--fg);box-shadow:0 28px 65px #0004;overscroll-behavior:contain;scroll-padding-top:94px;overflow:hidden;flex-direction:column;scrollbar-color:#52616e var(--panel)}
+#hrzRx dialog::backdrop{background:var(--dialog-backdrop)}
 #hrzRx .rx-dialogHead{position:sticky;z-index:1;top:0;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px var(--pad);background:var(--panel);border-bottom:1px solid var(--line)}
-#hrzRx .rx-dialogHead button{display:grid;place-items:center;background:var(--inset);width:37px;height:37px;border-radius:10px;flex:none}
+#hrzRx .rx-dialogHead button{display:grid;place-items:center;background:var(--inset);width:var(--control-min);height:var(--control-min);border-radius:var(--radius-control);flex:none}
 #hrzRx .rx-body{padding:var(--pad)}
 #hrzRx .rx-body h3{font-size:17px;margin-bottom:10px}
 #hrzRx .rx-body section{outline:none;margin-bottom:24px}
@@ -140,7 +129,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
 #hrzRx .rx-body ol{list-style:decimal;padding-left:22px}
 #hrzRx .rx-body li{margin-top:5px;padding-left:3px}
 #hrzRx .rx-body li::marker{color:var(--ice);font-weight:700}
-#hrzRx .rx-body .rx-notice{color:#edd29c;font-size:13px}
+#hrzRx .rx-body .rx-notice{color:var(--warning);font-size:13px}
 #hrzRx .rx-body .rx-error{color:var(--danger)}
 #hrzRx .rx-body a{display:flex}
 #hrzRx .rx-body details{border-bottom:1px solid var(--line)}
@@ -153,17 +142,40 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
 #hrzRx #rxReview .rx-lines>div:first-child{margin-top:0}
 @media(hover:hover){
   #hrzRx :is(.rx-text,a):hover{color:#a1f3ff;text-decoration:underline}
-  #hrzRx .rx-primary:enabled:hover{background:#78e3f5}
+  #hrzRx .rx-primary:enabled:hover{background:var(--ice-blue-hover)}
   #hrzRx .rx-secondary:enabled:hover,#hrzRx .rx-stepper button:enabled:hover{background:#234653}
   #hrzRx .rx-methods label:hover{border-color:var(--ice)}
 }
 @media(min-width:1200px){body.hm-pinned #hrzRx .rx-dock{left:320px}}
 @media(max-width:960px){
   #hrzRx{margin-bottom:155px}
-  body:has(#hrzDock) #hrzRx .rx-dock{bottom:calc(82px + env(safe-area-inset-bottom))}
-  #hrzRx:has(input:focus) .rx-dock{display:none}
+  body:has(#hrzDock) #hrzRx .rx-dock{bottom:calc(90px + env(safe-area-inset-bottom, 0px))}
+  #hrzRx:has(:is(input,textarea,select):focus) .rx-dock,body.hm-locked #hrzRx .rx-dock{display:none}
 }
 @media(max-width:620px){#hrzRx{width:calc(100% - 26px);margin-top:14px}}
+/* Sticky only when the collapsed product fits the actual viewport. */
+@media (min-width:961px){
+  @container hrzrx (min-width:891px){
+    #hrzRx .rx-aside.rx-fits:not(:has(#rxAbout[open])){position:sticky;top:104px;align-self:start}
+  }
+}
+#hrzRx .rx-information>summary{list-style:none;cursor:pointer;width:fit-content}
+#hrzRx .rx-information>summary::-webkit-details-marker{display:none}
+#hrzRx .rx-information[open]>summary{display:none}
+#hrzRx .rx-information>summary{scroll-margin-top:120px}
+#hrzRx .rx-informationBody>[data-collapse-info]{margin-top:12px}
+#hrzRx .rx-informationBody{padding:0;overflow-wrap:anywhere}
+#hrzRx .rx-informationBody section{scroll-margin-top:120px}
+#hrzRx .rx-informationBody h3{display:block;margin:16px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+#hrzRx .rx-informationBody h3+p{display:block}
+#hrzRx .rx-informationBody section:last-of-type{margin-bottom:8px}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  @media (prefers-reduced-motion:no-preference){
+    #hrzRx .rx-information{interpolate-size:allow-keywords}
+    #hrzRx .rx-information::details-content{height:0;overflow:clip;transition:height .32s ease,content-visibility .32s allow-discrete}
+    #hrzRx .rx-information[open]::details-content{height:auto}
+  }
+}
 @container hrzrx (max-width:1045px){
   #hrzRx .rx-layout{gap:18px}
   #hrzRx .rx-methods{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -171,38 +183,40 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
 @container hrzrx (max-width:890px){
   #hrzRx .rx-layout{grid-template-columns:minmax(0,1fr);max-width:695px;margin-inline:auto}
   #hrzRx .rx-aside{display:contents}
-  #hrzRx .rx-related{grid-row:3}
   #hrzRx .rx-cover{height:165px}
   #hrzRx h1 span{display:inline}
-  #hrzRx .rx-tags{padding:12px 0 0;border:0;margin:0}
-  #hrzRx .rx-copy h3{display:none}
-  #hrzRx .rx-copy h3+p{margin:12px 0 7px}
+  #hrzRx .rx-copy>h3{font-size:15px;margin-top:14px;padding-top:14px}
+  #hrzRx .rx-copy>h3+p{font-size:13px;line-height:1.55;margin:8px 0 4px}
+  #hrzRx .rx-information>summary,#hrzRx [data-collapse-info]{min-height:44px}
 }
 @container hrzrx (max-width:550px){
   #hrzRx .rx-layout,#hrzRx #rxForm{gap:14px;--pad:17px}
-  #hrzRx .rx-box{border-radius:14px}
-  #hrzRx .rx-cover{height:clamp(106px,32cqw,140px)}
+  #hrzRx .rx-cover{height:clamp(90px,28cqw,134px)}
   #hrzRx .rx-logo{width:55px;height:55px;bottom:-18px;border-radius:15px}
-  #hrzRx .rx-copy{padding-top:32px}
+  #hrzRx .rx-copy{padding:27px var(--pad) 12px}
   #hrzRx h1{font-size:21px;letter-spacing:-.6px}
-  #hrzRx .rx-copy h3+p{font-size:13px;line-height:1.55}
   #hrzRx .rx-company{margin-top:4px;font-size:12px}
-  #hrzRx .rx-tags{gap:6px 12px}
-  #hrzRx .rx-tags span{font-size:11.5px}
-  #hrzRx .rx-dock{bottom:calc(12px + env(safe-area-inset-bottom))}
-  #hrzRx .rx-heading{margin-bottom:16px}
+  #hrzRx .rx-heading{margin-bottom:14px}
   #hrzRx h2{font-size:17px;gap:11px}
-  #hrzRx h2 i{width:25px;height:27px;font-size:14px}
+  #hrzRx h2 i{flex:none;width:25px;font-variant-numeric:tabular-nums;color:var(--ice);font:var(--weight-action) var(--type-small)/1.4 var(--font-sans);font-style:normal;border-right:1px solid var(--border-control)}
   #hrzRx .rx-amount{display:flex;flex-direction:column}
   #hrzRx #rxHintQty{order:2}
   #hrzRx .rx-amountLine,#hrzRx .rx-pair{grid-template-columns:1fr;gap:13px}
   #hrzRx .rx-coin{font-size:14px}
-  #hrzRx .rx-coin svg{width:37px;height:37px}
+  #hrzRx .rx-coin svg{width:var(--control-min);height:var(--control-min)}
   #hrzRx .rx-coin small{margin:0}
   #hrzRx .rx-row{gap:8px}
+  #hrzRx .rx-row .rx-secondary{min-width:0;max-width:43%;overflow-wrap:anywhere}
   #hrzRx .rx-field{padding:0 11px;gap:8px}
   #hrzRx .rx-field input{font-size:16px;min-height:45px}
-  #hrzRx .rx-field input::placeholder{font-size:13px}
+  #hrzRx .rx-field input::placeholder{font-size:14px}
+  #hrzRx .rx-field input,#hrzRx .rx-stepper input{min-width:0}
+  #hrzRx .rx-heading .rx-text{min-height:44px}
+  #hrzRx .rx-methods label{min-width:0}
+  #hrzRx .rx-dock{gap:10px;padding:10px 12px}
+  #hrzRx .rx-dock>div{min-width:0;overflow-wrap:anywhere}
+  #hrzRx .rx-dock .rx-primary{min-height:44px;max-width:55%;overflow-wrap:anywhere}
+  #hrzRx .rx-informationBody summary{min-height:44px}
   #hrzRx .rx-row .ri{display:none}
   #hrzRx .rx-secondary{min-width:83px;font-size:13px;padding:9px 12px}
   #hrzRx .rx-hint,#hrzRx .rx-error{font-size:12px}
@@ -213,16 +227,14 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
   #hrzRx .rx-price strong{font-size:12px}
   #hrzRx .rx-methods{gap:8px}
   #hrzRx .rx-methods label{padding:11px 9px;gap:8px;font-size:12px;min-height:54px}
-  #hrzRx .rx-methods .ri{width:18px;height:18px}
+  #hrzRx .rx-methods .ri{width:16px;height:16px;flex:none}
   #hrzRx .rx-methods input{width:13px;height:13px}
-  #hrzRx .rx-trust span{flex-direction:column;font-size:11px}
-  #hrzRx .rx-trust{gap:6px;padding:5px 0}
   #hrzRx .rx-lines dt,#hrzRx .rx-lines div:not(.rx-grand) dd{font-size:13px}
 }
 @container hrzrx (max-width:340px){
   #hrzRx .rx-layout{--pad:14px}
-  #hrzRx .rx-idr span,#hrzRx .rx-price s{display:none}
   #hrzRx .rx-methods label{gap:5px;font-size:11.5px}
+  #hrzRx .rx-price>*{min-width:0;overflow-wrap:anywhere}
   #hrzRx .rx-price output{font-size:19px}
   #hrzRx .rx-grand dd{font-size:21px}
   #hrzRx .rx-price{padding:10px;gap:6px}
@@ -238,7 +250,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
     width: min(430px, calc(100vw - 32px));
     max-height: 90dvh;
     padding: 0;
-    background: #1b222a;
+    background: var(--panel);
     border: 1px solid #343f49;
     border-radius: 16px;
     box-shadow: 0 24px 64px rgb(0 0 0 / 28%);
@@ -335,7 +347,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
     width: 100%;
     margin: 0;
     padding: 16px;
-    background: #141b22;
+    background: var(--inset);
     border: 1px solid #303b45;
     border-radius: 10px;
     box-shadow: none;
@@ -505,7 +517,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
 
 #hrzRx #rxAccept {
     background: var(--ice);
-    color: #102129;
+    color: var(--text-on-accent);
 }
 
 /* Interaction states */
@@ -523,7 +535,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
     }
 
     #hrzRx #rxAccept:hover {
-        background: #78e3f5;
+        background: var(--ice-blue-hover);
     }
 
 }
@@ -603,7 +615,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
 /* HRZPLAY Roblox · animasi dialog checkout */
 @media (prefers-reduced-motion: no-preference) {
   #hrzRx dialog[open] {
-    animation: hrzRxEnter 300ms cubic-bezier(.2,.8,.22,1);
+    animation: hrzRxEnter 220ms cubic-bezier(.2,.8,.22,1);
   }
   #hrzRx dialog[open]::backdrop {
     animation: hrzRxDim 210ms ease-out;
@@ -611,20 +623,20 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
   @supports (transition-behavior: allow-discrete) and (overlay: auto) {
     #hrzRx dialog {
       opacity: 0;
-      transform: translateY(10px) scale(.98);
-      transition: opacity 155ms ease-in, transform 155ms ease-in,
-                  display 155ms allow-discrete, overlay 155ms allow-discrete;
+      transform: scale(.98);
+      transition: opacity 160ms ease-in, transform 160ms ease-in,
+                  display 160ms allow-discrete, overlay 160ms allow-discrete;
     }
     #hrzRx dialog[open] {
       animation: none;
       opacity: 1;
       transform: none;
-      transition-duration: 300ms;
+      transition-duration: 220ms;
       transition-timing-function: cubic-bezier(.2,.8,.22,1);
     }
     #hrzRx dialog::backdrop {
       opacity: 0;
-      transition: opacity 155ms ease, display 155ms allow-discrete, overlay 155ms allow-discrete;
+      transition: opacity 160ms ease, display 160ms allow-discrete, overlay 160ms allow-discrete;
     }
     #hrzRx dialog[open]::backdrop {
       animation: none;
@@ -632,7 +644,7 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
       transition-duration: 210ms;
     }
     @starting-style {
-      #hrzRx dialog[open] {opacity: 0; transform: translateY(18px) scale(.965)}
+      #hrzRx dialog[open] {opacity: 0; transform: scale(.98)}
       #hrzRx dialog[open]::backdrop {opacity: 0}
     }
   }
@@ -642,8 +654,43 @@ html:has(#hrzRx dialog[open]){overflow:hidden}
   }
 }
 @keyframes hrzRxEnter {
-  from {opacity:0;transform:translateY(18px) scale(.965)}
+  from {opacity:0;transform:scale(.98)}
   to {opacity:1;transform:none}
 }
 @keyframes hrzRxDim {from {opacity:0} to {opacity:1}}
 @keyframes hrzRxDetail {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none}}
+
+/* Account guide: compact typography, scoped to this dialog. */
+#hrzRx #rxGuide .rx-dialogHead{padding:12px 16px}
+#hrzRx #rxGuideTitle{
+  font-family:'Barlow Condensed','Arial Narrow',sans-serif;
+  font-size:26px;font-weight:700;font-style:italic;
+  letter-spacing:.04em;line-height:1.1;text-transform:uppercase;
+}
+#hrzRx #rxGuide .rx-body{padding:16px}
+#hrzRx #rxGuide .rx-body :is(p,ol){font-size:14px;line-height:1.45}
+#hrzRx #rxGuide .rx-body ol{margin:0 0 12px}
+#hrzRx #rxGuide .rx-body li{margin-top:0}
+#hrzRx #rxGuide .rx-body li+li{margin-top:8px}
+#hrzRx #rxGuide .rx-body p{margin:0}
+#hrzRx #rxGuide .rx-primary{margin-top:12px;min-height:44px;font-size:14px}
+
+/* Account interaction feedback */
+#hrzRx #rxLook[aria-busy="true"]{cursor:progress}
+#hrzRx #rxProfile[data-state="success"]{border-left:3px solid var(--good);font-weight:600}
+#hrzRx #rxLookLabel{min-width:0;overflow-wrap:anywhere}
+
+/* Phase 4.2.1.5: preserve layout throughout discrete exit transitions. */
+#hrzRx dialog[open]{display:flex}
+#hrzRx dialog > :is(.rx-dialogHead,.rx-accountActions,.rx-reviewActions){flex:none}
+#hrzRx dialog > :is(.rx-body,.rx-accountBody){min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:12px;overflow-wrap:anywhere}
+#hrzRx .rx-reviewActions{padding:12px var(--pad);border-top:1px solid var(--line);background:var(--panel)}
+#hrzRx .rx-reviewActions .rx-grand{margin:0;padding:0;border:0}
+#hrzRx #rxReview .rx-reviewActions .rx-primary{margin-top:10px}
+#hrzRx #rxReview .rx-reviewActions .rx-text{margin-top:2px}
+@media(max-height:420px){
+  #hrzRx dialog{overflow-y:auto}
+  #hrzRx dialog[open]{display:block}
+  #hrzRx dialog > :is(.rx-body,.rx-accountBody){overflow:visible}
+  #hrzRx .rx-dialogHead{position:static}
+}

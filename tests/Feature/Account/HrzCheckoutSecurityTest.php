@@ -12,7 +12,8 @@ final class HrzCheckoutSecurityTest extends TransactionCase
     {
         config(['games.availability.mobile-legends'=>true, 'hrz_order.ggapi_key'=>'fixture']);
         $product = GameProduct::create(['game_id'=>$this->game->id,'code'=>'SEC100','name'=>'Diamond','amount'=>100,'unit'=>'Diamond','price'=>13100]);
-        return ['user_id'=>'12345678','zone_id'=>'1234','customer_email'=>'fixture@example.test','product_id'=>$product->id];
+        return ['checkout_intent'=>$this->regularIntent($this->game), 'expected_price'=>$product->price,
+            'user_id'=>'12345678','zone_id'=>'1234','customer_email'=>'fixture@example.test','product_id'=>$product->id];
     }
 
     private function proof(array $payload): string

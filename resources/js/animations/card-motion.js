@@ -28,8 +28,6 @@ export function initCardMotion() {
         '(prefers-reduced-motion: reduce)'
     );
 
-    if (reducedMotion.matches) return;
-
     const cards = document.querySelectorAll(CARD_SELECTOR);
 
     let mounted = 0;
@@ -50,6 +48,34 @@ export function initCardMotion() {
         let entered = false;
         let hovered = false;
         let entrance = null;
+        let movement = null;
+        let artworkMotion = null;
+
+        function moveCard(y, duration) {
+            movement?.stop();
+            movement = animate(card, { y }, { duration, ease: EASE });
+        }
+
+        function scaleArtwork(scale, duration) {
+            if (!artwork) return;
+            artworkMotion?.stop();
+            artworkMotion = animate(artwork, { scale }, { duration, ease: EASE });
+        }
+
+        reducedMotion.addEventListener('change', () => {
+            if (!reducedMotion.matches) return;
+
+            const activeEntrance = entrance;
+            entrance = null;
+            activeEntrance?.stop();
+            movement?.stop();
+            artworkMotion?.stop();
+            hovered = false;
+            entered = true;
+
+            movement = animate(card, { opacity: 1, y: 0 }, { duration: 0 });
+            scaleArtwork(1, 0);
+        });
 
         /* Viewport entrance */
 
@@ -73,14 +99,13 @@ export function initCardMotion() {
                 }
             );
 
-            entrance.then(() => {
+            const activeEntrance = entrance;
+            activeEntrance.then(() => {
+                if (entrance !== activeEntrance) return;
                 entrance = null;
 
-                if (hovered) {
-                    animate(card, { y: -3 }, {
-                        duration: 0.24,
-                        ease: EASE
-                    });
+                if (hovered && !reducedMotion.matches) {
+                    moveCard(-3, 0.24);
                 }
             });
 
@@ -96,35 +121,20 @@ export function initCardMotion() {
             hovered = true;
 
             if (!entrance) {
-                animate(card, { y: -3 }, {
-                    duration: 0.24,
-                    ease: EASE
-                });
+                moveCard(-3, 0.24);
             }
 
-            if (artwork) {
-                animate(artwork, { scale: 1.035 }, {
-                    duration: 0.4,
-                    ease: EASE
-                });
-            }
+            scaleArtwork(1.035, 0.4);
 
             return () => {
                 hovered = false;
+                if (reducedMotion.matches) return;
 
                 if (!entrance) {
-                    animate(card, { y: 0 }, {
-                        duration: 0.3,
-                        ease: EASE
-                    });
+                    moveCard(0, 0.3);
                 }
 
-                if (artwork) {
-                    animate(artwork, { scale: 1 }, {
-                        duration: 0.4,
-                        ease: EASE
-                    });
-                }
+                scaleArtwork(1, 0.4);
             };
         });
     });
